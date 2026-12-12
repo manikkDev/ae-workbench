@@ -1,0 +1,867 @@
+{
+ "generated": "by the g-recommender task; nothing here was run inside After Effects",
+ "howToCheck": "In AE 17.5: AEW.dispatch(\"effects.available\", JSON.stringify({matchNames:[...]})) for the matchNames; then add each effect to a test solid and list fx.property(i).name for i=1..fx.numProperties to confirm every param name below, and that popup indices match.",
+ "correction": {
+  "asked": "ADBE Fast Box Blur",
+  "actual": "ADBE Box Blur2",
+  "why": "Fast Box Blur is listed as ADBE Box Blur2 in the docsforadobe table and in Box_Blur.aex; the string ADBE Fast Box Blur is not present in any AE 2020 binary."
+ },
+ "effects": [
+  {
+   "matchName": "ADBE Box Blur2",
+   "displayName": "Fast Box Blur",
+   "thirdParty": false,
+   "usedBy": [
+    "vr-fast-backdrop"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, Box_Blur.aex, Lockdown.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Blur Radius": {
+     "stringFoundIn": "Box_Blur.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Iterations": {
+     "stringFoundIn": "Box_Blur.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Repeat Edge Pixels": {
+     "stringFoundIn": "Box_Blur.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Brightness & Contrast 2",
+   "displayName": "Brightness & Contrast",
+   "thirdParty": false,
+   "usedBy": [
+    "hit-invert-frame",
+    "rd-bg-soften",
+    "rd-bg-desat",
+    "vr-mirror-blur-backdrop",
+    "qd-gentle-contrast",
+    "em-hero-pop"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RendererGPU.dll"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Contrast": {
+     "stringFoundIn": "FLT.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    },
+    "Brightness": {
+     "stringFoundIn": "FLT.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Bulge",
+   "displayName": "Bulge",
+   "thirdParty": false,
+   "usedBy": [
+    "lh-bulge-focus"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, Bulge.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Horizontal Radius": {
+     "stringFoundIn": "Bulge.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Vertical Radius": {
+     "stringFoundIn": "Bulge.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Bulge Height": {
+     "stringFoundIn": "Bulge.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Drop Shadow",
+   "displayName": "Drop Shadow",
+   "thirdParty": false,
+   "usedBy": [
+    "ti-drop-lift",
+    "ti-sticker-shadow",
+    "rd-text-halo"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RendererGPU.dll"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Direction": {
+     "stringFoundIn": "FLT.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    },
+    "Distance": {
+     "stringFoundIn": "RendererGPU.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    },
+    "Softness": {
+     "stringFoundIn": "RendererGPU.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Echo",
+   "displayName": "Echo",
+   "thirdParty": false,
+   "usedBy": [
+    "sm-echo-trail"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, PluginSupport.dll, Echo.aex, PremiereProImport.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Echo Time (seconds)": {
+     "stringFoundIn": "Echo.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Number Of Echoes": {
+     "stringFoundIn": "Echo.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Starting Intensity": {
+     "stringFoundIn": "Echo.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Decay": {
+     "stringFoundIn": "Echo.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Echo Operator": {
+     "stringFoundIn": "Echo.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": "Echo Operator = 2 is assumed to be Maximum"
+  },
+  {
+   "matchName": "ADBE Exposure2",
+   "displayName": "Exposure",
+   "thirdParty": false,
+   "usedBy": [
+    "hit-exposure-flash",
+    "tr-flash-blur-cut"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, Exposure.aex, PS Layer Import.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Exposure": {
+     "stringFoundIn": "Exposure.aex",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Gaussian Blur 2",
+   "displayName": "Gaussian Blur",
+   "thirdParty": false,
+   "usedBy": [
+    "tr-flash-blur-cut",
+    "rd-bg-soften",
+    "vr-mirror-blur-backdrop"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RendererGPU.dll"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Blurriness": {
+     "stringFoundIn": "Gaussian_Blur_MC.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Repeat Edge Pixels": {
+     "stringFoundIn": "Gaussian_Blur_MC.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Geometry2",
+   "displayName": "Transform",
+   "thirdParty": false,
+   "usedBy": [
+    "tr-skew-smear"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RendererGPU.dll"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Skew": {
+     "stringFoundIn": "VideoRenderer.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Glo2",
+   "displayName": "Glow",
+   "thirdParty": false,
+   "usedBy": [
+    "hit-glow-burst",
+    "ti-glow-title",
+    "qd-soft-halation"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, RendererGPU.dll, Glow.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Glow Threshold": {
+     "stringFoundIn": "Glow.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Glow Radius": {
+     "stringFoundIn": "Glow.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Glow Intensity": {
+     "stringFoundIn": "Glow.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE HUE SATURATION",
+   "displayName": "Hue/Saturation",
+   "thirdParty": false,
+   "usedBy": [
+    "rd-bg-desat"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, RendererGPU.dll, Hue_Sat.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Master Saturation": {
+     "stringFoundIn": "Hue_Sat.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Invert",
+   "displayName": "Invert",
+   "thirdParty": false,
+   "usedBy": [
+    "hit-invert-frame"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RendererGPU.dll"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {},
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Mosaic",
+   "displayName": "Mosaic",
+   "thirdParty": false,
+   "usedBy": [
+    "tr-pixel-bridge"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RendererGPU.dll"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Horizontal Blocks": {
+     "stringFoundIn": "Mosaic.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Vertical Blocks": {
+     "stringFoundIn": "Mosaic.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Sharp Colors": {
+     "stringFoundIn": "Mosaic.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Motion Blur",
+   "displayName": "Directional Blur",
+   "thirdParty": false,
+   "usedBy": [
+    "tr-whip-blur-bridge",
+    "tr-skew-smear"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RendererGPU.dll"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Direction": {
+     "stringFoundIn": "FLT.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    },
+    "Blur Length": {
+     "stringFoundIn": "DirectionalBlur.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Noise",
+   "displayName": "Noise",
+   "thirdParty": false,
+   "usedBy": [
+    "qd-film-grain"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RendererGPU.dll"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Amount of Noise": {
+     "stringFoundIn": "Noise.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE OFMotionBlur",
+   "displayName": "Pixel Motion Blur",
+   "thirdParty": false,
+   "usedBy": [
+    "sm-pixel-motion-blur"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RollingShutter.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {},
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE PhotoFilterPS",
+   "displayName": "Photo Filter",
+   "thirdParty": false,
+   "usedBy": [
+    "qd-warm-skin"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, PSL_Adjustments.aex, PS Layer Import.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Density": {
+     "stringFoundIn": "PSL_Adjustments.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Posterize Time",
+   "displayName": "Posterize Time",
+   "thirdParty": false,
+   "usedBy": [
+    "hit-stop-hold",
+    "sm-anime-twos"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, PluginSupport.dll, Posterize_Time.aex, Pro Import AE.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Frame Rate": {
+     "stringFoundIn": "Posterize_Time.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Radial Blur",
+   "displayName": "Radial Blur",
+   "thirdParty": false,
+   "usedBy": [
+    "hit-zoom-punch",
+    "tr-zoom-blur-bridge"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, Radial_Blur.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Amount": {
+     "stringFoundIn": "Radial_Blur.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Type": {
+     "stringFoundIn": "FLT.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": "Type = 2 is assumed to be Zoom (1 = Spin)"
+  },
+  {
+   "matchName": "ADBE Ramp",
+   "displayName": "Gradient Ramp",
+   "thirdParty": false,
+   "usedBy": [
+    "rd-caption-scrim"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RendererGPU.dll"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Start Color": {
+     "stringFoundIn": "Ramp.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "End Color": {
+     "stringFoundIn": "Ramp.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Sharpen",
+   "displayName": "Sharpen",
+   "thirdParty": false,
+   "usedBy": [
+    "cl-soft-capture-sharpen"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RendererGPU.dll"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Sharpen Amount": {
+     "stringFoundIn": "Sharpen.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Simple Choker",
+   "displayName": "Simple Choker",
+   "thirdParty": false,
+   "usedBy": [
+    "cl-key-edge-choke"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, Simple_Choker.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Choke Matte": {
+     "stringFoundIn": "Simple_Choker.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Tile",
+   "displayName": "Motion Tile",
+   "thirdParty": false,
+   "usedBy": [
+    "tr-whip-blur-bridge",
+    "tr-skew-smear",
+    "tr-zoom-blur-bridge",
+    "vr-mirror-blur-backdrop",
+    "vr-fast-backdrop"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, Tile.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Output Width": {
+     "stringFoundIn": "Tile.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Output Height": {
+     "stringFoundIn": "Tile.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Mirror Edges": {
+     "stringFoundIn": "Tile.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Timewarp",
+   "displayName": "Timewarp",
+   "thirdParty": false,
+   "usedBy": [
+    "sm-timewarp-slowmo"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, RollingShutter.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Speed": {
+     "stringFoundIn": "FLT.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Tritone",
+   "displayName": "Tritone",
+   "thirdParty": false,
+   "usedBy": [
+    "qd-muted-tritone"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, Tritone.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Blend With Original": {
+     "stringFoundIn": "Tritone.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Turbulent Displace",
+   "displayName": "Turbulent Displace",
+   "thirdParty": false,
+   "usedBy": [
+    "hit-distort-jolt"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, FLT.dll, PluginSupport.dll, TurbulentDisplace.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Amount": {
+     "stringFoundIn": "TurbulentDisplace.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Size": {
+     "stringFoundIn": "FLT.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    },
+    "Complexity": {
+     "stringFoundIn": "TurbulentDisplace.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Unsharp Mask2",
+   "displayName": "Unsharp Mask",
+   "thirdParty": false,
+   "usedBy": [
+    "rd-game-ui-sharpen",
+    "vr-punchin-sharpen"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, PluginSupport.dll, Unsharp_Mask.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Amount": {
+     "stringFoundIn": "Unsharp_Mask.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Radius": {
+     "stringFoundIn": "Unsharp_Mask.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Threshold": {
+     "stringFoundIn": "PluginSupport.dll",
+     "confidence": "weak (generic word or not in the effect own binary)",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Vibrance",
+   "displayName": "Vibrance",
+   "thirdParty": false,
+   "usedBy": [
+    "qd-gentle-contrast",
+    "em-hero-pop"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, PSL_Adjustments.aex, PS Layer Import.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Vibrance": {
+     "stringFoundIn": "PSL_Adjustments.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Wave Warp",
+   "displayName": "Wave Warp",
+   "thirdParty": false,
+   "usedBy": [
+    "tr-wave-smear",
+    "lh-heat-breath"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, PluginSupport.dll, Wave_Warp.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Wave Height": {
+     "stringFoundIn": "Wave_Warp.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Wave Width": {
+     "stringFoundIn": "Wave_Warp.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Wave Speed": {
+     "stringFoundIn": "Wave_Warp.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "CC Force Motion Blur",
+   "displayName": "CC Force Motion Blur",
+   "thirdParty": false,
+   "usedBy": [
+    "sm-force-motion-blur"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, ForceMB.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Motion Blur Samples": {
+     "stringFoundIn": "ForceMB.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "CC Light Rays",
+   "displayName": "CC Light Rays",
+   "thirdParty": false,
+   "usedBy": [
+    "ti-light-rays-glint"
+   ],
+   "matchNameEvidence": [
+    "docsforadobe first-party table (docs/matchnames/effects/firstparty.md, commit 2024-10-03)",
+    "exact string present in installed AE 2020 binaries: aelib.dll, LightRays.aex"
+   ],
+   "matchNameStatus": "verified by two sources (docs + installed binary); confirm with effects.available in 17.5",
+   "params": {
+    "Intensity": {
+     "stringFoundIn": "LightRays.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    },
+    "Radius": {
+     "stringFoundIn": "LightRays.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "PEDG2",
+   "displayName": "Deep Glow 2",
+   "thirdParty": true,
+   "usedBy": [
+    "tp-deepglow-bloom"
+   ],
+   "matchNameEvidence": [
+    "PiPL ANMe resource of the installed plug-in: C:/Program Files/Adobe/Adobe After Effects 2020/Support Files/Plug-ins/Deep Glow 2/DeepGlow2.aex"
+   ],
+   "matchNameStatus": "verified from installed binary; addProperty, licence and watermark NOT tested live",
+   "params": {},
+   "popupAssumption": null
+  },
+  {
+   "matchName": "Smart Motion Blur 3.x",
+   "displayName": "RSMB",
+   "thirdParty": true,
+   "usedBy": [
+    "tp-rsmb-smooth"
+   ],
+   "matchNameEvidence": [
+    "PiPL ANMe resource of the installed plug-in: C:/Program Files/Adobe/Common/Plug-ins/7.0/MediaCore/RSMB6AE/RSMB_64.aex"
+   ],
+   "matchNameStatus": "verified from installed binary; addProperty, licence and watermark NOT tested live",
+   "params": {},
+   "popupAssumption": null
+  },
+  {
+   "matchName": "Twixtor 45",
+   "displayName": "Twixtor Pro",
+   "thirdParty": true,
+   "usedBy": [
+    "tp-twixtor-slowmo"
+   ],
+   "matchNameEvidence": [
+    "PiPL ANMe resource of the installed plug-in: C:/Program Files/Adobe/Common/Plug-ins/7.0/MediaCore/Twixtor7AE/TwixtorPro_64.aex"
+   ],
+   "matchNameStatus": "verified from installed binary; addProperty, licence and watermark NOT tested live",
+   "params": {
+    "Speed %": {
+     "stringFoundIn": "TwixtorPro_64.aex",
+     "confidence": "string present in the effect binary",
+     "needsLiveCheck": true
+    }
+   },
+   "popupAssumption": null
+  },
+  {
+   "matchName": "Universe_Distort_Camera_Shake_Pro",
+   "displayName": "uni.Camera Shake",
+   "thirdParty": true,
+   "usedBy": [
+    "tp-uni-camera-shake"
+   ],
+   "matchNameEvidence": [
+    "PiPL ANMe resource of the installed plug-in: C:/Program Files/Adobe/Common/Plug-ins/7.0/MediaCore/Red Giant Universe/Universe_Distort_Camera_Shake_Pro_AE_Fx.aex"
+   ],
+   "matchNameStatus": "verified from installed binary; addProperty, licence and watermark NOT tested live",
+   "params": {},
+   "popupAssumption": null
+  },
+  {
+   "matchName": "Universe_Distort_Chromatic_Aberration",
+   "displayName": "uni.Chromatic Aberration",
+   "thirdParty": true,
+   "usedBy": [
+    "tp-uni-chromatic-hit"
+   ],
+   "matchNameEvidence": [
+    "PiPL ANMe resource of the installed plug-in: C:/Program Files/Adobe/Common/Plug-ins/7.0/MediaCore/Red Giant Universe/Universe_Distort_Chromatic_Aberration_AE_Fx.aex"
+   ],
+   "matchNameStatus": "verified from installed binary; addProperty, licence and watermark NOT tested live",
+   "params": {},
+   "popupAssumption": null
+  }
+ ]
+}

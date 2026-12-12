@@ -1,0 +1,2827 @@
+{
+ "version": 1,
+ "note": "Recipes are original, written for this project. Steps use only effect.add and layer.setProps (run through recipe.run as one undo group). Effect parameters are addressed by English display name.",
+ "recipes": [
+  {
+   "id": "hit-exposure-flash",
+   "name": "Exposure flash on the hit",
+   "family": "flash",
+   "intents": [
+    "impact-hit",
+    "punchy-reveal",
+    "transition"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Exposure2",
+      "displayName": "Exposure",
+      "props": {
+       "Exposure": 1.6
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Exposure2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     0.6
+    ],
+    "nearBeat": true,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Exposure +1.6 stops (whole frame brightens for the length of the layer)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one per-pixel gain, GPU-accelerated"
+   },
+   "avoidWhen": [
+    "several flashes in a row (photosensitivity)",
+    "layer longer than about half a second"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "hit-invert-frame",
+   "name": "Inverted impact frame",
+   "family": "impact-frame",
+   "intents": [
+    "impact-hit",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Invert",
+      "displayName": "Invert"
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Contrast": 40
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Invert",
+     "ADBE Brightness & Contrast 2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     0.25
+    ],
+    "nearBeat": true,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Invert: RGB channels inverted",
+    "Brightness & Contrast: Contrast 40"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "two cheap per-pixel effects"
+   },
+   "avoidWhen": [
+    "more than 2-3 frames",
+    "repeated on consecutive beats (photosensitivity)",
+    "captions on screen (they invert too)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "hit-zoom-punch",
+   "name": "Zoom-blur punch",
+   "family": "zoom-blur",
+   "intents": [
+    "impact-hit",
+    "punchy-reveal",
+    "transition"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Radial Blur",
+      "displayName": "Radial Blur",
+      "props": {
+       "Amount": 35,
+       "Type": 2
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Radial Blur"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     0.6
+    ],
+    "nearBeat": true,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Radial Blur: Type Zoom, Amount 35, centred on the layer"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "radial blur samples along long rays, CPU only"
+   },
+   "avoidWhen": [
+    "captions on screen (they smear)",
+    "layer longer than about half a second"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "hit-distort-jolt",
+   "name": "Turbulent jolt",
+   "family": "warp",
+   "intents": [
+    "impact-hit",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Turbulent Displace",
+      "displayName": "Turbulent Displace",
+      "props": {
+       "Amount": 45,
+       "Size": 70,
+       "Complexity": 1.5
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Turbulent Displace"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     0.6
+    ],
+    "nearBeat": true,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Turbulent Displace: Amount 45, Size 70, Complexity 1.5 (frame warps; it does not move over time)"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "displacement map computed per frame"
+   },
+   "avoidWhen": [
+    "captions or UI text on screen",
+    "faces in close-up"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "hit-stop-hold",
+   "name": "Hit-stop hold",
+   "family": "time-hold",
+   "intents": [
+    "impact-hit",
+    "emphasis"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Posterize Time",
+      "displayName": "Posterize Time",
+      "props": {
+       "Frame Rate": 4
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Posterize Time"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0.08,
+     0.6
+    ],
+    "nearBeat": true,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Posterize Time: Frame Rate 4 (picture holds for the length of the layer)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "re-uses held frames, nothing to compute"
+   },
+   "avoidWhen": [
+    "dialogue (lip sync freezes)",
+    "layer longer than about half a second"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "hit-glow-burst",
+   "name": "Glow burst",
+   "family": "glow",
+   "intents": [
+    "impact-hit",
+    "punchy-reveal"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Glo2",
+      "displayName": "Glow",
+      "props": {
+       "Glow Threshold": 45,
+       "Glow Radius": 90,
+       "Glow Intensity": 2.2
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Glo2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     0.6
+    ],
+    "nearBeat": true,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Glow: Threshold 45%, Radius 90, Intensity 2.2 (bright areas bloom hard)"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "large-radius blur inside the glow"
+   },
+   "avoidWhen": [
+    "already bright, washed-out footage"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tr-whip-blur-bridge",
+   "name": "Whip-blur bridge",
+   "family": "whip-blur",
+   "intents": [
+    "transition",
+    "smooth-move"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Tile",
+      "displayName": "Motion Tile",
+      "props": {
+       "Output Width": 300,
+       "Output Height": 100,
+       "Mirror Edges": 1
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Motion Blur",
+      "displayName": "Directional Blur",
+      "props": {
+       "Direction": 90,
+       "Blur Length": 120
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Tile",
+     "ADBE Motion Blur"
+    ],
+    "layerTypes": [
+     "adjustment"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0.05,
+     1
+    ],
+    "nearBeat": "any",
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Motion Tile: Output Width 300%, Mirror Edges on (so edges do not go black)",
+    "Directional Blur: Direction 90 (horizontal), Blur Length 120"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "long directional blur on a widened frame"
+   },
+   "avoidWhen": [
+    "captions across the cut",
+    "cuts that should feel calm"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tr-skew-smear",
+   "name": "Skew smear cut",
+   "family": "whip-blur",
+   "intents": [
+    "transition",
+    "impact-hit"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Tile",
+      "displayName": "Motion Tile",
+      "props": {
+       "Output Width": 200,
+       "Output Height": 200,
+       "Mirror Edges": 1
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Geometry2",
+      "displayName": "Transform",
+      "props": {
+       "Skew": 20
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Motion Blur",
+      "displayName": "Directional Blur",
+      "props": {
+       "Direction": 90,
+       "Blur Length": 60
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Tile",
+     "ADBE Geometry2",
+     "ADBE Motion Blur"
+    ],
+    "layerTypes": [
+     "adjustment"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0.05,
+     0.5
+    ],
+    "nearBeat": true,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Motion Tile: Output 200% x 200%, Mirror Edges on",
+    "Transform: Skew 20",
+    "Directional Blur: Direction 90, Blur Length 60"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "three passes, one of them a blur"
+   },
+   "avoidWhen": [
+    "captions across the cut",
+    "calm or dialogue cuts"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tr-zoom-blur-bridge",
+   "name": "Zoom-blur bridge",
+   "family": "zoom-blur",
+   "intents": [
+    "transition",
+    "punchy-reveal"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Tile",
+      "displayName": "Motion Tile",
+      "props": {
+       "Output Width": 200,
+       "Output Height": 200,
+       "Mirror Edges": 1
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Radial Blur",
+      "displayName": "Radial Blur",
+      "props": {
+       "Amount": 60,
+       "Type": 2
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Tile",
+     "ADBE Radial Blur"
+    ],
+    "layerTypes": [
+     "adjustment"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0.05,
+     1
+    ],
+    "nearBeat": "any",
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Motion Tile: Output 200% x 200%, Mirror Edges on",
+    "Radial Blur: Type Zoom, Amount 60"
+   ],
+   "renderCost": {
+    "level": "high",
+    "reason": "radial blur at Amount 60 on a 4x-area frame, CPU only"
+   },
+   "avoidWhen": [
+    "low-powered machine during preview",
+    "captions across the cut"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tr-flash-blur-cut",
+   "name": "Flash-blur cut",
+   "family": "flash-blur",
+   "intents": [
+    "transition",
+    "punchy-reveal"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Exposure2",
+      "displayName": "Exposure",
+      "props": {
+       "Exposure": 3
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Gaussian Blur 2",
+      "displayName": "Gaussian Blur",
+      "props": {
+       "Blurriness": 20,
+       "Repeat Edge Pixels": 1
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Exposure2",
+     "ADBE Gaussian Blur 2"
+    ],
+    "layerTypes": [
+     "adjustment"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0.05,
+     1
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Exposure +3 stops",
+    "Gaussian Blur: Blurriness 20, Repeat Edge Pixels on"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "both effects are GPU-accelerated in 17.5"
+   },
+   "avoidWhen": [
+    "several flashes in a row (photosensitivity)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tr-pixel-bridge",
+   "name": "Pixel (voxel) bridge",
+   "family": "pixel",
+   "intents": [
+    "transition",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Mosaic",
+      "displayName": "Mosaic",
+      "props": {
+       "Horizontal Blocks": 48,
+       "Vertical Blocks": 27,
+       "Sharp Colors": 1
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Mosaic"
+    ],
+    "layerTypes": [
+     "adjustment"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "wide",
+    "shotLength": [
+     0.05,
+     1
+    ],
+    "nearBeat": "any",
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Mosaic: 48 x 27 blocks, Sharp Colors on (square blocks in 16:9)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "block averaging is cheap"
+   },
+   "avoidWhen": [
+    "vertical comps (blocks become tall rectangles)",
+    "captions across the cut"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tr-wave-smear",
+   "name": "Liquid wave smear",
+   "family": "warp",
+   "intents": [
+    "transition",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Wave Warp",
+      "displayName": "Wave Warp",
+      "props": {
+       "Wave Height": 40,
+       "Wave Width": 120,
+       "Wave Speed": 4
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Wave Warp"
+    ],
+    "layerTypes": [
+     "adjustment"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0.05,
+     1
+    ],
+    "nearBeat": "any",
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Wave Warp: Height 40, Width 120, Speed 4 (moves by itself, no keyframes)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "simple per-row displacement"
+   },
+   "avoidWhen": [
+    "captions across the cut"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "sm-force-motion-blur",
+   "name": "Force motion blur on animated precomp/title",
+   "family": "mb",
+   "intents": [
+    "smooth-move",
+    "title-entrance",
+    "cleanup"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "CC Force Motion Blur",
+      "displayName": "CC Force Motion Blur",
+      "props": {
+       "Motion Blur Samples": 8
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "CC Force Motion Blur"
+    ],
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape"
+    ]
+   },
+   "visibleChanges": [
+    "CC Force Motion Blur: Motion Blur Samples 8 (blurs motion inside the layer, even with the comp switch off)"
+   ],
+   "renderCost": {
+    "level": "high",
+    "reason": "renders the layer 8 times per frame"
+   },
+   "avoidWhen": [
+    "layers with no internal animation (no visible change)",
+    "low-powered machine on long shots"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "sm-motion-blur-switch",
+   "name": "Layer motion blur switch",
+   "family": "mb-switch",
+   "intents": [
+    "smooth-move",
+    "title-entrance"
+   ],
+   "steps": [
+    {
+     "cmd": "layer.setProps",
+     "args": {
+      "props": {
+       "motionBlur": true
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [],
+    "layerTypes": [
+     "footage",
+     "precomp",
+     "solid",
+     "shape",
+     "text"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape"
+    ]
+   },
+   "visibleChanges": [
+    "Layer Motion Blur switch on (visible only when the comp Motion Blur switch is on)"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "extra subframe samples, only when comp motion blur is enabled"
+   },
+   "avoidWhen": [
+    "layers that do not move"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "sm-pixel-motion-blur",
+   "name": "Pixel motion blur on footage",
+   "family": "mb",
+   "intents": [
+    "smooth-move",
+    "cleanup"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE OFMotionBlur",
+      "displayName": "Pixel Motion Blur"
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE OFMotionBlur"
+    ],
+    "layerTypes": [
+     "footage"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0.2,
+     20
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "footage"
+    ]
+   },
+   "visibleChanges": [
+    "Pixel Motion Blur: default settings (optical-flow blur from the footage's own motion)"
+   ],
+   "renderCost": {
+    "level": "high",
+    "reason": "optical flow per frame"
+   },
+   "avoidWhen": [
+    "footage with duplicate frames (run Check footage cadence first)",
+    "low-powered machine"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "sm-anime-twos",
+   "name": "Animate on twos (12 fps)",
+   "family": "time-step",
+   "intents": [
+    "stylize",
+    "title-entrance"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Posterize Time",
+      "displayName": "Posterize Time",
+      "props": {
+       "Frame Rate": 12
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Posterize Time"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp",
+     "solid",
+     "shape",
+     "text",
+     "adjustment"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape"
+    ]
+   },
+   "visibleChanges": [
+    "Posterize Time: Frame Rate 12 (motion steps on twos)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "holds frames, saves render time"
+   },
+   "avoidWhen": [
+    "dialogue footage (lip sync gets choppy)",
+    "already choppy capture"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "sm-timewarp-slowmo",
+   "name": "Timewarp slow motion 50%",
+   "family": "retime",
+   "intents": [
+    "smooth-move",
+    "emphasis"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Timewarp",
+      "displayName": "Timewarp",
+      "props": {
+       "Speed": 50
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Timewarp"
+    ],
+    "layerTypes": [
+     "footage"
+    ],
+    "minSelection": 1,
+    "maxSelection": 1
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0.3,
+     15
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "footage"
+    ]
+   },
+   "visibleChanges": [
+    "Timewarp: Speed 50 (half speed, interpolated frames)"
+   ],
+   "renderCost": {
+    "level": "high",
+    "reason": "pixel-motion interpolation per frame"
+   },
+   "avoidWhen": [
+    "footage with duplicate frames or hard cuts (run Check footage cadence first)",
+    "low-powered machine"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "sm-echo-trail",
+   "name": "Echo trail",
+   "family": "echo",
+   "intents": [
+    "title-entrance",
+    "smooth-move",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Echo",
+      "displayName": "Echo",
+      "props": {
+       "Echo Time (seconds)": -0.033,
+       "Number Of Echoes": 4,
+       "Starting Intensity": 1,
+       "Decay": 0.6,
+       "Echo Operator": 2
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Echo"
+    ],
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape",
+     "footage"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape"
+    ]
+   },
+   "visibleChanges": [
+    "Echo: Time -0.033 s, 4 echoes, Decay 0.6, Operator Maximum (a fading trail behind movement)"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "renders 4 extra frames per frame"
+   },
+   "avoidWhen": [
+    "static layers (no visible change)",
+    "readable text that must stay crisp"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "ti-glow-title",
+   "name": "Soft title glow",
+   "family": "glow",
+   "intents": [
+    "title-entrance",
+    "emphasis",
+    "punchy-reveal"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Glo2",
+      "displayName": "Glow",
+      "props": {
+       "Glow Threshold": 60,
+       "Glow Radius": 25,
+       "Glow Intensity": 1.2
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Glo2"
+    ],
+    "layerTypes": [
+     "text",
+     "shape",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "text",
+     "shape",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Glow: Threshold 60%, Radius 25, Intensity 1.2"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "small-radius glow on a text-sized layer"
+   },
+   "avoidWhen": [
+    "white text on a bright background (glow blows out)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "ti-drop-lift",
+   "name": "Drop-shadow lift",
+   "family": "shadow",
+   "intents": [
+    "readable-explainer",
+    "title-entrance",
+    "emphasis"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Drop Shadow",
+      "displayName": "Drop Shadow",
+      "props": {
+       "Direction": 135,
+       "Distance": 8,
+       "Softness": 18
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Drop Shadow"
+    ],
+    "layerTypes": [
+     "text",
+     "shape",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "text",
+     "shape",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Drop Shadow: Direction 135, Distance 8, Softness 18"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one blurred alpha copy"
+   },
+   "avoidWhen": [
+    "text already has a stroke and shadow"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "ti-sticker-shadow",
+   "name": "Hard sticker shadow",
+   "family": "shadow",
+   "intents": [
+    "title-entrance",
+    "emphasis",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Drop Shadow",
+      "displayName": "Drop Shadow",
+      "props": {
+       "Direction": 135,
+       "Distance": 14,
+       "Softness": 0
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Drop Shadow"
+    ],
+    "layerTypes": [
+     "text",
+     "shape"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "text",
+     "shape"
+    ]
+   },
+   "visibleChanges": [
+    "Drop Shadow: Direction 135, Distance 14, Softness 0 (hard offset, YouTube sticker look)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one alpha copy, no blur"
+   },
+   "avoidWhen": [
+    "calm or dialogue pieces"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "ti-light-rays-glint",
+   "name": "Light-ray glint",
+   "family": "rays",
+   "intents": [
+    "title-entrance",
+    "punchy-reveal",
+    "emphasis"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "CC Light Rays",
+      "displayName": "CC Light Rays",
+      "props": {
+       "Intensity": 60,
+       "Radius": 40
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "CC Light Rays"
+    ],
+    "layerTypes": [
+     "text",
+     "shape",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "text",
+     "shape",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "CC Light Rays: Intensity 60, Radius 40, centred on the layer"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "ray sampling per pixel"
+   },
+   "avoidWhen": [
+    "small caption text (rays swamp it)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "rd-caption-scrim",
+   "name": "Caption scrim (dark bottom gradient)",
+   "family": "scrim",
+   "intents": [
+    "readable-explainer",
+    "vertical-reframe"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Ramp",
+      "displayName": "Gradient Ramp",
+      "props": {
+       "Start Color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "End Color": [
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "cmd": "layer.setProps",
+     "args": {
+      "props": {
+       "blendingMode": "MULTIPLY",
+       "opacity": 55
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Ramp"
+    ],
+    "layerTypes": [
+     "solid"
+    ],
+    "minSelection": 1,
+    "maxSelection": 1
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "solid"
+    ]
+   },
+   "visibleChanges": [
+    "Gradient Ramp on the selected solid: white at top to black at bottom",
+    "Blending Mode Multiply, Opacity 55% (darkens the lower frame behind captions)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "a gradient and a blend"
+   },
+   "avoidWhen": [
+    "a solid that is not full-frame",
+    "bright, airy grades where a dark band looks heavy"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "rd-bg-soften",
+   "name": "Soften background behind text",
+   "family": "bg-soften",
+   "intents": [
+    "readable-explainer",
+    "emphasis"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Gaussian Blur 2",
+      "displayName": "Gaussian Blur",
+      "props": {
+       "Blurriness": 12,
+       "Repeat Edge Pixels": 1
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Brightness": -18
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Gaussian Blur 2",
+     "ADBE Brightness & Contrast 2"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Gaussian Blur: Blurriness 12, Repeat Edge Pixels on",
+    "Brightness & Contrast: Brightness -18"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "GPU blur at a small radius"
+   },
+   "avoidWhen": [
+    "the footage itself is the point (gameplay detail)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "rd-bg-desat",
+   "name": "Mute background colour",
+   "family": "bg-desat",
+   "intents": [
+    "readable-explainer",
+    "emphasis",
+    "quiet-dialogue"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE HUE SATURATION",
+      "displayName": "Hue/Saturation",
+      "props": {
+       "Master Saturation": -45
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Brightness": -10
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE HUE SATURATION",
+     "ADBE Brightness & Contrast 2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Hue/Saturation: Master Saturation -45",
+    "Brightness & Contrast: Brightness -10"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "per-pixel colour math"
+   },
+   "avoidWhen": [
+    "colour-coded game UI that must stay readable"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "rd-text-halo",
+   "name": "Soft halo behind text",
+   "family": "shadow",
+   "intents": [
+    "readable-explainer"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Drop Shadow",
+      "displayName": "Drop Shadow",
+      "props": {
+       "Distance": 0,
+       "Softness": 30
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Drop Shadow"
+    ],
+    "layerTypes": [
+     "text"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "text"
+    ]
+   },
+   "visibleChanges": [
+    "Drop Shadow: Distance 0, Softness 30 (dark halo all round the text)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one blurred alpha copy"
+   },
+   "avoidWhen": [
+    "dark backgrounds (halo disappears)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "rd-game-ui-sharpen",
+   "name": "Sharpen game UI text",
+   "family": "sharpen",
+   "intents": [
+    "readable-explainer",
+    "cleanup"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Unsharp Mask2",
+      "displayName": "Unsharp Mask",
+      "props": {
+       "Amount": 60,
+       "Radius": 1.2,
+       "Threshold": 0.008
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Unsharp Mask2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Unsharp Mask: Amount 60, Radius 1.2, Threshold 0.008 (about 2 levels of 255)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "small-radius sharpen"
+   },
+   "avoidWhen": [
+    "noisy low-bitrate capture (sharpening amplifies blocks)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "vr-mirror-blur-backdrop",
+   "name": "Blurred mirror backdrop for vertical",
+   "family": "backdrop",
+   "intents": [
+    "vertical-reframe"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Tile",
+      "displayName": "Motion Tile",
+      "props": {
+       "Output Width": 100,
+       "Output Height": 200,
+       "Mirror Edges": 1
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Gaussian Blur 2",
+      "displayName": "Gaussian Blur",
+      "props": {
+       "Blurriness": 60,
+       "Repeat Edge Pixels": 1
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Brightness": -25
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Tile",
+     "ADBE Gaussian Blur 2",
+     "ADBE Brightness & Contrast 2"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 1
+   },
+   "fits": {
+    "aspect": "vertical",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Motion Tile: Output Height 200%, Mirror Edges on (fills above and below)",
+    "Gaussian Blur: Blurriness 60",
+    "Brightness & Contrast: Brightness -25"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "large blur on a double-height frame"
+   },
+   "avoidWhen": [
+    "the selected layer is the main clip, not a duplicate underneath"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "vr-fast-backdrop",
+   "name": "Fast blurred backdrop (low power)",
+   "family": "backdrop",
+   "intents": [
+    "vertical-reframe"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Tile",
+      "displayName": "Motion Tile",
+      "props": {
+       "Output Width": 100,
+       "Output Height": 200,
+       "Mirror Edges": 1
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Box Blur2",
+      "displayName": "Fast Box Blur",
+      "props": {
+       "Blur Radius": 30,
+       "Iterations": 2,
+       "Repeat Edge Pixels": 1
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Tile",
+     "ADBE Box Blur2"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 1
+   },
+   "fits": {
+    "aspect": "vertical",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Motion Tile: Output Height 200%, Mirror Edges on",
+    "Fast Box Blur: Blur Radius 30, Iterations 2, Repeat Edge Pixels on"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "box blur is cheaper than a large Gaussian"
+   },
+   "avoidWhen": [
+    "the selected layer is the main clip, not a duplicate underneath"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "vr-punchin-sharpen",
+   "name": "Sharpen a punched-in crop",
+   "family": "sharpen",
+   "intents": [
+    "vertical-reframe",
+    "cleanup"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Unsharp Mask2",
+      "displayName": "Unsharp Mask",
+      "props": {
+       "Amount": 90,
+       "Radius": 1.5,
+       "Threshold": 0
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Unsharp Mask2"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "vertical",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Unsharp Mask: Amount 90, Radius 1.5, Threshold 0 (restores edge contrast after scaling up)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "small-radius sharpen"
+   },
+   "avoidWhen": [
+    "footage at 100% scale (oversharpens)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "qd-warm-skin",
+   "name": "Warm, gentle skin tone",
+   "family": "grade-warm",
+   "intents": [
+    "quiet-dialogue"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE PhotoFilterPS",
+      "displayName": "Photo Filter",
+      "props": {
+       "Density": 15
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE PhotoFilterPS"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     2,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Photo Filter: default Warming Filter (85), Density 15%"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one colour multiply"
+   },
+   "avoidWhen": [
+    "already warm footage",
+    "game footage with a set colour palette"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "qd-soft-halation",
+   "name": "Soft halation",
+   "family": "glow",
+   "intents": [
+    "quiet-dialogue",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Glo2",
+      "displayName": "Glow",
+      "props": {
+       "Glow Threshold": 80,
+       "Glow Radius": 40,
+       "Glow Intensity": 0.3
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Glo2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     1.5,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Glow: Threshold 80%, Radius 40, Intensity 0.3 (highlights bloom softly)"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "medium-radius blur on the whole frame"
+   },
+   "avoidWhen": [
+    "low-contrast footage (no highlights to bloom)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "qd-film-grain",
+   "name": "Fine moving grain",
+   "family": "grain",
+   "intents": [
+    "quiet-dialogue",
+    "long-hold"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Noise",
+      "displayName": "Noise",
+      "props": {
+       "Amount of Noise": 3
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Noise"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     1.5,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Noise: Amount 3% (changes every frame, keeps still shots alive and hides banding)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "random per-pixel noise"
+   },
+   "avoidWhen": [
+    "clean motion-graphics shots",
+    "heavily compressed delivery at low bitrate"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "qd-gentle-contrast",
+   "name": "Gentle contrast and vibrance",
+   "family": "grade-contrast",
+   "intents": [
+    "quiet-dialogue"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Contrast": 12
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Vibrance",
+      "displayName": "Vibrance",
+      "props": {
+       "Vibrance": 15
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Brightness & Contrast 2",
+     "ADBE Vibrance"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Brightness & Contrast: Contrast 12",
+    "Vibrance: Vibrance 15"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "per-pixel colour math"
+   },
+   "avoidWhen": [
+    "already punchy grades"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "qd-muted-tritone",
+   "name": "Muted tritone mood",
+   "family": "grade-tone",
+   "intents": [
+    "quiet-dialogue",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Tritone",
+      "displayName": "Tritone",
+      "props": {
+       "Blend With Original": 70
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Tritone"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     1.5,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Tritone: default highlights/midtones/shadows, Blend With Original 70%"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "per-pixel colour mapping"
+   },
+   "avoidWhen": [
+    "game footage whose colours carry meaning"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "lh-heat-breath",
+   "name": "Breathing drift for held shots",
+   "family": "warp",
+   "intents": [
+    "long-hold",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Wave Warp",
+      "displayName": "Wave Warp",
+      "props": {
+       "Wave Height": 2,
+       "Wave Width": 240,
+       "Wave Speed": 0.25
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Wave Warp"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     4,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Wave Warp: Height 2, Width 240, Speed 0.25 (slow shimmer, moves by itself)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "simple per-row displacement"
+   },
+   "avoidWhen": [
+    "text or UI in the frame (it wobbles)",
+    "edges of the frame are visible (slight edge pull)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "lh-bulge-focus",
+   "name": "Lens bulge on centre",
+   "family": "lens",
+   "intents": [
+    "emphasis",
+    "long-hold",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Bulge",
+      "displayName": "Bulge",
+      "props": {
+       "Horizontal Radius": 300,
+       "Vertical Radius": 300,
+       "Bulge Height": 0.6
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Bulge"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "avoid",
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Bulge: radius 300 x 300 at the layer centre, Height 0.6"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "single displacement"
+   },
+   "avoidWhen": [
+    "subject is not near the centre",
+    "captions over the centre"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "cl-key-edge-choke",
+   "name": "Tighten keyed edges",
+   "family": "matte",
+   "intents": [
+    "cleanup",
+    "matte-edges"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Simple Choker",
+      "displayName": "Simple Choker",
+      "props": {
+       "Choke Matte": 1.5
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Simple Choker"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Simple Choker: Choke Matte 1.5 (edges pulled in 1.5 px)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "alpha-only operation"
+   },
+   "avoidWhen": [
+    "layers without transparency (no visible change)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "cl-soft-capture-sharpen",
+   "name": "Light sharpen for soft capture",
+   "family": "sharpen",
+   "intents": [
+    "cleanup"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Sharpen",
+      "displayName": "Sharpen",
+      "props": {
+       "Sharpen Amount": 20
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Sharpen"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Sharpen: Amount 20"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "GPU-accelerated"
+   },
+   "avoidWhen": [
+    "noisy or blocky capture"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "em-hero-pop",
+   "name": "Hero-shot colour pop",
+   "family": "grade-pop",
+   "intents": [
+    "punchy-reveal",
+    "emphasis"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Vibrance",
+      "displayName": "Vibrance",
+      "props": {
+       "Vibrance": 35
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Contrast": 20
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Vibrance",
+     "ADBE Brightness & Contrast 2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Vibrance: Vibrance 35",
+    "Brightness & Contrast: Contrast 20"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "per-pixel colour math"
+   },
+   "avoidWhen": [
+    "skin close-ups (vibrance can go orange)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tp-twixtor-slowmo",
+   "name": "Twixtor Pro slow motion 50%",
+   "family": "retime",
+   "intents": [
+    "smooth-move",
+    "emphasis"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "Twixtor 45",
+      "displayName": "Twixtor Pro",
+      "props": {
+       "Speed %": 50
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "Twixtor 45"
+    ],
+    "layerTypes": [
+     "footage"
+    ],
+    "minSelection": 1,
+    "maxSelection": 1
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0.3,
+     15
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "footage"
+    ]
+   },
+   "visibleChanges": [
+    "Twixtor Pro: Speed 50% (optical-flow slow motion)"
+   ],
+   "renderCost": {
+    "level": "high",
+    "reason": "optical-flow interpolation per frame"
+   },
+   "avoidWhen": [
+    "duplicate frames or hard cuts (run Check footage cadence first; mark cuts in Src: Mark Segments)",
+    "unlicensed install (watermark)"
+   ],
+   "thirdParty": true,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tp-deepglow-bloom",
+   "name": "Deep Glow bloom",
+   "family": "glow",
+   "intents": [
+    "punchy-reveal",
+    "title-entrance",
+    "impact-hit"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "PEDG2",
+      "displayName": "Deep Glow 2"
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "PEDG2"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp",
+     "solid",
+     "shape",
+     "text",
+     "adjustment"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "footage",
+     "precomp",
+     "solid",
+     "shape",
+     "text",
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Deep Glow 2: default settings (physically based bloom)"
+   ],
+   "renderCost": {
+    "level": "high",
+    "reason": "multi-pass bloom, slow at 4K"
+   },
+   "avoidWhen": [
+    "low-powered machine during preview"
+   ],
+   "thirdParty": true,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tp-rsmb-smooth",
+   "name": "ReelSmart motion blur",
+   "family": "mb",
+   "intents": [
+    "smooth-move",
+    "cleanup"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "Smart Motion Blur 3.x",
+      "displayName": "RSMB"
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "Smart Motion Blur 3.x"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": "any",
+    "captionArea": "any",
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "RSMB: default settings (vector motion blur from the footage's own motion)"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "motion vectors per frame"
+   },
+   "avoidWhen": [
+    "footage with duplicate frames"
+   ],
+   "thirdParty": true,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tp-uni-chromatic-hit",
+   "name": "Chromatic aberration hit (Universe)",
+   "family": "chroma",
+   "intents": [
+    "impact-hit",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "Universe_Distort_Chromatic_Aberration",
+      "displayName": "uni.Chromatic Aberration"
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "Universe_Distort_Chromatic_Aberration"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     0.6
+    ],
+    "nearBeat": true,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "uni.Chromatic Aberration: default settings (RGB fringe)"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "GPU effect, needs an active Universe licence"
+   },
+   "avoidWhen": [
+    "captions on screen"
+   ],
+   "thirdParty": true,
+   "provenance": "original, written for this project"
+  },
+  {
+   "id": "tp-uni-camera-shake",
+   "name": "Camera shake on the hit (Universe)",
+   "family": "shake",
+   "intents": [
+    "impact-hit"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "Universe_Distort_Camera_Shake_Pro",
+      "displayName": "uni.Camera Shake"
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "Universe_Distort_Camera_Shake_Pro"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0.05,
+     1.5
+    ],
+    "nearBeat": true,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "uni.Camera Shake: default settings (moves by itself, no keyframes)"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "GPU effect, needs an active Universe licence"
+   },
+   "avoidWhen": [
+    "dialogue",
+    "captions on screen"
+   ],
+   "thirdParty": true,
+   "provenance": "original, written for this project"
+  }
+ ]
+}

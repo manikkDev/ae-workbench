@@ -1,0 +1,28 @@
+﻿click_060              ours    n=  30/  30 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=1.0 med=0.32ms p95=0.68ms lvl=ok pass=True ok t=0.4s peak=5MB dbF=1.00
+click_060              librosa n=  30/  28 F24=0.966/x0 F30=0.966/x0 F60=0.759/x6 F70=0.966 mirF=0.98 med=19.46ms p95=28.93ms lvl=ok pass=False  t=8.3s
+click_090_t0           ours    n=  45/  45 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=1.0 med=0.18ms p95=0.54ms lvl=ok pass=True ok t=0.5s peak=5MB dbF=1.00
+click_090_t0           librosa n=  45/  42 F24=0.966/x0 F30=0.966/x0 F60=0.782/x8 F70=0.966 mirF=1.0 med=17.87ms p95=27.91ms lvl=ok pass=False  t=0.2s
+click_120_offset       ours    n=  58/  58 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=1.0 med=0.32ms p95=0.68ms lvl=ok pass=True ok t=1.0s peak=5MB dbF=1.00
+click_120_offset       librosa n=  58/  57 F24=0.991/x0 F30=0.991/x0 F60=0.609/x22 F70=0.991 mirF=0.99 med=18.37ms p95=27.72ms lvl=ok pass=False  t=0.5s
+click_128_trim         ours    n=  64/  64 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=1.0 med=0.34ms p95=0.43ms lvl=ok pass=True ok t=0.8s peak=5MB dbF=1.00
+click_128_trim         librosa n=  64/  63 F24=0.992/x0 F30=0.992/x0 F60=0.740/x16 F70=0.992 mirF=1.0 med=17.87ms p95=29.23ms lvl=ok pass=False  t=0.4s
+click_174              ours    n=  87/  87 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=1.0 med=0.32ms p95=0.65ms lvl=ok pass=True ok t=0.9s peak=5MB dbF=1.00
+click_174              librosa n=  87/  84 F24=0.982/x0 F30=0.982/x0 F60=0.784/x17 F70=0.982 mirF=0.979 med=17.71ms p95=27.56ms lvl=ok pass=False  t=0.3s
+click_long_1273_48k    ours    n=1273/1273 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=1.0 med=0.29ms p95=0.60ms lvl=ok pass=True ok t=8.4s peak=36MB dbF=1.00 drift=-0.003ms/min
+click_long_1273_48k    librosa n=1273/1273 F24=1.000/x0 F30=1.000/x0 F60=0.772/x290 F70=1.000 mirF=1.0 med=18.17ms p95=28.64ms lvl=ok pass=False  t=7.8s drift=-0.005ms/min
+click_tempo_change     ours    n=  77/  77 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=1.0 med=0.36ms p95=0.68ms lvl=ok pass=True ok t=0.5s peak=5MB dbF=1.00
+click_tempo_change     librosa n=  77/  87 F24=0.659/x33 F30=0.659/x33 F60=0.524/x44 F70=0.659 mirF=0.712 med=16.89ms p95=28.28ms lvl=ok pass=False  t=0.1s
+drums_halftime         ours    n=  96/  96 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=1.0 med=0.32ms p95=0.66ms lvl=ok pass=None ok t=0.6s peak=5MB dbF=1.00
+drums_halftime         librosa n=  96/  95 F24=0.995/x0 F30=0.995/x0 F60=0.461/x51 F70=0.995 mirF=1.0 med=25.69ms p95=36.53ms lvl=ok pass=None  t=0.1s
+drums_sparse_intro     ours    n=  96/ 192 F24=0.667/x96 F30=0.667/x96 F60=0.667/x96 F70=0.667 mirF=0.667 med=0.34ms p95=0.66ms lvl=double pass=None ok t=0.7s peak=5MB fix={'transform': 'half:0', 'F70': 1.0} dbF=0.67
+drums_sparse_intro     librosa n=  96/  63 F24=0.792/x0 F30=0.792/x0 F60=0.415/x30 F70=0.792 mirF=0.834 med=24.24ms p95=33.58ms lvl=ok pass=None  t=0.1s
+drums_syncopated       ours    n=  64/  64 F24=0.000/x64 F30=0.000/x64 F60=0.000/x64 F70=0.000 mirF=0.0 med=nanms p95=nanms lvl=ok pass=None ok t=0.4s peak=5MB fix={'transform': 'shift:-0.5', 'F70': 1.0} dbF=0.00
+drums_syncopated       librosa n=  64/  63 F24=0.000/x63 F30=0.000/x63 F60=0.000/x63 F70=0.000 mirF=0.0 med=nanms p95=nanms lvl=ok pass=None  t=0.1s
+noise_m30              ours    n=   0/   0 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=None med=nanms p95=nanms lvl=None pass=True low_confidence t=0.2s peak=5MB
+noise_m30              librosa n=   0/  43 F24=0.000/x43 F30=0.000/x43 F60=0.000/x43 F70=0.000 mirF=None med=nanms p95=nanms lvl=None pass=False  t=0.1s
+noise_m60              ours    n=   0/   0 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=None med=nanms p95=nanms lvl=None pass=True low_confidence t=0.2s peak=5MB
+noise_m60              librosa n=   0/  41 F24=0.000/x41 F30=0.000/x41 F60=0.000/x41 F70=0.000 mirF=None med=nanms p95=nanms lvl=None pass=False  t=0.0s
+silence                ours    n=   0/   0 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=None med=nanms p95=nanms lvl=None pass=True silence t=0.1s peak=5MB
+silence                librosa n=   0/   0 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 mirF=None med=nanms p95=nanms lvl=None pass=True  t=0.0s
+
+STRICT: 10/10 pass; failing: []

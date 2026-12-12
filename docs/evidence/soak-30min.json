@@ -1,0 +1,803 @@
+{
+ "minutes": 30,
+ "started": "2026-12-11T21:37:39.394Z",
+ "cycles": 174,
+ "errors": [
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed",
+  "beats.detect(cancelled): Beat analysis failed"
+ ],
+ "hangs": 0,
+ "cancels": 58,
+ "cancelLeftPartial": 0,
+ "reloads": 8,
+ "samples": [
+  {
+   "t": 0,
+   "AeSampler": {
+    "privMB": 27.1,
+    "handles": 305,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12044.9,
+    "handles": 4664,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 143.3,
+    "handles": 1900,
+    "n": 3
+   },
+   "python": {
+    "privMB": 3771.8,
+    "handles": 769,
+    "n": 4
+   }
+  },
+  {
+   "t": 1,
+   "AeSampler": {
+    "privMB": 27.7,
+    "handles": 306,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12044,
+    "handles": 4658,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 147.7,
+    "handles": 1888,
+    "n": 3
+   },
+   "python": {
+    "privMB": 3771.8,
+    "handles": 769,
+    "n": 4
+   }
+  },
+  {
+   "t": 2,
+   "AeSampler": {
+    "privMB": 27.5,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12035.7,
+    "handles": 4607,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 147,
+    "handles": 1874,
+    "n": 3
+   },
+   "python": {
+    "privMB": 3771.7000000000003,
+    "handles": 769,
+    "n": 4
+   }
+  },
+  {
+   "t": 3,
+   "AeSampler": {
+    "privMB": 27.6,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12035.7,
+    "handles": 4613,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 149.7,
+    "handles": 1885,
+    "n": 3
+   }
+  },
+  {
+   "t": 4,
+   "AeSampler": {
+    "privMB": 27,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12035.9,
+    "handles": 4613,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 156.6,
+    "handles": 1864,
+    "n": 3
+   },
+   "python": {
+    "privMB": 3425.6000000000004,
+    "handles": 706,
+    "n": 4
+   }
+  },
+  {
+   "t": 5,
+   "AeSampler": {
+    "privMB": 27.2,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12035.9,
+    "handles": 4613,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 153.89999999999998,
+    "handles": 1863,
+    "n": 3
+   },
+   "python": {
+    "privMB": 3425.4000000000005,
+    "handles": 700,
+    "n": 4
+   }
+  },
+  {
+   "t": 6,
+   "AeSampler": {
+    "privMB": 27.5,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12034.8,
+    "handles": 4604,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 156.6,
+    "handles": 1870,
+    "n": 3
+   },
+   "python": {
+    "privMB": 3425.4000000000005,
+    "handles": 696,
+    "n": 4
+   }
+  },
+  {
+   "t": 7,
+   "AeSampler": {
+    "privMB": 27.5,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12034.8,
+    "handles": 4604,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 159,
+    "handles": 1881,
+    "n": 3
+   },
+   "python": {
+    "privMB": 2705.3999999999996,
+    "handles": 947,
+    "n": 6
+   }
+  },
+  {
+   "t": 8,
+   "AeSampler": {
+    "privMB": 27.7,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12034.9,
+    "handles": 4604,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 156.4,
+    "handles": 1868,
+    "n": 3
+   }
+  },
+  {
+   "t": 9,
+   "AeSampler": {
+    "privMB": 27.8,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12034.9,
+    "handles": 4604,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 160.9,
+    "handles": 1863,
+    "n": 3
+   },
+   "python": {
+    "privMB": 4808,
+    "handles": 604,
+    "n": 2
+   }
+  },
+  {
+   "t": 10,
+   "AeSampler": {
+    "privMB": 26.3,
+    "handles": 303,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12036,
+    "handles": 4611,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 164.6,
+    "handles": 1914,
+    "n": 3
+   },
+   "python": {
+    "privMB": 1250.8999999999999,
+    "handles": 307,
+    "n": 2
+   }
+  },
+  {
+   "t": 11,
+   "AeSampler": {
+    "privMB": 28,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12036,
+    "handles": 4611,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 168.3,
+    "handles": 1866,
+    "n": 3
+   },
+   "python": {
+    "privMB": 5250.6,
+    "handles": 1038,
+    "n": 6
+   }
+  },
+  {
+   "t": 12,
+   "AeSampler": {
+    "privMB": 28.1,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12036,
+    "handles": 4611,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 166.8,
+    "handles": 1870,
+    "n": 3
+   },
+   "python": {
+    "privMB": 2311.5,
+    "handles": 273,
+    "n": 2
+   }
+  },
+  {
+   "t": 14,
+   "AeSampler": {
+    "privMB": 28.1,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12036,
+    "handles": 4611,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 166.7,
+    "handles": 1864,
+    "n": 3
+   },
+   "python": {
+    "privMB": 2337.4,
+    "handles": 273,
+    "n": 2
+   }
+  },
+  {
+   "t": 15,
+   "AeSampler": {
+    "privMB": 27.3,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12034.9,
+    "handles": 4604,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 169.9,
+    "handles": 1868,
+    "n": 3
+   },
+   "python": {
+    "privMB": 726.4,
+    "handles": 275,
+    "n": 2
+   }
+  },
+  {
+   "t": 16,
+   "AeSampler": {
+    "privMB": 27.5,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12034.9,
+    "handles": 4604,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 170.89999999999998,
+    "handles": 1872,
+    "n": 3
+   },
+   "python": {
+    "privMB": 5656.599999999999,
+    "handles": 882,
+    "n": 4
+   }
+  },
+  {
+   "t": 17,
+   "AeSampler": {
+    "privMB": 27.4,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12036.1,
+    "handles": 4611,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 169.89999999999998,
+    "handles": 1872,
+    "n": 3
+   },
+   "python": {
+    "privMB": 2338.4,
+    "handles": 275,
+    "n": 2
+   }
+  },
+  {
+   "t": 18,
+   "AeSampler": {
+    "privMB": 27.5,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12036.1,
+    "handles": 4615,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 170,
+    "handles": 1885,
+    "n": 3
+   },
+   "python": {
+    "privMB": 2305,
+    "handles": 275,
+    "n": 2
+   }
+  },
+  {
+   "t": 19,
+   "AeSampler": {
+    "privMB": 27.7,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12035.9,
+    "handles": 4606,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 174.5,
+    "handles": 1874,
+    "n": 3
+   },
+   "python": {
+    "privMB": 1944.1,
+    "handles": 278,
+    "n": 2
+   }
+  },
+  {
+   "t": 20,
+   "AeSampler": {
+    "privMB": 27.9,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12039.2,
+    "handles": 4607,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 174.8,
+    "handles": 1868,
+    "n": 3
+   },
+   "python": {
+    "privMB": 5037.900000000001,
+    "handles": 878,
+    "n": 4
+   }
+  },
+  {
+   "t": 21,
+   "AeSampler": {
+    "privMB": 25.6,
+    "handles": 303,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12041.8,
+    "handles": 4607,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 179,
+    "handles": 1921,
+    "n": 3
+   },
+   "python": {
+    "privMB": 4152.2,
+    "handles": 834,
+    "n": 4
+   }
+  },
+  {
+   "t": 22,
+   "AeSampler": {
+    "privMB": 27.6,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12045.3,
+    "handles": 4607,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 180.3,
+    "handles": 1875,
+    "n": 3
+   },
+   "python": {
+    "privMB": 4022.3,
+    "handles": 834,
+    "n": 4
+   }
+  },
+  {
+   "t": 23,
+   "AeSampler": {
+    "privMB": 28.3,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12050.9,
+    "handles": 4518,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 181.3,
+    "handles": 1877,
+    "n": 3
+   },
+   "python": {
+    "privMB": 4927.6,
+    "handles": 876,
+    "n": 4
+   }
+  },
+  {
+   "t": 24,
+   "AeSampler": {
+    "privMB": 28.3,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12056.5,
+    "handles": 4524,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 181.2,
+    "handles": 1874,
+    "n": 3
+   },
+   "python": {
+    "privMB": 757.3,
+    "handles": 277,
+    "n": 2
+   }
+  },
+  {
+   "t": 25,
+   "AeSampler": {
+    "privMB": 27.5,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12056.6,
+    "handles": 4513,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 185.89999999999998,
+    "handles": 1878,
+    "n": 3
+   },
+   "python": {
+    "privMB": 3904,
+    "handles": 834,
+    "n": 4
+   }
+  },
+  {
+   "t": 26,
+   "AeSampler": {
+    "privMB": 27.5,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12061.8,
+    "handles": 4520,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 184.6,
+    "handles": 1881,
+    "n": 3
+   },
+   "python": {
+    "privMB": 758.4,
+    "handles": 277,
+    "n": 2
+   }
+  },
+  {
+   "t": 27,
+   "AeSampler": {
+    "privMB": 27.7,
+    "handles": 302,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12067.6,
+    "handles": 4520,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 184.6,
+    "handles": 1873,
+    "n": 3
+   },
+   "python": {
+    "privMB": 2338.6000000000004,
+    "handles": 277,
+    "n": 2
+   }
+  },
+  {
+   "t": 28,
+   "AeSampler": {
+    "privMB": 27.3,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12071,
+    "handles": 4508,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 189.7,
+    "handles": 1901,
+    "n": 3
+   },
+   "python": {
+    "privMB": 2316.9,
+    "handles": 277,
+    "n": 2
+   }
+  },
+  {
+   "t": 29,
+   "AeSampler": {
+    "privMB": 28.2,
+    "handles": 304,
+    "n": 1
+   },
+   "AfterFX": {
+    "privMB": 12077.9,
+    "handles": 4515,
+    "n": 1
+   },
+   "panel": {
+    "privMB": 190.8,
+    "handles": 1887,
+    "n": 3
+   },
+   "python": {
+    "privMB": 2322.9,
+    "handles": 277,
+    "n": 2
+   }
+  }
+ ],
+ "latency": {
+  "inspect": {
+   "n": 174,
+   "median": 14,
+   "p95": 20
+  },
+  "beats.detect(cancelled)": {
+   "n": 58,
+   "median": 1052,
+   "p95": 1088
+  },
+  "markers.list": {
+   "n": 58,
+   "median": 23,
+   "p95": 41
+  },
+  "preset.list": {
+   "n": 58,
+   "median": 13,
+   "p95": 19
+  },
+  "beats.detect": {
+   "n": 58,
+   "median": 1445,
+   "p95": 1863
+  },
+  "markers.plan": {
+   "n": 58,
+   "median": 21,
+   "p95": 27
+  },
+  "markers.apply": {
+   "n": 58,
+   "median": 650,
+   "p95": 915
+  }
+ },
+ "final": {
+  "AeSampler": {
+   "privMB": 28.3,
+   "handles": 302,
+   "n": 1
+  },
+  "AfterFX": {
+   "privMB": 12082.1,
+   "handles": 4515,
+   "n": 1
+  },
+  "panel": {
+   "privMB": 189.8,
+   "handles": 1875,
+   "n": 3
+  },
+  "python": {
+   "privMB": 2346.6000000000004,
+   "handles": 277,
+   "n": 2
+  }
+ },
+ "leakedWorkers": 2,
+ "partialDirsLeft": 0,
+ "growth": {
+  "AfterFX": {
+   "privMB": 33.9,
+   "handles": -143
+  },
+  "panel": {
+   "privMB": 43.1,
+   "handles": -1
+  },
+  "AeSampler": {
+   "privMB": 0.5,
+   "handles": -2
+  }
+ }
+}

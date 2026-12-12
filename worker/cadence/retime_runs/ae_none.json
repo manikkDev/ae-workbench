@@ -1,0 +1,2844 @@
+{
+ "candidate": "../../fixtures/generated/renders/retime_none.avi",
+ "frames_compared": 180,
+ "candidate_frames": 180,
+ "offset": 0,
+ "thresholds": {
+  "psnr": 30.0,
+  "ssim": 0.9
+ },
+ "withheld": {
+  "n": 90,
+  "psnr": 22.483,
+  "ssim": 0.907,
+  "failures": 90
+ },
+ "passthrough": {
+  "n": 90,
+  "psnr": 52.241,
+  "ssim": 0.996
+ },
+ "by_tag": {
+  "adjacent_flash": {
+   "n": 2,
+   "psnr": 15.358,
+   "ssim": 0.802,
+   "fail": 2
+  },
+  "disocclusion": {
+   "n": 16,
+   "psnr": 22.659,
+   "ssim": 0.912,
+   "fail": 16
+  },
+  "fast_crossing": {
+   "n": 16,
+   "psnr": 23.58,
+   "ssim": 0.947,
+   "fail": 16
+  },
+  "fast_pan": {
+   "n": 45,
+   "psnr": 20.745,
+   "ssim": 0.878,
+   "fail": 45
+  },
+  "pop_on_off": {
+   "n": 2,
+   "psnr": 26.95,
+   "ssim": 0.951,
+   "fail": 2
+  },
+  "shot_boundary": {
+   "n": 1,
+   "psnr": 16.992,
+   "ssim": 0.829,
+   "fail": 1
+  },
+  "thin_line": {
+   "n": 90,
+   "psnr": 22.483,
+   "ssim": 0.907,
+   "fail": 90
+  }
+ },
+ "failures": [
+  {
+   "frame": 1,
+   "psnr": 26.965,
+   "ssim": 0.9514,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 3,
+   "psnr": 26.987,
+   "ssim": 0.9517,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 5,
+   "psnr": 26.905,
+   "ssim": 0.9508,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 7,
+   "psnr": 26.894,
+   "ssim": 0.9508,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 9,
+   "psnr": 26.943,
+   "ssim": 0.9515,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 11,
+   "psnr": 26.889,
+   "ssim": 0.9509,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 13,
+   "psnr": 26.906,
+   "ssim": 0.9512,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 15,
+   "psnr": 26.929,
+   "ssim": 0.951,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 17,
+   "psnr": 26.965,
+   "ssim": 0.9519,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 19,
+   "psnr": 26.93,
+   "ssim": 0.9513,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 21,
+   "psnr": 26.915,
+   "ssim": 0.9511,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 23,
+   "psnr": 26.944,
+   "ssim": 0.9514,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 25,
+   "psnr": 22.246,
+   "ssim": 0.9472,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 27,
+   "psnr": 22.102,
+   "ssim": 0.9437,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 29,
+   "psnr": 22.141,
+   "ssim": 0.9443,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 31,
+   "psnr": 22.159,
+   "ssim": 0.9445,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 33,
+   "psnr": 22.608,
+   "ssim": 0.9452,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 35,
+   "psnr": 22.717,
+   "ssim": 0.9444,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 37,
+   "psnr": 22.129,
+   "ssim": 0.9439,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 39,
+   "psnr": 22.132,
+   "ssim": 0.9444,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 41,
+   "psnr": 22.14,
+   "ssim": 0.9439,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 43,
+   "psnr": 22.103,
+   "ssim": 0.9442,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 45,
+   "psnr": 22.47,
+   "ssim": 0.9451,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 47,
+   "psnr": 24.58,
+   "ssim": 0.95,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 49,
+   "psnr": 26.917,
+   "ssim": 0.9513,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 51,
+   "psnr": 26.921,
+   "ssim": 0.9511,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 53,
+   "psnr": 26.938,
+   "ssim": 0.9514,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 55,
+   "psnr": 26.97,
+   "ssim": 0.9517,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "pop_on_off",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 57,
+   "psnr": 26.931,
+   "ssim": 0.951,
+   "tags": [
+    "thin_line",
+    "pop_on_off",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 59,
+   "psnr": 23.697,
+   "ssim": 0.9274,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 61,
+   "psnr": 23.687,
+   "ssim": 0.9272,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 63,
+   "psnr": 23.713,
+   "ssim": 0.9277,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 65,
+   "psnr": 23.714,
+   "ssim": 0.9271,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 67,
+   "psnr": 23.697,
+   "ssim": 0.9271,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 69,
+   "psnr": 23.717,
+   "ssim": 0.9277,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "adjacent_flash",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 71,
+   "psnr": 7.0,
+   "ssim": 0.6764,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "adjacent_flash",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 73,
+   "psnr": 23.669,
+   "ssim": 0.9271,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 75,
+   "psnr": 23.681,
+   "ssim": 0.9269,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 77,
+   "psnr": 23.705,
+   "ssim": 0.9278,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 79,
+   "psnr": 23.699,
+   "ssim": 0.9272,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 81,
+   "psnr": 23.704,
+   "ssim": 0.9271,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 83,
+   "psnr": 23.711,
+   "ssim": 0.9275,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 85,
+   "psnr": 23.724,
+   "ssim": 0.9278,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 87,
+   "psnr": 23.717,
+   "ssim": 0.9271,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 89,
+   "psnr": 23.706,
+   "ssim": 0.9272,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 91,
+   "psnr": 16.992,
+   "ssim": 0.8287,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "shot_boundary",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 93,
+   "psnr": 20.839,
+   "ssim": 0.8797,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 95,
+   "psnr": 20.82,
+   "ssim": 0.8792,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 97,
+   "psnr": 20.842,
+   "ssim": 0.8797,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 99,
+   "psnr": 20.83,
+   "ssim": 0.8792,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 101,
+   "psnr": 20.803,
+   "ssim": 0.8787,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 103,
+   "psnr": 20.797,
+   "ssim": 0.8789,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 105,
+   "psnr": 20.813,
+   "ssim": 0.8791,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 107,
+   "psnr": 20.823,
+   "ssim": 0.8789,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 109,
+   "psnr": 20.806,
+   "ssim": 0.8786,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 111,
+   "psnr": 20.836,
+   "ssim": 0.8792,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 113,
+   "psnr": 20.809,
+   "ssim": 0.8784,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 115,
+   "psnr": 20.803,
+   "ssim": 0.8784,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 117,
+   "psnr": 20.783,
+   "ssim": 0.8778,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 119,
+   "psnr": 20.767,
+   "ssim": 0.8776,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 121,
+   "psnr": 20.766,
+   "ssim": 0.8778,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 123,
+   "psnr": 20.802,
+   "ssim": 0.8785,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 125,
+   "psnr": 20.825,
+   "ssim": 0.879,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 127,
+   "psnr": 20.843,
+   "ssim": 0.8793,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 129,
+   "psnr": 20.856,
+   "ssim": 0.8794,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 131,
+   "psnr": 20.855,
+   "ssim": 0.8792,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 133,
+   "psnr": 20.881,
+   "ssim": 0.8798,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 135,
+   "psnr": 20.861,
+   "ssim": 0.8798,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 137,
+   "psnr": 20.862,
+   "ssim": 0.8797,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 139,
+   "psnr": 20.87,
+   "ssim": 0.8802,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 141,
+   "psnr": 20.874,
+   "ssim": 0.8802,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 143,
+   "psnr": 20.876,
+   "ssim": 0.8801,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 145,
+   "psnr": 20.878,
+   "ssim": 0.8802,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 147,
+   "psnr": 20.836,
+   "ssim": 0.8797,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 149,
+   "psnr": 20.816,
+   "ssim": 0.8791,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 151,
+   "psnr": 20.802,
+   "ssim": 0.8794,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 153,
+   "psnr": 20.815,
+   "ssim": 0.8798,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 155,
+   "psnr": 20.843,
+   "ssim": 0.8803,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 157,
+   "psnr": 20.85,
+   "ssim": 0.8803,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 159,
+   "psnr": 20.85,
+   "ssim": 0.8806,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 161,
+   "psnr": 20.849,
+   "ssim": 0.8806,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 163,
+   "psnr": 20.843,
+   "ssim": 0.8804,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 165,
+   "psnr": 20.867,
+   "ssim": 0.8814,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 167,
+   "psnr": 20.862,
+   "ssim": 0.881,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 169,
+   "psnr": 20.817,
+   "ssim": 0.8806,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 171,
+   "psnr": 20.822,
+   "ssim": 0.8808,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 173,
+   "psnr": 20.83,
+   "ssim": 0.881,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 175,
+   "psnr": 20.842,
+   "ssim": 0.8813,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 177,
+   "psnr": 20.806,
+   "ssim": 0.8803,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 179,
+   "psnr": 20.778,
+   "ssim": 0.8794,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  }
+ ],
+ "worst10": [
+  {
+   "frame": 71,
+   "psnr": 7.0,
+   "ssim": 0.6764,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "adjacent_flash",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 91,
+   "psnr": 16.992,
+   "ssim": 0.8287,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "shot_boundary",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 121,
+   "psnr": 20.766,
+   "ssim": 0.8778,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 119,
+   "psnr": 20.767,
+   "ssim": 0.8776,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 179,
+   "psnr": 20.778,
+   "ssim": 0.8794,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 117,
+   "psnr": 20.783,
+   "ssim": 0.8778,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 103,
+   "psnr": 20.797,
+   "ssim": 0.8789,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 123,
+   "psnr": 20.802,
+   "ssim": 0.8785,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 151,
+   "psnr": 20.802,
+   "ssim": 0.8794,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 101,
+   "psnr": 20.803,
+   "ssim": 0.8787,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "psnr": 52.127,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 1,
+   "psnr": 26.965,
+   "ssim": 0.9514,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 2,
+   "psnr": 52.127,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 3,
+   "psnr": 26.987,
+   "ssim": 0.9517,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 4,
+   "psnr": 52.127,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 5,
+   "psnr": 26.905,
+   "ssim": 0.9508,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 6,
+   "psnr": 52.127,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 7,
+   "psnr": 26.894,
+   "ssim": 0.9508,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 8,
+   "psnr": 52.127,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 9,
+   "psnr": 26.943,
+   "ssim": 0.9515,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 10,
+   "psnr": 52.127,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 11,
+   "psnr": 26.889,
+   "ssim": 0.9509,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 12,
+   "psnr": 52.126,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 13,
+   "psnr": 26.906,
+   "ssim": 0.9512,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 14,
+   "psnr": 52.126,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 15,
+   "psnr": 26.929,
+   "ssim": 0.951,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 16,
+   "psnr": 52.126,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 17,
+   "psnr": 26.965,
+   "ssim": 0.9519,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 18,
+   "psnr": 52.126,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 19,
+   "psnr": 26.93,
+   "ssim": 0.9513,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 20,
+   "psnr": 52.127,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 21,
+   "psnr": 26.915,
+   "ssim": 0.9511,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 22,
+   "psnr": 52.126,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 23,
+   "psnr": 26.944,
+   "ssim": 0.9514,
+   "tags": [
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 24,
+   "psnr": 52.126,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 25,
+   "psnr": 22.246,
+   "ssim": 0.9472,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 26,
+   "psnr": 52.188,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 27,
+   "psnr": 22.102,
+   "ssim": 0.9437,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 28,
+   "psnr": 52.189,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 29,
+   "psnr": 22.141,
+   "ssim": 0.9443,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 30,
+   "psnr": 52.187,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 31,
+   "psnr": 22.159,
+   "ssim": 0.9445,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 32,
+   "psnr": 52.186,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 33,
+   "psnr": 22.608,
+   "ssim": 0.9452,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 34,
+   "psnr": 52.182,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 35,
+   "psnr": 22.717,
+   "ssim": 0.9444,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 36,
+   "psnr": 52.185,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 37,
+   "psnr": 22.129,
+   "ssim": 0.9439,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 38,
+   "psnr": 52.187,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 39,
+   "psnr": 22.132,
+   "ssim": 0.9444,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 40,
+   "psnr": 52.187,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 41,
+   "psnr": 22.14,
+   "ssim": 0.9439,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 42,
+   "psnr": 52.187,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 43,
+   "psnr": 22.103,
+   "ssim": 0.9442,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 44,
+   "psnr": 52.186,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 45,
+   "psnr": 22.47,
+   "ssim": 0.9451,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 46,
+   "psnr": 52.149,
+   "ssim": 0.9956,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 47,
+   "psnr": 24.58,
+   "ssim": 0.95,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 48,
+   "psnr": 52.125,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 49,
+   "psnr": 26.917,
+   "ssim": 0.9513,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 50,
+   "psnr": 52.126,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 51,
+   "psnr": 26.921,
+   "ssim": 0.9511,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 52,
+   "psnr": 52.126,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 53,
+   "psnr": 26.938,
+   "ssim": 0.9514,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 54,
+   "psnr": 52.126,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 55,
+   "psnr": 26.97,
+   "ssim": 0.9517,
+   "tags": [
+    "thin_line",
+    "fast_crossing",
+    "pop_on_off",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 56,
+   "psnr": 52.125,
+   "ssim": 0.9955,
+   "tags": [
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 57,
+   "psnr": 26.931,
+   "ssim": 0.951,
+   "tags": [
+    "thin_line",
+    "pop_on_off",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 58,
+   "psnr": 52.43,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 59,
+   "psnr": 23.697,
+   "ssim": 0.9274,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 60,
+   "psnr": 52.431,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 61,
+   "psnr": 23.687,
+   "ssim": 0.9272,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 62,
+   "psnr": 52.433,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 63,
+   "psnr": 23.713,
+   "ssim": 0.9277,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 64,
+   "psnr": 52.432,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 65,
+   "psnr": 23.714,
+   "ssim": 0.9271,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 66,
+   "psnr": 52.433,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 67,
+   "psnr": 23.697,
+   "ssim": 0.9271,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 68,
+   "psnr": 52.431,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 69,
+   "psnr": 23.717,
+   "ssim": 0.9277,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "adjacent_flash",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 70,
+   "psnr": 53.803,
+   "ssim": 0.9968,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "flash",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 71,
+   "psnr": 7.0,
+   "ssim": 0.6764,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "adjacent_flash",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 72,
+   "psnr": 52.433,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 73,
+   "psnr": 23.669,
+   "ssim": 0.9271,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 74,
+   "psnr": 52.434,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 75,
+   "psnr": 23.681,
+   "ssim": 0.9269,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 76,
+   "psnr": 52.432,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 77,
+   "psnr": 23.705,
+   "ssim": 0.9278,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 78,
+   "psnr": 52.433,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 79,
+   "psnr": 23.699,
+   "ssim": 0.9272,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 80,
+   "psnr": 52.433,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 81,
+   "psnr": 23.704,
+   "ssim": 0.9271,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 82,
+   "psnr": 52.431,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 83,
+   "psnr": 23.711,
+   "ssim": 0.9275,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 84,
+   "psnr": 52.43,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 85,
+   "psnr": 23.724,
+   "ssim": 0.9278,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 86,
+   "psnr": 52.43,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 87,
+   "psnr": 23.717,
+   "ssim": 0.9271,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 88,
+   "psnr": 52.431,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 89,
+   "psnr": 23.706,
+   "ssim": 0.9272,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 90,
+   "psnr": 52.431,
+   "ssim": 0.9959,
+   "tags": [
+    "thin_line",
+    "disocclusion",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 91,
+   "psnr": 16.992,
+   "ssim": 0.8287,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "shot_boundary",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 92,
+   "psnr": 52.2,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 93,
+   "psnr": 20.839,
+   "ssim": 0.8797,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 94,
+   "psnr": 52.201,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 95,
+   "psnr": 20.82,
+   "ssim": 0.8792,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 96,
+   "psnr": 52.198,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 97,
+   "psnr": 20.842,
+   "ssim": 0.8797,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 98,
+   "psnr": 52.198,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 99,
+   "psnr": 20.83,
+   "ssim": 0.8792,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 100,
+   "psnr": 52.199,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 101,
+   "psnr": 20.803,
+   "ssim": 0.8787,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 102,
+   "psnr": 52.199,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 103,
+   "psnr": 20.797,
+   "ssim": 0.8789,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 104,
+   "psnr": 52.199,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 105,
+   "psnr": 20.813,
+   "ssim": 0.8791,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 106,
+   "psnr": 52.2,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 107,
+   "psnr": 20.823,
+   "ssim": 0.8789,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 108,
+   "psnr": 52.201,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 109,
+   "psnr": 20.806,
+   "ssim": 0.8786,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 110,
+   "psnr": 52.203,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 111,
+   "psnr": 20.836,
+   "ssim": 0.8792,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 112,
+   "psnr": 52.204,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 113,
+   "psnr": 20.809,
+   "ssim": 0.8784,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 114,
+   "psnr": 52.206,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 115,
+   "psnr": 20.803,
+   "ssim": 0.8784,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 116,
+   "psnr": 52.204,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 117,
+   "psnr": 20.783,
+   "ssim": 0.8778,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 118,
+   "psnr": 52.204,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 119,
+   "psnr": 20.767,
+   "ssim": 0.8776,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 120,
+   "psnr": 52.204,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 121,
+   "psnr": 20.766,
+   "ssim": 0.8778,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 122,
+   "psnr": 52.204,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 123,
+   "psnr": 20.802,
+   "ssim": 0.8785,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 124,
+   "psnr": 52.203,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 125,
+   "psnr": 20.825,
+   "ssim": 0.879,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 126,
+   "psnr": 52.201,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 127,
+   "psnr": 20.843,
+   "ssim": 0.8793,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 128,
+   "psnr": 52.199,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 129,
+   "psnr": 20.856,
+   "ssim": 0.8794,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 130,
+   "psnr": 52.196,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 131,
+   "psnr": 20.855,
+   "ssim": 0.8792,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 132,
+   "psnr": 52.199,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 133,
+   "psnr": 20.881,
+   "ssim": 0.8798,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 134,
+   "psnr": 52.197,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 135,
+   "psnr": 20.861,
+   "ssim": 0.8798,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 136,
+   "psnr": 52.195,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 137,
+   "psnr": 20.862,
+   "ssim": 0.8797,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 138,
+   "psnr": 52.193,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 139,
+   "psnr": 20.87,
+   "ssim": 0.8802,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 140,
+   "psnr": 52.193,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 141,
+   "psnr": 20.874,
+   "ssim": 0.8802,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 142,
+   "psnr": 52.194,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 143,
+   "psnr": 20.876,
+   "ssim": 0.8801,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 144,
+   "psnr": 52.193,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 145,
+   "psnr": 20.878,
+   "ssim": 0.8802,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 146,
+   "psnr": 52.192,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 147,
+   "psnr": 20.836,
+   "ssim": 0.8797,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 148,
+   "psnr": 52.19,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 149,
+   "psnr": 20.816,
+   "ssim": 0.8791,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 150,
+   "psnr": 52.192,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 151,
+   "psnr": 20.802,
+   "ssim": 0.8794,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 152,
+   "psnr": 52.193,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 153,
+   "psnr": 20.815,
+   "ssim": 0.8798,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 154,
+   "psnr": 52.193,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 155,
+   "psnr": 20.843,
+   "ssim": 0.8803,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 156,
+   "psnr": 52.195,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 157,
+   "psnr": 20.85,
+   "ssim": 0.8803,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 158,
+   "psnr": 52.196,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 159,
+   "psnr": 20.85,
+   "ssim": 0.8806,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 160,
+   "psnr": 52.197,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 161,
+   "psnr": 20.849,
+   "ssim": 0.8806,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 162,
+   "psnr": 52.195,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 163,
+   "psnr": 20.843,
+   "ssim": 0.8804,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 164,
+   "psnr": 52.194,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 165,
+   "psnr": 20.867,
+   "ssim": 0.8814,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 166,
+   "psnr": 52.196,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 167,
+   "psnr": 20.862,
+   "ssim": 0.881,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 168,
+   "psnr": 52.198,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 169,
+   "psnr": 20.817,
+   "ssim": 0.8806,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 170,
+   "psnr": 52.198,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 171,
+   "psnr": 20.822,
+   "ssim": 0.8808,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 172,
+   "psnr": 52.2,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 173,
+   "psnr": 20.83,
+   "ssim": 0.881,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 174,
+   "psnr": 52.2,
+   "ssim": 0.9955,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 175,
+   "psnr": 20.842,
+   "ssim": 0.8813,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 176,
+   "psnr": 52.2,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 177,
+   "psnr": 20.806,
+   "ssim": 0.8803,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  },
+  {
+   "frame": 178,
+   "psnr": 52.2,
+   "ssim": 0.9956,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "passthrough"
+   ]
+  },
+  {
+   "frame": 179,
+   "psnr": 20.778,
+   "ssim": 0.8794,
+   "tags": [
+    "fast_pan",
+    "thin_line",
+    "withheld"
+   ]
+  }
+ ]
+}

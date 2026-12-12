@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ae-workbench": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/mcp/server.js"]
+    }
+  }
+}

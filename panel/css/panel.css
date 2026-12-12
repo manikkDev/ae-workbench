@@ -1,0 +1,105 @@
+/* AE Workbench. Narrow dock first; widens gracefully. Palette follows After Effects' dark UI. */
+:root {
+  --bg: #232323; --panel: #2b2b2b; --raise: #353535; --line: #1a1a1a; --edge: #454545;
+  --text: #d6d6d6; --dim: #8f8f8f; --accent: #2d8ceb; --accent-ink: #fff; --ok: #5fbf77; --warn: #e0a83a; --bad: #e0604f;
+  --s1: 4px; --s2: 8px; --s3: 12px; --radius: 3px; --fs: 12px; --fs-s: 11px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); font: var(--fs)/1.4 "Segoe UI", system-ui, sans-serif; overflow: hidden; user-select: none; }
+#app { display: flex; flex-direction: column; height: 100%; min-width: 220px; }
+header { padding: var(--s2) var(--s2) 0; border-bottom: 1px solid var(--line); background: var(--panel); }
+main { flex: 1; overflow-y: auto; overflow-x: hidden; padding: var(--s2); }
+footer { border-top: 1px solid var(--line); background: var(--panel); }
+
+button, select, input, textarea { font: inherit; color: var(--text); background: var(--raise); border: 1px solid var(--edge); border-radius: var(--radius); }
+button { padding: 4px 9px; min-height: 24px; cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { background: #404040; border-color: #5a5a5a; }
+button:active:not(:disabled) { background: #2a2a2a; }
+button:disabled, button[aria-disabled="true"] { color: #6c6c6c; cursor: default; border-color: #3a3a3a; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.primary:hover:not(:disabled) { background: #4a9df0; }
+button.primary:disabled { background: #2c4a69; border-color: #2c4a69; color: #8fa5bb; }
+button.danger:hover:not(:disabled) { border-color: var(--bad); color: #fff; }
+button[aria-pressed="true"] { border-color: var(--accent); color: #fff; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input[type="text"], input[type="number"], textarea, select { padding: 4px 6px; min-height: 24px; width: 100%; user-select: text; }
+input[type="number"] { width: 64px; }
+textarea { resize: vertical; font-family: Consolas, monospace; font-size: var(--fs-s); }
+select { width: auto; max-width: 100%; }
+
+.pins { display: flex; gap: var(--s1); margin-bottom: var(--s2); }
+.pins button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; min-height: 28px; }
+.palette { position: relative; margin-bottom: var(--s2); }
+.qlist { position: absolute; z-index: 10; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 2px; list-style: none; background: #1e1e1e; border: 1px solid var(--edge); border-radius: var(--radius); max-height: 260px; overflow-y: auto; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+.qlist li { padding: 4px 6px; border-radius: 2px; display: flex; justify-content: space-between; gap: var(--s2); cursor: pointer; }
+.qlist li[aria-selected="true"] { background: var(--accent); color: #fff; }
+.qlist li .why { color: var(--dim); font-size: var(--fs-s); text-align: right; }
+.qlist li[aria-selected="true"] .why { color: #dbe9f8; }
+.qlist li.off { color: #777; }
+.tabs { display: flex; gap: 1px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--dim); padding: 5px 8px; }
+.tabs button[aria-selected="true"] { color: #fff; border-bottom-color: var(--accent); }
+
+h2 { font-size: var(--fs-s); text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: var(--s3) 0 var(--s1); font-weight: 600; }
+h2:first-child { margin-top: 0; }
+.row { display: flex; gap: var(--s1); margin-bottom: var(--s1); align-items: center; }
+.row.wrap { flex-wrap: wrap; }
+.row > input[type="text"] { flex: 1; min-width: 60px; }
+.hint { color: var(--dim); font-size: var(--fs-s); margin: 0 0 var(--s2); }
+.chk { display: flex; align-items: center; gap: 6px; margin: 2px 0; color: var(--text); }
+.num { display: inline-flex; align-items: center; gap: 4px; color: var(--dim); }
+details.opts { margin: var(--s1) 0 var(--s2); }
+details.opts summary { color: var(--dim); cursor: pointer; padding: 2px 0; }
+details.opts > *:not(summary) { margin-top: var(--s1); }
+
+.list { display: flex; flex-direction: column; gap: var(--s1); }
+.item { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 8px; }
+.item .t { display: flex; justify-content: space-between; gap: var(--s2); align-items: baseline; }
+.item .t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.item .m { color: var(--dim); font-size: var(--fs-s); overflow-wrap: anywhere; }
+.item .a { display: flex; gap: var(--s1); margin-top: var(--s1); flex-wrap: wrap; }
+.item.warn { border-color: #6b5320; } .item.bad { border-color: #6e2f27; }
+.tag { display: inline-block; padding: 0 5px; border-radius: 8px; background: #3a3a3a; color: var(--dim); font-size: 10px; margin-right: 3px; }
+.tag.preview { background: #6b5320; color: #ffe3a3; }
+.empty { color: var(--dim); text-align: center; padding: var(--s3); }
+.out { margin-top: var(--s2); color: var(--text); font-size: var(--fs-s); overflow-wrap: anywhere; user-select: text; }
+.out ul { margin: 2px 0; padding-left: 16px; }
+.out .ok { color: var(--ok); } .out .warn { color: var(--warn); } .out .bad { color: var(--bad); }
+
+canvas#beat-wave { width: 100%; height: 96px; background: #1b1b1b; border: 1px solid var(--line); border-radius: var(--radius); cursor: crosshair; display: block; margin-bottom: var(--s1); }
+.stage { background: #1b1b1b; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: var(--s1); min-height: 80px; position: relative; }
+.stage canvas { width: 100%; display: block; cursor: crosshair; }
+
+.job { display: flex; gap: var(--s1); align-items: center; padding: var(--s1) var(--s2); border-bottom: 1px solid var(--line); }
+.job span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job progress { width: 70px; height: 6px; }
+.status { padding: 3px var(--s2); min-height: 20px; color: var(--dim); font-size: var(--fs-s); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: text; }
+.status.ok { color: var(--ok); } .status.bad { color: var(--bad); } .status.warn { color: var(--warn); }
+.sys { display: flex; gap: var(--s2); padding: 3px var(--s2); font-size: var(--fs-s); color: var(--dim); cursor: pointer; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; align-items: center; overflow: hidden; white-space: nowrap; }
+.sys span.hot { color: var(--warn); } .sys span.crit { color: var(--bad); }
+.sys button { margin-left: auto; min-height: 18px; padding: 0 5px; font-size: 9px; }
+.sys-detail { padding: var(--s1) var(--s2) var(--s2); font-size: var(--fs-s); max-height: 45vh; overflow-y: auto; user-select: text; }
+.sys-detail table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sys-detail td { padding: 1px 0; vertical-align: top; } .sys-detail td:last-child { text-align: right; color: var(--text); }
+.sys-detail td:first-child { color: var(--dim); padding-right: var(--s2); }
+.sys-detail .sec td { color: var(--text); font-weight: 600; padding-top: var(--s1); }
+
+@media (max-width: 300px) { .sys #sys-disk { display: none; } button { padding: 4px 6px; } .pins button { padding: 4px 2px; font-size: 11px; } }
+@media (min-width: 520px) { .list.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); } }
+@media (prefers-reduced-motion: no-preference) { button, .qlist li { transition: background-color .08s linear, border-color .08s linear; } }
+
+/* CEP 10 is Chromium 74, which ignores `gap` on flex containers: space children with margins instead. */
+.pins > * + * { margin-left: var(--s1); }
+.row > * { margin-right: var(--s1); } .row > *:last-child { margin-right: 0; }
+.row.wrap > * { margin-bottom: var(--s1); }
+.list > * + * { margin-top: var(--s1); }
+.item .a > * { margin: 0 var(--s1) var(--s1) 0; }
+.item .t > * + * { margin-left: var(--s2); }
+.sys > span { margin-right: var(--s3); }
+.job > * + * { margin-left: var(--s1); }
+.chk input { margin-right: 6px; } .num input { margin: 0 4px; }
+.qlist li > * + * { margin-left: var(--s2); }

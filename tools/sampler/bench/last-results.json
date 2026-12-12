@@ -1,0 +1,42 @@
+﻿[
+    {
+        "candidate":  "AeSampler (C#/.NET Fx 4.8, PDH)",
+        "cpu%_avg":  0.004,
+        "cpu_ms_per_sample":  1,
+        "startup_cpu_ms":  375,
+        "private_MB_end":  26.9,
+        "private_MB_peak":  27,
+        "private_MB_first":  21.9,
+        "lines":  34
+    },
+    {
+        "candidate":  "PowerShell 5.1 Get-Counter -Continuous",
+        "cpu%_avg":  0.035,
+        "cpu_ms_per_sample":  8.3,
+        "startup_cpu_ms":  1047,
+        "private_MB_end":  74.5,
+        "private_MB_peak":  75.2,
+        "private_MB_first":  74.2,
+        "lines":  33
+    },
+    {
+        "candidate":  "Python 3.13 ctypes PDH",
+        "cpu%_avg":  0.009,
+        "cpu_ms_per_sample":  2.1,
+        "startup_cpu_ms":  359,
+        "private_MB_end":  14.7,
+        "private_MB_peak":  14.7,
+        "private_MB_first":  12.9,
+        "lines":  33
+    },
+    {
+        "candidate":  "Node 22 os-only (not equivalent)",
+        "cpu%_avg":  0.004,
+        "cpu_ms_per_sample":  1,
+        "startup_cpu_ms":  47,
+        "private_MB_end":  15.7,
+        "private_MB_peak":  15.8,
+        "private_MB_first":  15.8,
+        "lines":  34
+    }
+]

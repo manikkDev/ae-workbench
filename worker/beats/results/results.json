@@ -1,0 +1,1338 @@
+{
+ "click_060": {
+  "gt": {
+   "kind": "click",
+   "strict": true,
+   "notes": "60 BPM, first click at 0.5 s"
+  },
+  "ours": {
+   "n_ref": 30,
+   "n_est": 30,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.9666666666666667
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "err_ms": {
+    "median_abs": 0.3170000000003448,
+    "p95_abs": 0.6799999999991257,
+    "mean_signed": -0.3445999999999968
+   },
+   "first_ms": -0.04500000000001725,
+   "last_ms": -0.49900000000135947,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 0.9999090000000006,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "downbeat_F70": 1.0,
+   "one_click_fix": null,
+   "status": "ok",
+   "confidence": 0.957,
+   "tempo": 60.005,
+   "seconds": 0.3124725999950897,
+   "peak_mb": 4.9199323654174805,
+   "pass_": true,
+   "soft_ok": null
+  },
+  "librosa": {
+   "n_ref": 30,
+   "n_est": 28,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 0.9333333333333333,
+    "F": 0.9655172413793104,
+    "extras": 0,
+    "missed": 2,
+    "exact_frame": 0.6
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 0.9333333333333333,
+    "F": 0.9655172413793104,
+    "extras": 0,
+    "missed": 2,
+    "exact_frame": 0.3333333333333333
+   },
+   "f60": {
+    "P": 0.7857142857142857,
+    "R": 0.7333333333333333,
+    "F": 0.7586206896551724,
+    "extras": 6,
+    "missed": 8,
+    "exact_frame": 0.06666666666666667
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 0.9333333333333333,
+    "F": 0.9655172413793104
+   },
+   "err_ms": {
+    "median_abs": 19.45578231292444,
+    "p95_abs": 28.925170068027327,
+    "mean_signed": 19.164237123420914
+   },
+   "first_ms": 1009.2970521541951,
+   "last_ms": -985.8956916099758,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 0.9984580498866222,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 0.9795918367346939,
+   "seconds": 3.1313427000131924,
+   "pass_": false
+  }
+ },
+ "click_090_t0": {
+  "gt": {
+   "kind": "click",
+   "strict": true,
+   "notes": "90 BPM, file trimmed exactly on a beat (first click at sample 0)"
+  },
+  "ours": {
+   "n_ref": 45,
+   "n_est": 45,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "err_ms": {
+    "median_abs": 0.18166666666719067,
+    "p95_abs": 0.5446666666664157,
+    "mean_signed": -0.2660444444444712
+   },
+   "first_ms": 0.0,
+   "last_ms": -0.00033333333249174757,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 1.0002719999999996,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "downbeat_F70": 1.0,
+   "one_click_fix": null,
+   "status": "ok",
+   "confidence": 0.933,
+   "tempo": 89.976,
+   "seconds": 0.30172059999313205,
+   "peak_mb": 4.916808128356934,
+   "pass_": true,
+   "soft_ok": null
+  },
+  "librosa": {
+   "n_ref": 45,
+   "n_est": 42,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 0.9333333333333333,
+    "F": 0.9655172413793104,
+    "extras": 0,
+    "missed": 3,
+    "exact_frame": 0.6222222222222222
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 0.9333333333333333,
+    "F": 0.9655172413793104,
+    "extras": 0,
+    "missed": 3,
+    "exact_frame": 0.4
+   },
+   "f60": {
+    "P": 0.8095238095238095,
+    "R": 0.7555555555555555,
+    "F": 0.7816091954022989,
+    "extras": 8,
+    "missed": 11,
+    "exact_frame": 0.06666666666666667
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 0.9333333333333333,
+    "F": 0.9655172413793104
+   },
+   "err_ms": {
+    "median_abs": 17.868480725623748,
+    "p95_abs": 27.909297052153768,
+    "mean_signed": 17.859842349638374
+   },
+   "first_ms": 2020.136054421769,
+   "last_ms": 16.68934240363029,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 1.0100680272108835,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "seconds": 0.05732170000555925,
+   "pass_": false
+  }
+ },
+ "click_120_offset": {
+  "gt": {
+   "kind": "click",
+   "strict": true,
+   "notes": "120 BPM, 1.2371 s silent offset intro"
+  },
+  "ours": {
+   "n_ref": 58,
+   "n_est": 58,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.9827586206896551
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "err_ms": {
+    "median_abs": 0.3175056689346256,
+    "p95_abs": 0.6805056689342392,
+    "mean_signed": -0.32605739307256904
+   },
+   "first_ms": -0.6345056689340822,
+   "last_ms": -0.3175056689350697,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 0.9999099999999999,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "downbeat_F70": 1.0,
+   "one_click_fix": null,
+   "status": "ok",
+   "confidence": 0.968,
+   "tempo": 120.011,
+   "seconds": 0.30381059998762794,
+   "peak_mb": 4.915678024291992,
+   "pass_": true,
+   "soft_ok": null
+  },
+  "librosa": {
+   "n_ref": 58,
+   "n_est": 57,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 0.9827586206896551,
+    "F": 0.9913043478260869,
+    "extras": 0,
+    "missed": 1,
+    "exact_frame": 0.41379310344827586
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 0.9827586206896551,
+    "F": 0.9913043478260869,
+    "extras": 0,
+    "missed": 1,
+    "exact_frame": 0.27586206896551724
+   },
+   "f60": {
+    "P": 0.6140350877192983,
+    "R": 0.603448275862069,
+    "F": 0.608695652173913,
+    "extras": 22,
+    "missed": 23,
+    "exact_frame": 0.0
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 0.9827586206896551,
+    "F": 0.9913043478260869
+   },
+   "err_ms": {
+    "median_abs": 18.367346938775064,
+    "p95_abs": 27.718820861677074,
+    "mean_signed": 18.005330787285303
+   },
+   "first_ms": 16.780045351473927,
+   "last_ms": -479.95464852607836,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 1.021678004535147,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 0.98989898989899,
+   "seconds": 0.06163000001106411,
+   "pass_": false
+  }
+ },
+ "click_128_trim": {
+  "gt": {
+   "kind": "click",
+   "strict": true,
+   "notes": "128 BPM, file cut 40% into a beat (first click at 0.28125 s)"
+  },
+  "ours": {
+   "n_ref": 64,
+   "n_est": 64,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.9375
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.9375
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "err_ms": {
+    "median_abs": 0.3404138321991823,
+    "p95_abs": 0.43064410430817546,
+    "mean_signed": -0.34435937499994324
+   },
+   "first_ms": -0.43116553287980697,
+   "last_ms": -0.2493310657598613,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 1.000000353134674,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "downbeat_F70": 1.0,
+   "one_click_fix": null,
+   "status": "ok",
+   "confidence": 0.926,
+   "tempo": 127.999,
+   "seconds": 0.31308539997553453,
+   "peak_mb": 4.915534973144531,
+   "pass_": true,
+   "soft_ok": null
+  },
+  "librosa": {
+   "n_ref": 64,
+   "n_est": 63,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 0.984375,
+    "F": 0.9921259842519685,
+    "extras": 0,
+    "missed": 1,
+    "exact_frame": 0.546875
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 0.984375,
+    "F": 0.9921259842519685,
+    "extras": 0,
+    "missed": 1,
+    "exact_frame": 0.5
+   },
+   "f60": {
+    "P": 0.746031746031746,
+    "R": 0.734375,
+    "F": 0.7401574803149606,
+    "extras": 16,
+    "missed": 17,
+    "exact_frame": 0.125
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 0.984375,
+    "F": 0.9921259842519685
+   },
+   "err_ms": {
+    "median_abs": 17.868480725624636,
+    "p95_abs": 29.231292517006665,
+    "mean_signed": 18.488644134902486
+   },
+   "first_ms": 485.0113378684808,
+   "last_ms": 25.147392290246984,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 0.9907120743034061,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "seconds": 0.05523699999321252,
+   "pass_": false
+  }
+ },
+ "click_174": {
+  "gt": {
+   "kind": "click",
+   "strict": true,
+   "notes": "174 BPM (fast; half-tempo is the classic error)"
+  },
+  "ours": {
+   "n_ref": 87,
+   "n_est": 87,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.9770114942528736
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "err_ms": {
+    "median_abs": 0.31757596371839725,
+    "p95_abs": 0.6505836734707061,
+    "mean_signed": -0.3247701149425957
+   },
+   "first_ms": -0.5900000000000072,
+   "last_ms": -0.24906802721247345,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 0.999539100414287,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "downbeat_F70": 1.0,
+   "one_click_fix": null,
+   "status": "ok",
+   "confidence": 0.929,
+   "tempo": 174.079,
+   "seconds": 0.3025558000081219,
+   "peak_mb": 4.915909767150879,
+   "pass_": true,
+   "soft_ok": null
+  },
+  "librosa": {
+   "n_ref": 87,
+   "n_est": 84,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 0.9655172413793104,
+    "F": 0.9824561403508771,
+    "extras": 0,
+    "missed": 3,
+    "exact_frame": 0.5517241379310345
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 0.9655172413793104,
+    "F": 0.9824561403508771,
+    "extras": 0,
+    "missed": 3,
+    "exact_frame": 0.4942528735632184
+   },
+   "f60": {
+    "P": 0.7976190476190477,
+    "R": 0.7701149425287356,
+    "F": 0.783625730994152,
+    "extras": 17,
+    "missed": 20,
+    "exact_frame": 0.11494252873563218
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 0.9655172413793104,
+    "F": 0.9824561403508771
+   },
+   "err_ms": {
+    "median_abs": 17.70975056689217,
+    "p95_abs": 27.56235827664377,
+    "mean_signed": 17.539682539682477
+   },
+   "first_ms": 16.099773242630384,
+   "last_ms": -1008.8662131519293,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 1.0100611560465567,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 0.9787234042553191,
+   "seconds": 0.05676200002199039,
+   "pass_": false
+  }
+ },
+ "click_long_1273_48k": {
+  "gt": {
+   "kind": "click",
+   "strict": true,
+   "notes": "10 min, 127.3 BPM, 48 kHz: drift + chunking + bounded memory"
+  },
+  "ours": {
+   "n_ref": 1273,
+   "n_est": 1273,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.9937156323644933
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.99057344854674
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.98114689709348
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "err_ms": {
+    "median_abs": 0.2920000000017353,
+    "p95_abs": 0.6041666666533274,
+    "mean_signed": -0.30191123330707287
+   },
+   "drift": {
+    "ms_per_min": -0.0030995956800855895,
+    "late_minus_early_ms": -0.008300781249818458
+   },
+   "first_ms": -0.3330000000000277,
+   "last_ms": -0.333666666733734,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 0.9999992927864836,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "downbeat_F70": 1.0,
+   "one_click_fix": null,
+   "status": "ok",
+   "confidence": 0.915,
+   "tempo": 127.298,
+   "seconds": 4.242970499995863,
+   "peak_mb": 36.382253646850586,
+   "pass_": true,
+   "soft_ok": null
+  },
+  "librosa": {
+   "n_ref": 1273,
+   "n_est": 1273,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.5475255302435192
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.4540455616653574
+   },
+   "f60": {
+    "P": 0.772191673212883,
+    "R": 0.772191673212883,
+    "F": 0.772191673212883,
+    "extras": 290,
+    "missed": 290,
+    "exact_frame": 0.13197172034564023
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "err_ms": {
+    "median_abs": 18.167517006759226,
+    "p95_abs": 28.644160997725972,
+    "mean_signed": 18.24285482718881
+   },
+   "drift": {
+    "ms_per_min": -0.00490091669443592,
+    "late_minus_early_ms": -0.04812504428898523
+   },
+   "first_ms": 38.51927437641722,
+   "last_ms": 25.86167800450312,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 0.9852880331765895,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "seconds": 6.2774211000069045,
+   "pass_": false
+  }
+ },
+ "click_tempo_change": {
+  "gt": {
+   "kind": "click",
+   "strict": true,
+   "notes": "100 BPM then 130 BPM from ~20 s"
+  },
+  "ours": {
+   "n_ref": 77,
+   "n_est": 77,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.974025974025974
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "err_ms": {
+    "median_abs": 0.36285034013872064,
+    "p95_abs": 0.6800000000000139,
+    "mean_signed": -0.35602370645267817
+   },
+   "first_ms": -0.3170000000000117,
+   "last_ms": -0.5671247165537352,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 0.9999026088238215,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "downbeat_F70": 1.0,
+   "one_click_fix": null,
+   "status": "ok",
+   "confidence": 0.94,
+   "tempo": 130.012,
+   "seconds": 0.36363050001091324,
+   "peak_mb": 5.02513313293457,
+   "pass_": true,
+   "soft_ok": null
+  },
+  "librosa": {
+   "n_ref": 77,
+   "n_est": 87,
+   "f24000/1001": {
+    "P": 0.6206896551724138,
+    "R": 0.7012987012987013,
+    "F": 0.6585365853658537,
+    "extras": 33,
+    "missed": 23,
+    "exact_frame": 0.4155844155844156
+   },
+   "f30": {
+    "P": 0.6206896551724138,
+    "R": 0.7012987012987013,
+    "F": 0.6585365853658537,
+    "extras": 33,
+    "missed": 23,
+    "exact_frame": 0.3116883116883117
+   },
+   "f60": {
+    "P": 0.4942528735632184,
+    "R": 0.5584415584415584,
+    "F": 0.5243902439024389,
+    "extras": 44,
+    "missed": 34,
+    "exact_frame": 0.07792207792207792
+   },
+   "ms70": {
+    "P": 0.6206896551724138,
+    "R": 0.7012987012987013,
+    "F": 0.6585365853658537
+   },
+   "err_ms": {
+    "median_abs": 16.893424036280578,
+    "p95_abs": 28.282312925167293,
+    "mean_signed": 17.647182329721314
+   },
+   "first_ms": 164.39909297052156,
+   "last_ms": 15.396825396827296,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 1.0061904293996242,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 0.7123287671232876,
+   "seconds": 0.10118040000088513,
+   "pass_": false
+  }
+ },
+ "drums_halftime": {
+  "gt": {
+   "kind": "drums",
+   "strict": false,
+   "notes": "120 BPM groove, bars 9-16 half-time feel; GT pulse stays at 120"
+  },
+  "ours": {
+   "n_ref": 96,
+   "n_est": 96,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 0.0625
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "err_ms": {
+    "median_abs": 0.3175000000004147,
+    "p95_abs": 0.6579999999997144,
+    "mean_signed": -0.31743749999965454
+   },
+   "first_ms": -0.38499999999999646,
+   "last_ms": -0.34000000000133923,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 0.9999099999999999,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "downbeat_F70": 1.0,
+   "one_click_fix": null,
+   "status": "ok",
+   "confidence": 0.934,
+   "tempo": 120.011,
+   "seconds": 0.4280049999943003,
+   "peak_mb": 5.152539253234863,
+   "pass_": null,
+   "soft_ok": true
+  },
+  "librosa": {
+   "n_ref": 96,
+   "n_est": 95,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 0.9895833333333334,
+    "F": 0.9947643979057591,
+    "extras": 0,
+    "missed": 1,
+    "exact_frame": 0.40625
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 0.9895833333333334,
+    "F": 0.9947643979057591,
+    "extras": 0,
+    "missed": 1,
+    "exact_frame": 0.8020833333333334
+   },
+   "f60": {
+    "P": 0.4631578947368421,
+    "R": 0.4583333333333333,
+    "F": 0.4607329842931937,
+    "extras": 51,
+    "missed": 52,
+    "exact_frame": 0.0
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 0.9895833333333334,
+    "F": 0.9947643979057591
+   },
+   "err_ms": {
+    "median_abs": 25.69160997732567,
+    "p95_abs": 36.52607709750555,
+    "mean_signed": 25.607113020646924
+   },
+   "first_ms": 516.2585034013606,
+   "last_ms": 13.44671201814407,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 1.021678004535147,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 1.0,
+   "seconds": 0.09503610001411289,
+   "pass_": null
+  }
+ },
+ "drums_sparse_intro": {
+  "gt": {
+   "kind": "drums",
+   "strict": false,
+   "notes": "8 bars of quiet shaker + soft bar kick, then full groove"
+  },
+  "ours": {
+   "n_ref": 96,
+   "n_est": 192,
+   "f24000/1001": {
+    "P": 0.5,
+    "R": 1.0,
+    "F": 0.6666666666666666,
+    "extras": 96,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "f30": {
+    "P": 0.5,
+    "R": 1.0,
+    "F": 0.6666666666666666,
+    "extras": 96,
+    "missed": 0,
+    "exact_frame": 0.9375
+   },
+   "f60": {
+    "P": 0.5,
+    "R": 1.0,
+    "F": 0.6666666666666666,
+    "extras": 96,
+    "missed": 0,
+    "exact_frame": 1.0
+   },
+   "ms70": {
+    "P": 0.5,
+    "R": 1.0,
+    "F": 0.6666666666666666
+   },
+   "err_ms": {
+    "median_abs": 0.3403129251688952,
+    "p95_abs": 0.6631689342402325,
+    "mean_signed": -0.3401145833333947
+   },
+   "first_ms": -0.38499999999999646,
+   "last_ms": 315.6239999999997,
+   "extras_before_first": 0,
+   "extras_after_last": 1,
+   "tempo_ratio": 0.4997662226690139,
+   "metrical_error": "double",
+   "mir_eval_default_F": 0.6666666666666666,
+   "downbeat_F70": 0.6666666666666666,
+   "one_click_fix": {
+    "transform": "half:0",
+    "F70": 1.0
+   },
+   "status": "ok",
+   "confidence": 0.736,
+   "tempo": 190.086,
+   "seconds": 0.5275790999876335,
+   "peak_mb": 5.301087379455566,
+   "pass_": null,
+   "soft_ok": false
+  },
+  "librosa": {
+   "n_ref": 96,
+   "n_est": 63,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 0.65625,
+    "F": 0.7924528301886793,
+    "extras": 0,
+    "missed": 33,
+    "exact_frame": 0.2708333333333333
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 0.65625,
+    "F": 0.7924528301886793,
+    "extras": 0,
+    "missed": 33,
+    "exact_frame": 0.21875
+   },
+   "f60": {
+    "P": 0.5238095238095238,
+    "R": 0.34375,
+    "F": 0.4150943396226415,
+    "extras": 30,
+    "missed": 63,
+    "exact_frame": 0.010416666666666666
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 0.65625,
+    "F": 0.7924528301886793
+   },
+   "err_ms": {
+    "median_abs": 24.240362811795535,
+    "p95_abs": 33.58049886621686,
+    "mean_signed": 24.313789007666493
+   },
+   "first_ms": 20856.938775510203,
+   "last_ms": 29.00226757369495,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 0.9926399310666721,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 0.8344370860927153,
+   "seconds": 0.1128649000020232,
+   "pass_": null
+  }
+ },
+ "drums_syncopated": {
+  "gt": {
+   "kind": "drums",
+   "strict": false,
+   "notes": "kick on 1, &2, &3, snare on 4, off-beat hat accents"
+  },
+  "ours": {
+   "n_ref": 64,
+   "n_est": 64,
+   "f24000/1001": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 64,
+    "missed": 64,
+    "exact_frame": 0.0
+   },
+   "f30": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 64,
+    "missed": 64,
+    "exact_frame": 0.0
+   },
+   "f60": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 64,
+    "missed": 64,
+    "exact_frame": 0.0
+   },
+   "ms70": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0
+   },
+   "first_ms": 285.51000000000005,
+   "last_ms": 285.14700000000204,
+   "extras_before_first": 0,
+   "extras_after_last": 1,
+   "tempo_ratio": 0.9993655000000037,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 0.0,
+   "downbeat_F70": 0.0,
+   "one_click_fix": {
+    "transform": "shift:-0.5",
+    "F70": 1.0
+   },
+   "status": "ok",
+   "confidence": 0.851,
+   "tempo": 105.067,
+   "seconds": 0.35190910001983866,
+   "peak_mb": 5.025019645690918,
+   "pass_": null,
+   "soft_ok": false
+  },
+  "librosa": {
+   "n_ref": 64,
+   "n_est": 63,
+   "f24000/1001": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 63,
+    "missed": 64,
+    "exact_frame": 0.0
+   },
+   "f30": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 63,
+    "missed": 64,
+    "exact_frame": 0.0
+   },
+   "f60": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 63,
+    "missed": 64,
+    "exact_frame": 0.0
+   },
+   "ms70": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0
+   },
+   "first_ms": 307.27891156462584,
+   "last_ms": -259.07029478457844,
+   "extras_before_first": 0,
+   "extras_after_last": 0,
+   "tempo_ratio": 1.0158730158730154,
+   "metrical_error": "ok",
+   "mir_eval_default_F": 0.0,
+   "seconds": 0.07332250001491047,
+   "pass_": null
+  }
+ },
+ "noise_m30": {
+  "gt": {
+   "kind": "silence",
+   "strict": true,
+   "notes": "white noise -30 dBFS RMS"
+  },
+  "ours": {
+   "n_ref": 0,
+   "n_est": 0,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "mir_eval_default_F": null,
+   "status": "low_confidence",
+   "confidence": 0.066,
+   "tempo": null,
+   "seconds": 0.1603264000150375,
+   "peak_mb": 4.786352157592773,
+   "pass_": true,
+   "soft_ok": null
+  },
+  "librosa": {
+   "n_ref": 0,
+   "n_est": 43,
+   "f24000/1001": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 43,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f30": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 43,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f60": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 43,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "ms70": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0
+   },
+   "mir_eval_default_F": null,
+   "seconds": 0.03911099999095313,
+   "pass_": false
+  }
+ },
+ "noise_m60": {
+  "gt": {
+   "kind": "silence",
+   "strict": true,
+   "notes": "white noise -60 dBFS RMS"
+  },
+  "ours": {
+   "n_ref": 0,
+   "n_est": 0,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "mir_eval_default_F": null,
+   "status": "low_confidence",
+   "confidence": 0.098,
+   "tempo": null,
+   "seconds": 0.16463630000362173,
+   "peak_mb": 4.786039352416992,
+   "pass_": true,
+   "soft_ok": null
+  },
+  "librosa": {
+   "n_ref": 0,
+   "n_est": 41,
+   "f24000/1001": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 41,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f30": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 41,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f60": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0,
+    "extras": 41,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "ms70": {
+    "P": 0.0,
+    "R": 0.0,
+    "F": 0.0
+   },
+   "mir_eval_default_F": null,
+   "seconds": 0.037285500002326444,
+   "pass_": false
+  }
+ },
+ "silence": {
+  "gt": {
+   "kind": "silence",
+   "strict": true,
+   "notes": "digital zero"
+  },
+  "ours": {
+   "n_ref": 0,
+   "n_est": 0,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "mir_eval_default_F": null,
+   "status": "silence",
+   "confidence": 0.0,
+   "tempo": null,
+   "seconds": 0.1401293000089936,
+   "peak_mb": 4.786291122436523,
+   "pass_": true,
+   "soft_ok": null
+  },
+  "librosa": {
+   "n_ref": 0,
+   "n_est": 0,
+   "f24000/1001": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f30": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "f60": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0,
+    "extras": 0,
+    "missed": 0,
+    "exact_frame": null
+   },
+   "ms70": {
+    "P": 1.0,
+    "R": 1.0,
+    "F": 1.0
+   },
+   "mir_eval_default_F": null,
+   "seconds": 0.025235699984477833,
+   "pass_": true
+  }
+ }
+}

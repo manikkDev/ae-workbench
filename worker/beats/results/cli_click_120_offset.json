@@ -1,0 +1,526 @@
+{
+ "version": "0.1.0",
+ "sample_rate": 44100,
+ "duration_s": 30.0,
+ "status": "ok",
+ "reason": null,
+ "tempo_bpm": 120.011,
+ "tempo_curve": [
+  [
+   0.0,
+   119.42
+  ],
+  [
+   1.0,
+   119.42
+  ],
+  [
+   2.0,
+   119.42
+  ],
+  [
+   3.0,
+   119.42
+  ],
+  [
+   4.0,
+   119.42
+  ],
+  [
+   5.0,
+   119.42
+  ],
+  [
+   6.0,
+   119.42
+  ],
+  [
+   7.0,
+   119.42
+  ],
+  [
+   8.0,
+   119.42
+  ],
+  [
+   9.0,
+   119.42
+  ],
+  [
+   10.0,
+   119.42
+  ],
+  [
+   11.0,
+   119.42
+  ],
+  [
+   12.0,
+   119.42
+  ],
+  [
+   13.0,
+   119.42
+  ],
+  [
+   14.0,
+   119.42
+  ],
+  [
+   15.0,
+   119.42
+  ],
+  [
+   16.0,
+   119.42
+  ],
+  [
+   17.0,
+   119.42
+  ],
+  [
+   18.0,
+   119.42
+  ],
+  [
+   19.0,
+   119.42
+  ],
+  [
+   20.0,
+   119.42
+  ],
+  [
+   21.0,
+   119.42
+  ],
+  [
+   22.0,
+   119.42
+  ],
+  [
+   23.0,
+   119.42
+  ],
+  [
+   24.0,
+   119.42
+  ],
+  [
+   25.0,
+   119.42
+  ],
+  [
+   26.0,
+   119.42
+  ],
+  [
+   27.0,
+   119.42
+  ],
+  [
+   28.0,
+   119.42
+  ],
+  [
+   29.0,
+   119.42
+  ]
+ ],
+ "confidence": 0.968,
+ "beats": [
+  {
+   "t": 1.236463,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 1.736417,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 2.237098,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 2.737052,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 3.237007,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 3.736961,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 4.236916,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 4.736871,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 5.236825,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 5.73678,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 6.236735,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 6.736689,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 7.236644,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 7.736599,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 8.236553,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 8.736508,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 9.236463,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 9.736417,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 10.237098,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 10.737052,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 11.237007,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 11.736961,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 12.236916,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 12.736871,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 13.236825,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 13.73678,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 14.236735,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 14.736689,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 15.236644,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 15.736599,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 16.236553,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 16.736508,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 17.236463,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 17.736417,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 18.237098,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 18.737052,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 19.237007,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 19.736961,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 20.236916,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 20.736871,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 21.236825,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 21.73678,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 22.236735,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 22.736689,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 23.236644,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 23.736599,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 24.236553,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 24.736508,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 25.236463,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 25.736417,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 26.237098,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 26.737052,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 27.237007,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 27.736961,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 28.236916,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 28.736871,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 29.236825,
+   "confidence": 1.0,
+   "onset": true
+  },
+  {
+   "t": 29.73678,
+   "confidence": 1.0,
+   "onset": true
+  }
+ ],
+ "downbeats": {
+  "estimated": true,
+  "confidence": 0.095,
+  "meter": 4,
+  "times": [
+   1.236463,
+   3.237007,
+   5.236825,
+   7.236644,
+   9.236463,
+   11.237007,
+   13.236825,
+   15.236644,
+   17.236463,
+   19.237007,
+   21.236825,
+   23.236644,
+   25.236463,
+   27.237007,
+   29.236825
+  ]
+ },
+ "periodicity": 0.968,
+ "beat_support": 1.0,
+ "source": "fixtures\\click_120_offset.wav",
+ "fps": "24000/1001",
+ "beat_frames": [
+  30,
+  42,
+  54,
+  66,
+  78,
+  90,
+  102,
+  114,
+  126,
+  138,
+  150,
+  162,
+  174,
+  185,
+  197,
+  209,
+  221,
+  233,
+  245,
+  257,
+  269,
+  281,
+  293,
+  305,
+  317,
+  329,
+  341,
+  353,
+  365,
+  377,
+  389,
+  401,
+  413,
+  425,
+  437,
+  449,
+  461,
+  473,
+  485,
+  497,
+  509,
+  521,
+  533,
+  545,
+  557,
+  569,
+  581,
+  593,
+  605,
+  617,
+  629,
+  641,
+  653,
+  665,
+  677,
+  689,
+  701,
+  713
+ ],
+ "downbeat_frames": [
+  30,
+  78,
+  126,
+  174,
+  221,
+  269,
+  317,
+  365,
+  413,
+  461,
+  509,
+  557,
+  605,
+  653,
+  701
+ ]
+}

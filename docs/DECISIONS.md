@@ -1,0 +1,39 @@
+# Implementation and decision log
+
+Newest entries at the bottom. Machine: Windows 11 Pro 26300, i5-12400F, 16 GB RAM, RTX 3060 12 GB. Host: After Effects 2020 **17.5x40** (the only AE installed).
+
+## Architecture decision (2026-12-12)
+**Chosen: one CEP 10 panel + ExtendScript host + local worker processes.** Tested build: AE 17.5x40, CEP 10 (Chromium 74, Node 12.3.1).
+
+| Surface | Result on this machine | Verdict |
+|---|---|---|
+| CEP panel + ExtendScript | Docked/floated, reopened, read selection and exact frame at 23.976 fps, created and undid layers, spawned and cancelled workers | **Chosen** |
+| ScriptUI panel only | Would work for layer actions; no canvas (waveform, matte clicks), no process spawning | Rejected: cannot host beats/matte UI |
+| UXP | Not available in 17.5 (public beta only in AE Beta 27.1) | Not possible here |
+| Native AEGP/effect (C++ SDK) | Not needed by any requirement so far; highest install and maintenance cost | Rejected |
+| Companion workers (Python) | Needed for audio, cadence and matte compute off the UI thread | **Used**, behind the panel |
+
+**Migrate when:** you move to an AE version where UXP is out of beta and covers these APIs, or when Adobe switches CEP off by default (announced for December 2028).
+
+## Spike results (live AE 17.5x40)
+- `AfterFX.exe -r <script>` targets the running instance but **fails silently when the path contains spaces**; the harness uses a stub in `%TEMP%`. The Home screen is modal and blocks scripts until closed.
+- Native `JSON` exists in this build's ExtendScript. `Project.dirty` does **not** (so unsaved edits cannot be detected; shelf copy offers an explicit "Save project first").
+- `app.project.activeItem` becomes null while the panel has focus; the host falls back to the comp last active in the timeline.
+- Importing a project (`importFile` of an .aep) **cannot be undone** with Edit > Undo, and calling it inside an undo group raises "Undo group mismatch". Shelf paste therefore has its own "Remove this paste" command.
+- Reserved words (`package`) are illegal as property names in ExtendScript; the harness now turns load errors into a result file instead of a blocking dialog.
+- CEP 10's Chromium ignores flex `gap`; the mixed Node context hides UMD exports unless `module` is masked while those files load.
+- Roto Brush strokes, propagation and freeze are not scriptable; Twixtor 7 (`Twixtor 45`) and Roto Brush (`ADBE Samurai`) can be added by script.
+
+## Choices
+- **One registry** (`panel/js/registry.js`) feeds buttons, palette, recipes, the MCP server and the bridge allowlist. Host objects never cross the boundary; commands carry a selection `revision` and re-resolve targets.
+- **Undo:** every mutating host command is one undo group. Before its first change a command makes a self-cancelling guard change (adds and removes a folder), so the group is never empty; a failure after that is rolled back with one Undo that can only hit our own group. (The first version could undo the editor's previous step when a command failed before changing anything; found by the independent review.) Exception: shelf paste, which cannot be undone by AE and is reversed by a receipt.
+- **Recipes** may only contain 12 layer-level commands; project-level commands and Undo are refused as steps.
+- **Markers:** at most 1,500 per commit (AE 17.5 used more than 12 GB of RAM adding 5,000 from a script).
+- **Keyframe verification tolerance** fixed before testing: pixels 0.05, degrees/percent 0.001, colour/generic 0.0001. Pixels is looser than the collinearity test because AE's spatial path evaluation moved a mid-frame sample by 0.011 px after removing a provably collinear key.
+- **Beats:** own DSP tracker (worker/beats) is the default; librosa's tracker failed the strict click fixtures. Analysis reads the layer's *source audio*; time-remapped or nested audio is refused with instructions rather than guessed.
+- **Matte:** SAM 2.1 base+ for the final, tiny for labelled previews, ViTMatte-small for soft alpha (weights trained on research-only data: fine for personal use, flagged for distribution).
+- **Data location:** `Documents\AEWorkbench` (survives uninstall). Models and venvs live under `worker\` on D:.
+- **Downloads approved by the owner on 2026-12-12:** PyTorch cu130, SAM 2.1 weights, ViTMatte-small (about 2.7 GB, sha256 recorded in the install log).
+
+## Blocked or carried forward
+- One research subagent (competitive matrix and the two reference videos) was refused by the permission system; that research is done in-session instead.

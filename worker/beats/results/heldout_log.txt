@@ -1,0 +1,6 @@
+﻿ho_click_1437.wav          ok n=106/106 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 err_ms={'median_abs': 0.31, 'p95_abs': 0.6, 'mean_signed': -0.3} level=ok tempo=143.77 dbF=0.00
+ho_drums_132_16ths.wav     ok n=80/80 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 err_ms={'median_abs': 0.35, 'p95_abs': 0.66, 'mean_signed': -0.35} level=ok tempo=132.089 dbF=1.00
+ho_drums_082.wav           ok n=64/128 F24=0.667/x64 F30=0.667/x64 F60=0.667/x64 F70=0.667 err_ms={'median_abs': 0.32, 'p95_abs': 0.66, 'mean_signed': -0.32} level=double tempo=164.062 dbF=0.67
+click_120_offset.mp3       ok n=58/58 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 err_ms={'median_abs': 0.32, 'p95_abs': 0.68, 'mean_signed': -0.33} level=ok tempo=120.011 dbF=1.00
+click_120_offset.m4a       ok n=58/58 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 err_ms={'median_abs': 0.32, 'p95_abs': 0.68, 'mean_signed': -0.33} level=ok tempo=120.011 dbF=1.00
+drums_halftime_st48.wav    ok n=96/96 F24=1.000/x0 F30=1.000/x0 F60=1.000/x0 F70=1.000 err_ms={'median_abs': 0.0, 'p95_abs': 0.0, 'mean_signed': 0.0} level=ok tempo=120.0 dbF=1.00
