@@ -85,7 +85,10 @@ var AEWP = (function () {
             return P.ctx;
         });
     };
-    setInterval(function () { if (!document.hidden && hostBusy === 0 && !P.noPoll) P.refreshCtx(); }, 2000);
+    // The test harness drops a HARNESS file while it drives After Effects: polling in the middle of a script that is
+    // closing/creating projects made AE raise "internal verification failure {no current context}".
+    var harnessFlag = P.dataPath("cache", "HARNESS");
+    setInterval(function () { if (!document.hidden && hostBusy === 0 && !P.noPoll && !fs.existsSync(harnessFlag)) P.refreshCtx(); }, 2000);
 
     // ---------- run a registry command from a button / palette / recipe
     P.run = function (id, args, opts) {
@@ -187,6 +190,10 @@ var AEWP = (function () {
                 if (req.headers["x-aew-token"] !== token) return send(401, { ok: false, error: "bad token" });
                 var mm = {}; Object.keys(P.metrics).forEach(function (k) { mm[k] = P.p95(k); });
                 return send(200, { ok: true, latencyMs: mm, job: current ? current.label : null, samplerPid: P.samplerPid || null, hidden: document.hidden, sysPaused: !!P.settings.sysPaused, heapMB: Math.round(process.memoryUsage().rss / 1048576) });
+            }
+            if (req.method === "POST" && req.url.indexOf("/selftest") === 0) {
+                if (req.headers["x-aew-token"] !== token) return send(401, { ok: false, error: "bad token" });
+                P.selfTest(decodeURIComponent(req.url.split("?")[1] || "")).then(function (r) { send(200, { ok: true, result: r }); }, function (e) { send(200, { ok: false, error: String(e) }); }); return;
             }
             if (req.method === "POST" && req.url === "/cancel") { // test hook: same as pressing Cancel on the running job
                 if (req.headers["x-aew-token"] !== token) return send(401, { ok: false, error: "bad token" });

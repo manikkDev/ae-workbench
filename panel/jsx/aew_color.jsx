@@ -40,24 +40,27 @@
         }
         return "unknown target";
     }
+    AEW.colorPlan = plan; // shared with color.randomize (aew_rigs.jsx)
+    AEW.colorDo = function (L, what, c, time) {
+        var w = what[0], k;
+        if (w.kind === "textfill" || w.kind === "textstroke") {
+            var dp = docP(L), d = dp.value;
+            if (w.kind === "textfill") { d.applyFill = true; d.fillColor = c; } else d.strokeColor = c;
+            dp.setValue(d); return w.kind === "textfill" ? "text fill" : "text stroke";
+        }
+        if (w.kind === "fill" || w.kind === "stroke") { for (k = 0; k < w.props.length; k++) setCol(w.props[k], c, time); return w.props.length + " shape " + w.kind + (w.props.length > 1 ? "s" : ""); }
+        var fx = w.fx || L.property("ADBE Effect Parade").addProperty("ADBE Fill"); setCol(fx.property("ADBE Fill-0002"), c, time);
+        return w.fx ? "Fill effect (existing)" : "Fill effect (added)";
+    };
     AEW.def("color.apply", { label: "Apply colour", mutates: true, run: function (a) {
-        var comp = AEW.needComp(), c = AEW.rgb(a.color), target = a.target || "auto", sl = AEW.sel(comp), jobs = [], skipped = [], i, k;
+        var comp = AEW.needComp(), c = AEW.rgb(a.color), target = a.target || "auto", sl = AEW.sel(comp), jobs = [], skipped = [], i;
         if (!{ auto: 1, fill: 1, stroke: 1, solid: 1, text: 1, effect: 1 }[target]) AEW.fail("target must be auto, fill, stroke, solid, text or effect");
         if (!sl.length) AEW.fail("Select at least one layer");
         for (i = 0; i < sl.length; i++) { var p = plan(sl[i], target); if (typeof p === "string") AEW.skip(skipped, sl[i], p); else jobs.push({ L: sl[i], what: p }); }
         if (!jobs.length) AEW.fail("Nothing to colour: " + skipped[0].why);
         AEW.touch();
         var out = [];
-        for (i = 0; i < jobs.length; i++) {
-            var L = jobs[i].L, w = jobs[i].what[0], did;
-            if (w.kind === "textfill" || w.kind === "textstroke") {
-                var dp = docP(L), d = dp.value;
-                if (w.kind === "textfill") { d.applyFill = true; d.fillColor = c; did = "text fill"; } else { d.strokeColor = c; did = "text stroke"; }
-                dp.setValue(d);
-            } else if (w.kind === "fill" || w.kind === "stroke") { for (k = 0; k < w.props.length; k++) setCol(w.props[k], c, comp.time); did = w.props.length + " shape " + w.kind + (w.props.length > 1 ? "s" : ""); }
-            else { var fx = w.fx || L.property("ADBE Effect Parade").addProperty("ADBE Fill"); setCol(fx.property("ADBE Fill-0002"), c, comp.time); did = w.fx ? "Fill effect (existing)" : "Fill effect (added)"; }
-            out.push({ layer: L.name, colored: did });
-        }
+        for (i = 0; i < jobs.length; i++) out.push({ layer: jobs[i].L.name, colored: AEW.colorDo(jobs[i].L, jobs[i].what, c, comp.time) });
         return { colored: out, color: c, target: target, skipped: skipped };
     } });
 
@@ -102,10 +105,19 @@
             for (k = 1; k <= par.numProperties; k++) if (par.property(k).matchName === "ADBE Ramp" && par.property(k).name === "AEW Gradient") fx = par.property(k);
             var reused = !!fx;
             if (!fx) { fx = par.addProperty("ADBE Ramp"); fx.name = "AEW Gradient"; }
-            fx.property("ADBE Ramp-0001").setValue(s); fx.property("ADBE Ramp-0003").setValue(e);
+            var sp = fx.property("ADBE Ramp-0001"), ep = fx.property("ADBE Ramp-0003");
+            sp.expression = ""; ep.expression = "";
+            sp.setValue(s); ep.setValue(e);
+            if (a.lock) { // points follow the layer's bounds every frame
+                var head = "var r = thisLayer.sourceRectAtTime(time, false); var cx = r.left + r.width / 2, cy = r.top + r.height / 2;\n";
+                if (ty === "linear") {
+                    head += "var a = " + ang + " * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a), h = (Math.abs(r.width * dx) + Math.abs(r.height * dy)) / 2;\n";
+                    sp.expression = head + "[cx - dx * h, cy - dy * h]"; ep.expression = head + "[cx + dx * h, cy + dy * h]";
+                } else { sp.expression = head + "[cx, cy]"; ep.expression = head + "[r.left + r.width, r.top + r.height]"; }
+            }
             fx.property("ADBE Ramp-0002").setValue([c0[0], c0[1], c0[2], 1]); fx.property("ADBE Ramp-0004").setValue([c1[0], c1[1], c1[2], 1]);
             fx.property("ADBE Ramp-0005").setValue(ty === "linear" ? 1 : 2);
-            out.push({ layer: M.name, start: s, end: e, reused: reused });
+            out.push({ layer: M.name, start: s, end: e, reused: reused, locked: !!a.lock });
         }
         return { applied: out, type: ty, angle: ang, note: cols.length > 2 ? "Gradient Ramp has two colours: the first and last were used" : "", skipped: skipped };
     } });

@@ -21,7 +21,7 @@
         var g = addGroup("transform", "tf.insp", "Transform values", "<div id='insp-state' class='hint'></div><div class='kv4' id='insp-grid'>" +
             "<span class='lbl'>Position</span><input type='number' id='in-px' step='1'><input type='number' id='in-py' step='1'><span></span>" +
             "<span class='lbl'>Scale</span><input type='number' id='in-sx' step='1'><input type='number' id='in-sy' step='1'><button class='bare lk' id='in-link' aria-pressed='true' title='Keep width and height linked'>" + ic("parent", 14) + "</button>" +
-            "<span class='lbl'>Rotation</span><input type='number' id='in-r' step='1'><span class='lbl'>Opacity</span><input type='number' id='in-o' min='0' max='100' step='1'>" +
+            "<span class='lbl'>Rotation</span><input type='number' id='in-r' step='1'><div class='duo'><span class='lbl'>Opacity</span><input type='number' id='in-o' min='0' max='100' step='1'></div><span></span>" +
             "<span class='lbl'>Anchor</span><input type='number' id='in-ax' step='1'><input type='number' id='in-ay' step='1'><span></span></div>" +
             "<div class='bar'><button id='in-reset' title='Position to centre, scale 100, rotation 0, opacity 100'>Reset</button><span class='grow'></span><span class='lbl'>Clipboard</span>" +
             [1, 2, 3].map(function (i) { return "<button class='slot' data-slot='" + i + "' title='Click: paste slot " + i + " onto the selection. Shift-click: copy the selected layer’s values into it. Alt-click: clear.'>" + i + "</button>"; }).join("") + "</div>", true, true);
@@ -109,12 +109,14 @@
         P.readShape = function () {
             if (!g.open) return;
             P.host("shape.inspect", {}).then(function (r) {
-                var x = r.ok ? r.result : null, has = x && (x.layer || x.count);
-                $("shc-state").textContent = has ? (x.layer || "Shape layer") + (x.count > 1 ? " (+" + (x.count - 1) + " more)" : "") : "Select a shape layer.";
-                if (!has) return;
-                if (x.stroke !== undefined) $("shc-stroke").checked = !!x.stroke; if (x.fill !== undefined) $("shc-fill").checked = !!x.fill;
-                if (x.strokeWidth !== undefined) { $("shc-w").value = x.strokeWidth; $("shc-w").nextElementSibling.textContent = Math.round(x.strokeWidth); }
-                if (x.strokeColor) $("shc-sc").value = P.hex(x.strokeColor); if (x.fillColor) $("shc-fc").value = P.hex(x.fillColor);
+                var x = r.ok && r.result.layers && r.result.layers[0] ? r.result.layers[0] : null;
+                $("shc-state").textContent = x ? x.layer + (r.result.count > 1 ? " (+" + (r.result.count - 1) + " more: changes apply to all)" : "") : "Select a shape layer.";
+                if (!x || g.contains(document.activeElement)) return;
+                function set(id, v) { $(id).value = v; if ($(id).nextElementSibling && $(id).type === "range") $(id).nextElementSibling.textContent = Math.round(v); }
+                $("shc-stroke").checked = !!(x.stroke && x.stroke.enabled); $("shc-fill").checked = !!(x.fill && x.fill.enabled);
+                if (x.stroke) { set("shc-w", x.stroke.width); set("shc-o", x.stroke.opacity); if (x.stroke.color) $("shc-sc").value = P.hex(x.stroke.color.slice(0, 3)); if (x.stroke.cap) $("shc-cap").value = x.stroke.cap; if (x.stroke.join) $("shc-join").value = x.stroke.join; $("shc-dash").checked = !!x.stroke.dashes; if (x.stroke.dashes) { $("shc-d").value = x.stroke.dashes[0]; $("shc-g").value = x.stroke.dashes[1]; } }
+                if (x.fill && x.fill.color) $("shc-fc").value = P.hex(x.fill.color.slice(0, 3));
+                if (x.trim) { set("shc-ts", x.trim.start); set("shc-te", x.trim.end); set("shc-to", x.trim.offset); }
             });
         };
     }
@@ -181,7 +183,7 @@
     function extras() {
         var tools = [
             { id: "paste", label: "Paste image", icon: "image", tip: "Import the image on the clipboard and add it to the comp", fn: pasteImage },
-            { id: "purge", cmd: "system.purge", label: "Purge memory", icon: "broom", tip: "Free After Effects' RAM and disk caches (cannot be undone)" },
+            { id: "purge", label: "Purge memory", icon: "broom", tip: "Free After Effects' RAM and disk caches. This also clears the undo history, so it asks first.", fn: function (b) { var l = b.querySelector(".tl"); if (l.textContent !== "Clears undo: sure?") { l.textContent = "Clears undo: sure?"; setTimeout(function () { l.textContent = "Purge memory"; }, 4000); return; } l.textContent = "Purge memory"; P.runNote("system.purge", {}, "Purge memory", "project"); } },
             { id: "scan", label: "Scan expressions", icon: "expression", tip: "List the expressions on the selected layers", fn: function () { P.run("expr.scan", {}, { label: "Scan expressions" }).then(function (r) { if (!r.ok) return; var ex = r.result.expressions || []; P.note(ex.length ? "<div><b>" + ex.length + " expression(s)</b></div>" + ex.slice(0, 20).map(function (x) { return "<div class='item'><div class='t'><b>" + esc(x.layer + " · " + x.property) + "</b></div><div class='m' style='font-family:Consolas,monospace'>" + esc(String(x.expression).slice(0, 300)) + "</div></div>"; }).join("") : "<span class='hint'>No expressions on the selected layers.</span>", "project"); }); } }
         ];
         var g = addGroup("project", "pr.extra", "Import and memory", tilesHtml(tools), true, true); wireTiles(g, tools, "project");

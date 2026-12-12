@@ -285,3 +285,19 @@ The 0.92–0.94 is the documented weakness of the default hard-edged mode on thi
 - Cold start: After Effects was restarted five times tonight; the panel reopened and reconnected each time without being asked.
 - `harness\verify.ps1` at 03:48: prerequisites, link, models and sampler present; offline suites 8/8; live suites `t_actions` 44/44, `t_markers_presets` 34/34, `t_dup` 24/24, `t_keys_extras` 40/40; panel answered over its bridge. Report in `harness\out\verify-report.txt`.
 - Display scaling at 100/125/150 % was not switched (system setting); the panel was checked at about 238, 355 and 623 px wide at the current scale (`docs/evidence/panel-*.jpg`). Docking into a panel group was not done by mouse; the panel was used floating.
+
+## 17. Version 2: new commands and interface (host-verified unless noted, 2026-12-12)
+Full live run after the interface rebuild, all in After Effects 17.5x40 with the panel open:
+
+| Suite | Checks | Failed |
+|---|---|---|
+| v2_layers / v2_transform / v2_time / v2_anim / v2_text | 100 / 48 / 61 / 89 / 40 | 0 |
+| v2_color_shapes / v2_comps_project / v2_more / v2_batch2 | 41 / 57 / 71 / 58 | 0 |
+| t_actions / t_markers_presets / t_dup / t_shelf_a / t_keys_extras / t_recipes | 44 / 34 / 24 / 38 / 40 / 4 | 0 |
+| r_undo / r_modal_recipe_undo / r_precomp / r_markers / r_dup / r_shelf | 31 / 3 / 27 / 24 / 13 / 23 | 0 |
+
+- Offline (simulated): `node harness/run-all.js` 8 of 8 suites; `node panel/js/test/anim.test.js` 35 tests (preview engine and every library file).
+- Tile self-test (`node harness/e2e/selftest.js`, runs each of the 93 section tiles with its real arguments through the panel, undoes it and compares the selection before and after): 34 ran and undid cleanly, 51 were refused only because the test selection did not fit them, 0 unknown commands or bad arguments after one fix (collapse switch on a text layer). Low coverage of the refused ones here is covered by the suites above.
+- By hand in the live panel: animation preset applied by double-click (inspector then showed scale 0 at the first key), text animation by character applied, *Use my frame* captured the comp and redrew every look preview, a look made for footage was refused on a text layer with a plain message, Save frame wrote a PNG, comps navigator listed the comp.
+- Layout looked at in every section at about 1100 px and 750 px wide, and Motion / Transform / Color / Stats at about 315 px: no overlap; one clipped tile label and one misplaced inspector field were found and fixed.
+- Not exercised by hand: effects manager, shape controls, subtitle import, paste image, reference viewer, number counter, rigs, easing editor drag, palettes and gradients apply, search palette. Their commands pass in the suites; the panel wiring around them is untested.

@@ -1,0 +1,5 @@
+// Runs the panel's tile self-test over the local bridge. Select a layer in a disposable comp first.
+const http = require("http"), fs = require("fs"), path = require("path"), os = require("os");
+const b = JSON.parse(fs.readFileSync(path.join(os.homedir(), "Documents", "AEWorkbench", "bridge.json"), "utf8"));
+const r = http.request({ host: "127.0.0.1", port: b.port, path: "/selftest" + (process.argv[2] ? "?" + encodeURIComponent(process.argv[2]) : ""), method: "POST", timeout: 300000, headers: { "X-AEW-Token": b.token, "Content-Length": 0 } }, (x) => { let d = ""; x.on("data", (c) => (d += c)); x.on("end", () => { const j = JSON.parse(d).result; console.log("tiles", j.total, "ok", j.ok, "refused (precondition)", j.refused.length, "FAILED", j.failed.length); (j.undo || []).forEach((f) => console.log("  UNDO MISMATCH", f.tile, f.before, "->", f.after)); j.failed.forEach((f) => console.log("  FAIL", f.tile, "::", f.error)); j.refused.forEach((f) => console.log("  refused", f.tile, "::", String(f.error).slice(0, 110))); }); });
+r.on("error", (e) => { console.error(String(e)); process.exit(1); }); r.end();

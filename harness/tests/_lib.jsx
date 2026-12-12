@@ -2,7 +2,7 @@
 var T = { results: [], fails: 0 };
 T.load = function () {
     var names = ["aew_core", "aew_actions", "aew_markers", "aew_presets", "aew_graph", "aew_shelf", "aew_dup", "aew_keys", "aew_extras",
-                 "aew_layers", "aew_transform", "aew_time", "aew_anim", "aew_text", "aew_color", "aew_shapes", "aew_comps", "aew_project"], i, f;
+                 "aew_layers", "aew_transform", "aew_time", "aew_anim", "aew_text", "aew_color", "aew_shapes", "aew_comps", "aew_project", "aew_rigs"], i, f;
     for (i = 0; i < names.length; i++) { f = new File(AEW_ROOT + "/panel/jsx/" + names[i] + ".jsx"); if (f.exists) $.evalFile(f); }
 };
 T.guard = function () {

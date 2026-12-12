@@ -41,9 +41,9 @@
         g.addEventListener("click", function (e) {
             var c = e.target.closest(".pc"); if (!c) return; var p = byId(list, c.getAttribute("data-id"));
             if (e.target.closest("[data-fav]")) { toggleFav(kind, p.id); e.target.closest("[data-fav]").classList.toggle("on"); hooks.count(); return; }
-            hooks.select(p);
+            clearTimeout(wire.t); wire.t = setTimeout(function () { hooks.select(p); }, 260); // wait out a possible double-click: opening the big preview moves the grid
         });
-        g.addEventListener("dblclick", function (e) { var c = e.target.closest(".pc"); if (c && !e.target.closest("[data-fav]")) hooks.apply(byId(list, c.getAttribute("data-id"))); });
+        g.addEventListener("dblclick", function (e) { var c = e.target.closest(".pc"); if (c && !e.target.closest("[data-fav]")) { clearTimeout(wire.t); hooks.apply(byId(list, c.getAttribute("data-id"))); } });
         g.addEventListener("keydown", function (e) { if (e.key === "Enter") { var c = e.target.closest(".pc"); if (c) hooks.apply(byId(list, c.getAttribute("data-id"))); } });
     }
     function filt(kind, list, group, q, groupOf) {

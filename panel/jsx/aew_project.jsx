@@ -125,4 +125,65 @@
         var nl = [], n; for (n in notes) if (notes.hasOwnProperty(n)) nl.push(n);
         return { source: src.name, copied: out, notes: nl, skipped: skipped };
     } });
+
+    // ---- section 9: effects manager, file import, purge
+    function fxLayers(scope) {
+        var out = [], i, j, it;
+        if (scope === "project") { for (i = 1; i <= app.project.numItems; i++) { it = app.project.item(i); if (it instanceof CompItem) for (j = 1; j <= it.numLayers; j++) out.push({ L: it.layer(j), c: it }); } }
+        else { var c = AEW.needComp(); for (j = 1; j <= c.numLayers; j++) out.push({ L: c.layer(j), c: c }); }
+        return out;
+    }
+    function scopeOf(a) { var s = a.scope || "comp"; if (s !== "comp" && s !== "project") AEW.fail("scope must be comp or project"); return s; }
+    AEW.def("fx.manager.list", { label: "Effects in use", run: function (a) {
+        var ls = fxLayers(scopeOf(a)), rows = {}, list = [], total = 0, i, k;
+        for (i = 0; i < ls.length; i++) {
+            var par = ls[i].L.property("ADBE Effect Parade"), seen = {};
+            if (!par) continue;
+            for (k = 1; k <= par.numProperties; k++) {
+                var e = par.property(k), m = e.matchName;
+                if (!rows[m]) { rows[m] = { matchName: m, name: e.name, total: 0, enabled: 0, layers: 0 }; list.push(rows[m]); }
+                rows[m].total++; if (e.enabled) rows[m].enabled++; if (!seen[m]) { seen[m] = 1; rows[m].layers++; } total++;
+            }
+        }
+        list.sort(function (x, y) { return y.total - x.total; });
+        return { effects: list, totalEffects: total, scope: a.scope || "comp" };
+    } });
+    AEW.def("fx.manager.set", { label: "Effects manager", mutates: true, run: function (a) {
+        var sc = scopeOf(a), act = a.action, mn = a.matchName, hits = [], locked = 0, i, k;
+        if (act !== "enable" && act !== "disable" && act !== "delete") AEW.fail("action must be enable, disable or delete");
+        if (!mn || typeof mn !== "string") AEW.fail("matchName is required (\"*\" for every effect)");
+        var ls = fxLayers(sc);
+        for (i = 0; i < ls.length; i++) {
+            var par = ls[i].L.property("ADBE Effect Parade"), idx = [];
+            if (!par) continue;
+            for (k = 1; k <= par.numProperties; k++) if (mn === "*" || par.property(k).matchName === mn) idx.push(k);
+            if (!idx.length) continue;
+            if (ls[i].L.locked) { locked += idx.length; continue; }
+            hits.push({ L: ls[i].L, idx: idx });
+        }
+        if (!hits.length) AEW.fail(locked ? "Every matching effect is on a locked layer" : "No matching effects");
+        var n = 0;
+        AEW.touch();
+        for (i = 0; i < hits.length; i++) {
+            var p = hits[i].L.property("ADBE Effect Parade");
+            for (k = hits[i].idx.length - 1; k >= 0; k--) { var e = p.property(hits[i].idx[k]); if (act === "delete") e.remove(); else e.enabled = act === "enable"; n++; }
+        }
+        return { affected: n, layers: hits.length, action: act, matchName: mn, scope: sc, skippedLocked: locked };
+    } });
+    AEW.def("project.importFile", { label: "Import file", mutates: true, run: function (a) {
+        var f = new File(a.path || ""), add = a.addToComp !== false;
+        if (!a.path || !f.exists || f instanceof Folder) AEW.fail("File not found: " + a.path);
+        if (/\.(aep|aepx|aet|prproj)$/i.test(f.name)) AEW.fail("Projects cannot be imported here", "Use File > Import for projects");
+        var io = new ImportOptions(f);
+        if (!io.canImportAs(ImportAsType.FOOTAGE)) AEW.fail("After Effects cannot import this file as footage: " + f.name);
+        var comp = add ? AEW.needComp() : null;
+        AEW.touch();
+        var it = app.project.importFile(io), L = null;
+        if (comp) { L = comp.layers.add(it); L.startTime = comp.time; AEW.selectOnly(comp, L); }
+        return { item: it.name, id: it.id, layer: L ? L.name : null, index: L ? L.index : null };
+    } });
+    AEW.def("system.purge", { label: "Purge caches", noRecipe: true, run: function () {
+        app.purge(PurgeTarget.ALL_CACHES);
+        return { purged: true, undoable: false, note: "Purged every memory cache, including the undo history: earlier steps can no longer be undone." };
+    } });
 })();

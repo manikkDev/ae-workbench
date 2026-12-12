@@ -165,6 +165,24 @@
         document.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { q.focus(); q.select(); e.preventDefault(); } });
     }
 
+    // Development self-test (POST /selftest on the local bridge): run every tile's command with its real arguments against
+    // whatever is selected, undo each success, and report commands the host does not know or rejects for bad arguments.
+    P.selfTest = function (only) {
+        var keys = Object.keys(tileIndex).filter(function (k) { return !only || k.indexOf(only) === 0; }), out = { total: keys.length, ok: 0, refused: [], failed: [], undo: [] }, NOUNDO = /^(project\.removeUnused|layer\.select|comp\.open|comp\.saveFrame|context\.frame|project\.reveal)/, SKIP = /^(system\.purge|project\.saveIncrement|comp\.new|comp\.saveFrame)/;
+        return keys.reduce(function (p, k) {
+            return p.then(function () {
+                var t = tileIndex[k]; if (SKIP.test(t.cmd)) return;
+                var args = typeof t.args === "function" ? t.args() : (t.args || {}), f0;
+                function print() { return P.host("selection.inspect").then(function (s) { var c = s.ok && s.result.comp; return c ? c.name + "/" + c.numLayers + "/" + (s.result.layers || []).map(function (l) { return l.index + (l.locked ? "L" : "") + (l.is3D ? "3" : ""); }).join(",") : "none"; }); }
+                return print().then(function (f) { f0 = f; return P.host(t.cmd, args); }).then(function (r) {
+                    if (!r.ok) { (r.code === "precondition" ? out.refused : out.failed).push({ tile: k, error: r.error }); return; }
+                    out.ok++; if (NOUNDO.test(t.cmd)) return;
+                    return P.host("edit.undo").then(print).then(function (f1) { if (f1 !== f0) out.undo.push({ tile: k, before: f0, after: f1 }); });
+                });
+            });
+        }, Promise.resolve()).then(function () { return out; });
+    };
+
     function init() {
         rail(); build(); pins(); palette();
         $("job-cancel").onclick = P.cancelJob; $("job-pause").onclick = P.pauseJob;

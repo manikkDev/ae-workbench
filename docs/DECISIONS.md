@@ -35,5 +35,13 @@ Newest entries at the bottom. Machine: Windows 11 Pro 26300, i5-12400F, 16 GB RA
 - **Data location:** `Documents\AEWorkbench` (survives uninstall). Models and venvs live under `worker\` on D:.
 - **Downloads approved by the owner on 2026-12-12:** PyTorch cu130, SAM 2.1 weights, ViTMatte-small (about 2.7 GB, sha256 recorded in the install log).
 
+## Version 2 findings (live AE 17.5x40)
+- A test script that closes or replaces the project while a frame save is still pending makes After Effects raise "internal verification failure {no current context}" a little later. `saveFrameToPng` on a just-created 4K comp can take longer than 15 s; the command now reports "still rendering" instead of failing, and the tile self-test skips it.
+- The panel stops polling while the harness runs a script (flag file `Documents\AEWorkbench\cache\HARNESS`).
+- `app.executeCommand(16)` (Undo) does nothing right after a `-r` script has replaced the project until After Effects receives a click; in normal use (user clicking in the app) it works. The tile self-test must be started after one click in After Effects.
+- `layer.canSetCollapseTransformation` must be checked; text layers refuse the switch.
+- Chromium 74: a native double-click also fires two clicks, so opening the large preview is delayed 260 ms to keep double-click-to-apply from moving the grid.
+- Other quirks (copyToComp with parents, inPoint/outPoint order, Time Remap keys, shape group references): end of [research/j-host-v2.md](research/j-host-v2.md).
+
 ## Blocked or carried forward
 - One research subagent (competitive matrix and the two reference videos) was refused by the permission system; that research is done in-session instead.

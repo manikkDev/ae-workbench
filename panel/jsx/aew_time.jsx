@@ -219,8 +219,9 @@
         for (i = 0; i < t.todo.length; i++) {
             var L = t.todo[i], hi = span(L).hi, D = L.duplicate();
             D.inPoint = tm; D.outPoint = hi; L.outPoint = tm; made.push(D); // 17.5 can slide the out point when the in point is set: set both
-            out.push({ layer: L.name, first: [L.inPoint, L.outPoint], second: [D.inPoint, D.outPoint], secondIndex: D.index });
+            out.push({ layer: L.name, first: [L.inPoint, L.outPoint], second: [D.inPoint, D.outPoint] });
         }
+        for (i = 0; i < made.length; i++) out[i].secondIndex = made[i].index; // after every duplicate is in
         for (i = 1; i <= comp.numLayers; i++) comp.layer(i).selected = false;
         for (i = 0; i < made.length; i++) made[i].selected = true;
         return { split: out, at: tm, skipped: t.skipped };

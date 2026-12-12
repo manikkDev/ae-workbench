@@ -1,6 +1,6 @@
 # AE Workbench
 
-A personal editing panel for After Effects 2020 (17.5) on Windows 11: one-click layer actions, a cross-project shelf, beat markers you can correct before committing, keyframe/cadence/retime diagnostics, a local subject matte, offline suggestions, folder workspaces and a live system monitor. Everything core works with the network disconnected.
+A personal editing panel for After Effects 2020 (17.5) on Windows 11: over 100 one-click tools in 14 colour-coded sections, preset libraries with live previews (64 animations, 23 text animations, 20 expressions, 76 effect looks, 26 gradients, 15 palettes), a cross-project shelf, beat markers you can correct before committing, keyframe/cadence/retime diagnostics, a local subject matte, offline suggestions, folder workspaces and a live system monitor. Everything core works with the network disconnected.
 
 Status of every workflow, what was actually tested and what is still assisted: **[docs/STATUS.md](docs/STATUS.md)**. Test evidence: **[docs/TEST-REPORT.md](docs/TEST-REPORT.md)**.
 
@@ -17,7 +17,28 @@ Uninstall removes only the panel link. Your shelf, presets and settings stay in 
 
 Requirements already present on this PC: After Effects 2020, CEP debug mode (unsigned panel), Python 3.13 + `uv`, Node 22, ffmpeg. Heavy tools use their own environments under `worker\` (`.venv-beats`, `.venv-cadence`, `.venv-matte`); models are in `worker\models` (about 0.6 GB) and the matte environment is about 5 GB.
 
+## What is in the panel
+The icon rail on the left (a strip across the top when the panel is docked narrow) switches between sections. **Ctrl+K** searches every tool and every preset. Hover any control for what it does. Every change is one Ctrl+Z.
+
+| Section | What it holds |
+|---|---|
+| Layers | Null, adjustment, solid, background, text, camera, light, shapes; parent to null; switches; select by type; label colours; rigs (orbit ring, fake 3D depth, glass card, follow path, split masks, luma matte, precompose each) |
+| Transform | Live position / scale / rotation / opacity / anchor fields that follow the selection, three clipboard slots, anchor and align grids, fit, flip, distribute, reset |
+| Motion | 64 animation presets with animated tiles (hover plays, click opens the large preview, double-click applies), a draggable easing-curve editor with 24 named curves and "into key / out of key" sides, 20 expressions with sliders, keyframe tools |
+| Time | Sequence, trim, split, loop, freeze, reverse, beat markers, repeated-frame and retime checks |
+| FX | 76 looks previewed on a sample scene or on **your own frame** (*Use my frame*), your saved presets and .ffx files, an effects manager (turn off or delete every instance of an effect in the comp or project) |
+| Text | 23 text animations by character, word or line, number counter, subtitles from an .srt file, font replacer, case, split |
+| Color | Colour apply and read-back, 15 palettes, 26 gradients, randomise colours |
+| Shapes | New shapes, controls for the selected shape layer (stroke, fill, trim paths, dashes), operators |
+| Comps | Navigator (parents and children of the open comp), new comp sizes, resize, crop, save frame, reference viewer |
+| Project | Paste image from the clipboard, organise, unused footage, save +1, purge memory, the shelf |
+| Matte, Ideas, Folders, Stats | Subject matte, offline suggestions, Explorer folder workspaces, working time and system monitor |
+
+**Is this a plugin or a script?** It is a panel extension, the same kind of plugin as the commercial toolbars it was compared against (an HTML panel driving After Effects through its scripting engine). A native C++ plugin (`.aex`) is only needed for new pixel effects, which this tool does not add; it drives the effects you already have. What it does not have yet is a signed one-click installer (`.zxp`).
+
 ## First edit: a five-minute walkthrough
+The steps below name the older tab layout; the same tools now live in the sections above (Shelf is in Project, Beats in Time, keyframe checks in Motion and Time).
+
 1. **Folders tab → Open.** Your folder set opens as tabs in one Explorer window. Edit the example set or add your own; order is tab order.
 2. Open a comp. The top row (**Null, Adjustment, Precompose**) acts on the selection. With nothing selected, Null and Adjustment span the whole comp; with layers selected they sit just above the topmost one and span the selection. Each is one Ctrl+Z.
 3. **Ctrl+K** (with the panel focused) opens the action search. Type `pre`, `beat`, `roto`… Enter runs it, **Shift+Enter** pins or unpins it. Right-click a pinned button to unpin. Greyed actions say what selection they need.
@@ -33,6 +54,10 @@ Requirements already present on this PC: After Effects 2020, CEP debug mode (uns
 - **Shelf copies come from the saved project file.** Leave *Save project first* ticked, or the copy is the last saved version.
 - **Beat analysis reads the layer's own audio file.** A time-remapped or nested-comp music layer is refused with instructions (render the mix to WAV and analyse that).
 - **Native Roto Brush is guided, not automatic.** AE 2020 does not let scripts paint or propagate. The Matte tab's own path is the automatic one.
+- **Purge memory clears After Effects' undo history.** The button asks twice.
+- **Font replacement cannot check that a font is installed** (After Effects 2020 cannot list fonts). If the font is missing the change is refused and rolled back.
+- **Gradients are two-colour** (the built-in Gradient Ramp); extra stops in a library gradient are dropped and the result says so.
+- **Look previews are approximations** drawn by the panel, marked as such; the effect itself is applied by After Effects.
 - **Files that exist only in OneDrive's cloud** (not downloaded) cannot be read by AE or ffmpeg. Make them available offline first.
 
 ## Optional: let Claude drive it (local MCP)

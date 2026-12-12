@@ -82,7 +82,7 @@
         c.addEventListener("keydown", function (e) { var d = { ArrowLeft: [-0.02, 0], ArrowRight: [0.02, 0], ArrowUp: [0, 0.02], ArrowDown: [0, -0.02] }[e.key]; if (!d) return; var k = e.shiftKey ? 2 : 0, n = cur.slice(); n[k] += d[0]; n[k + 1] += d[1]; setCurve(n); e.preventDefault(); });
         $("ease-val").addEventListener("change", function () { var v = $("ease-val").value.split(/[\s,]+/).map(Number); if (v.length === 4 && v.every(isFinite)) setCurve(v); else drawCurve(); });
         $("ease-apply").onclick = function () { applyCurve("Easing"); };
-        $("ease-read").onclick = function () { P.run("ease.read", {}, { label: "Read curve" }).then(function (r) { if (r.ok && r.result && r.result.x1 !== undefined) setCurve([r.result.x1, r.result.y1, r.result.x2, r.result.y2]); }); };
+        $("ease-read").onclick = function () { P.run("ease.read", {}, { label: "Read curve" }).then(function (r) { if (!r.ok) return; if (r.result.hold) { P.status("That segment is a hold: there is no curve to read", "warn"); return; } if (r.result.x1 !== undefined) setCurve([r.result.x1, r.result.y1, r.result.x2, r.result.y2]); }); };
         $("ease-save").onclick = function () { P.settings.curves = (P.settings.curves || []).concat([cur.slice()]).slice(-12); P.save(); easeGrid(); P.status("Curve saved to the top of the list", "ok"); };
         $("ease-grid").addEventListener("click", function (e) {
             var b = e.target.closest("[data-ease]"); if (!b) return;
@@ -113,7 +113,7 @@
         $("color-recent").addEventListener("click", function (e) { var c = e.target.getAttribute("data-c"); if (c) useColor(c, !e.shiftKey); });
         $("color-read").onclick = function () {
             P.run("color.read", {}, { label: "Read colours" }).then(function (r) {
-                if (!r.ok) return; var cols = (r.result.colors || []).map(function (c) { return hex(c.color || c); });
+                if (!r.ok) return; var cols = (r.result.colors || []).map(function (c) { return (c.hex || hex((c.color || c).slice(0, 3))).toLowerCase(); });
                 if (!cols.length) { P.note("<span class='warn'>No colours found on the selection.</span>", "color"); return; }
                 P.settings.colors = cols.concat(recentColors()).filter(function (c, i, a) { return a.indexOf(c) === i; }).slice(0, 8); P.save(); drawRecent(); P.note("<span class='ok'>" + cols.length + " colour(s) added to the strip.</span>", "color");
             });
@@ -122,7 +122,7 @@
 
     // ---------- comps navigator
     function compRow(n, depth, curId) { return "<div class='node" + (n.id === curId ? " cur" : "") + "' data-comp='" + n.id + "' style='padding-left:" + (6 + depth * 14) + "px' title='" + esc(n.name) + "'>" + ic(depth < 0 ? "chevron" : "comps", 14) + "<span class='nm'>" + esc(n.name) + "</span><span class='inf'>" + esc(n.info || "") + "</span></div>"; }
-    function info(c) { return (c.width && c.height ? c.width + "×" + c.height + " " : "") + (c.frameRate ? Math.round(c.frameRate * 100) / 100 + " fps" : "") + (c.numLayers !== undefined ? " · " + c.numLayers + "L" : ""); }
+    function info(c) { var fps = c.fps || c.frameRate, nl = c.layers !== undefined && typeof c.layers === "number" ? c.layers : c.numLayers; return (c.width && c.height ? c.width + "×" + c.height + " " : "") + (fps ? Math.round(fps * 100) / 100 + " fps" : "") + (nl !== undefined ? " · " + nl + " layers" : "") + (c.more ? " · +" + c.more + " deeper" : ""); }
     function refreshComps() {
         var q = $("comp-filter").value.toLowerCase().trim();
         if (q) return P.host("comp.list", { filter: q }).then(function (r) { if (!r.ok) { $("comp-tree").innerHTML = "<div class='empty'>" + esc(r.error) + "</div>"; return; } var cs = r.result.comps || []; $("comp-tree").innerHTML = cs.length ? cs.slice(0, 60).map(function (c) { c.info = info(c); return compRow(c, 0, null); }).join("") : "<div class='empty'>No comp matches “" + esc(q) + "”.</div>"; });
@@ -180,9 +180,13 @@
         setTimeout(function () { var b = $("unused-go"); if (b) b.onclick = function () { runNote("project.removeUnused", { dryRun: false }, "Remove unused", "project").then(function (r2) { if (r2.ok) P.note("<span class='ok'>Removed " + (r2.result.removed || items.length) + " unused item(s). Ctrl+Z brings them back.</span>", "project"); }); }; }, 0);
         return "<div><b>" + items.length + " unused item(s)</b></div>" + P.list(items.slice(0, 30).map(function (i) { return i.name || i; })) + "<button id='unused-go' class='danger'>Remove these " + items.length + "</button>";
     };
-    P.tileResult["comp.saveFrame"] = function (r) { return r.ok ? "<span class='ok'>Frame saved:</span> " + esc(r.result.path || r.result.file || "") : ""; };
-    P.tileResult["project.organize"] = function (r) { if (!r.ok) return ""; var m = r.result.moved || r.result.counts || {}; return "<span class='ok'>Organised.</span> " + esc(Object.keys(m).map(function (k) { return k + ": " + m[k]; }).join(" · ") || "Nothing loose to move."); };
+    P.tileResult["comp.saveFrame"] = function (r) { return r.ok ? (r.result.width === null ? "<span class='warn'>After Effects is still rendering the frame. It will appear at:</span> " : "<span class='ok'>Frame saved:</span> ") + esc(r.result.path || r.result.file || "") : ""; };
+    P.tileResult["project.organize"] = function (r) { if (!r.ok) return ""; var m = r.result.counts || {}; return "<span class='ok'>Organised.</span> " + esc(Object.keys(m).map(function (k) { return k + ": " + m[k]; }).join(" · ") || "Nothing loose to move."); };
     P.tileResult["project.saveIncrement"] = function (r) { return r.ok ? "<span class='ok'>Saved as</span> " + esc(r.result.file || r.result.path || "") : ""; };
+    P.tileResult["project.reveal"] = function (r) { // the host finds the file; the panel opens Explorer on it
+        if (!r.ok) return ""; if (!r.result.exists) return "<span class='warn'>That file is not on disk: " + esc(r.result.path || "") + "</span>";
+        P.cp.spawn("explorer.exe", ["/select," + String(r.result.path).replace(/\//g, "\\")], { detached: true, windowsHide: false }); return "<span class='ok'>Shown in Explorer:</span> " + esc(r.result.path);
+    };
     P.tileResult["layer.label"] = function (r, t) { t.args.label = t.args.label % 16 + 1; return ""; }; // each click walks to the next label colour
 
     P.initStudio = function () {

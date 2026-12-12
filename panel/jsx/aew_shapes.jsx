@@ -88,4 +88,70 @@
         for (i = 0; i < made.length; i++) made[i].selected = true;
         return { created: out, skipped: skipped, note: "Mask feather, expansion, mode and inversion are not carried; animated mask paths are copied as they are at the playhead." };
     } });
+
+    // ---- section 9: shape inspector / setter
+    function findAll(L, mn) { var out = []; (function walk(g) { var i, p; for (i = 1; i <= g.numProperties; i++) { p = g.property(i); if (p.matchName === mn) out.push(p); else if (p.propertyType !== PropertyType.PROPERTY) walk(p); } })(L.property("ADBE Root Vectors Group")); return out; }
+    var CAP = { butt: 1, round: 2, projecting: 3 }, JOIN = { miter: 1, round: 2, bevel: 3 }, CAPN = ["", "butt", "round", "projecting"], JOINN = ["", "miter", "round", "bevel"];
+    function dashesOf(st) { var g = st.property("ADBE Vector Stroke Dashes"), d = null, gp = null; if (!g) return null; d = g.property("ADBE Vector Stroke Dash 1"); gp = g.property("ADBE Vector Stroke Gap 1"); return d ? [d.value, gp ? gp.value : d.value] : null; }
+    AEW.def("shape.inspect", { label: "Inspect shape", run: function () {
+        var comp = AEW.needComp(), sl = AEW.sel(comp), out = [], i, t = comp.time;
+        for (i = 0; i < sl.length; i++) {
+            if (!(sl[i] instanceof ShapeLayer)) continue;
+            var L = sl[i], st = findAll(L, "ADBE Vector Graphic - Stroke"), fl = findAll(L, "ADBE Vector Graphic - Fill"), tr = findAll(L, "ADBE Vector Filter - Trim"), o = { layer: L.name, index: L.index, strokes: st.length, fills: fl.length, trims: tr.length, stroke: null, fill: null, trim: null };
+            if (st.length) { var s = st[0]; o.stroke = { enabled: s.enabled, color: s.property("ADBE Vector Stroke Color").valueAtTime(t, false).slice(0, 3), width: s.property("ADBE Vector Stroke Width").valueAtTime(t, false), opacity: s.property("ADBE Vector Stroke Opacity").valueAtTime(t, false), cap: CAPN[s.property("ADBE Vector Stroke Line Cap").value], join: JOINN[s.property("ADBE Vector Stroke Line Join").value], dashes: dashesOf(s) }; }
+            if (fl.length) { var f = fl[0]; o.fill = { enabled: f.enabled, color: f.property("ADBE Vector Fill Color").valueAtTime(t, false).slice(0, 3), opacity: f.property("ADBE Vector Fill Opacity").valueAtTime(t, false) }; }
+            if (tr.length) { var r = tr[0]; o.trim = { start: r.property("ADBE Vector Trim Start").valueAtTime(t, false), end: r.property("ADBE Vector Trim End").valueAtTime(t, false), offset: r.property("ADBE Vector Trim Offset").valueAtTime(t, false) }; }
+            out.push(o);
+        }
+        return { layers: out, count: out.length };
+    } });
+    AEW.def("shape.set", { label: "Set shape stroke/fill/trim", mutates: true, run: function (a) {
+        var comp = AEW.needComp(), sl = AEW.sel(comp), todo = [], skipped = [], out = [], i, k, t = comp.time;
+        function n(x, lo, hi, nm) { if (x !== undefined && (typeof x !== "number" || isNaN(x) || x < lo || x > hi)) AEW.fail(nm + " must be " + lo + ".." + hi); }
+        n(a.strokeWidth, 0, 10000, "strokeWidth"); n(a.opacity, 0, 100, "opacity"); n(a.trimStart, 0, 100, "trimStart"); n(a.trimEnd, 0, 100, "trimEnd"); n(a.trimOffset, -1e6, 1e6, "trimOffset");
+        if (a.strokeColor) AEW.rgb(a.strokeColor, "strokeColor"); if (a.fillColor) AEW.rgb(a.fillColor, "fillColor");
+        if (a.cap !== undefined && !CAP[a.cap]) AEW.fail("cap must be butt, round or projecting");
+        if (a.join !== undefined && !JOIN[a.join]) AEW.fail("join must be miter, round or bevel");
+        if (a.dashes !== undefined && a.dashes !== null && !(a.dashes instanceof Array && a.dashes.length === 2 && a.dashes[0] >= 0 && a.dashes[1] >= 0)) AEW.fail("dashes must be [dash, gap] or null");
+        var wantS = a.stroke === true || a.strokeWidth !== undefined || a.strokeColor || a.cap || a.join || a.dashes, wantF = a.fill === true || a.fillColor, wantT = a.trimStart !== undefined || a.trimEnd !== undefined || a.trimOffset !== undefined;
+        if (!wantS && !wantF && !wantT && a.stroke === undefined && a.fill === undefined && a.opacity === undefined) AEW.fail("Nothing to set");
+        if (!sl.length) AEW.fail("Select one or more shape layers");
+        for (i = 0; i < sl.length; i++) { var w = !(sl[i] instanceof ShapeLayer) ? "not a shape layer" : (sl[i].locked ? "locked" : ""); if (w) AEW.skip(skipped, sl[i], w); else todo.push(sl[i]); }
+        if (!todo.length) AEW.fail("None of the selected layers is an unlocked shape layer");
+        function put(p, v) { if (p.numKeys) p.setValueAtTime(t, v); else p.setValue(v); }
+        AEW.touch();
+        for (i = 0; i < todo.length; i++) {
+            var L = todo[i], root = L.property("ADBE Root Vectors Group"), did = [], st = findAll(L, "ADBE Vector Graphic - Stroke"), fl = findAll(L, "ADBE Vector Graphic - Fill"), tr = findAll(L, "ADBE Vector Filter - Trim");
+            if (!st.length && wantS && a.stroke !== false) { root.addProperty("ADBE Vector Graphic - Stroke"); did.push("stroke added"); }
+            if (!fl.length && wantF && a.fill !== false) { root.addProperty("ADBE Vector Graphic - Fill"); did.push("fill added"); }
+            if (!tr.length && wantT) { root.addProperty("ADBE Vector Filter - Trim"); did.push("trim added"); }
+            if (did.length) { st = findAll(L, "ADBE Vector Graphic - Stroke"); fl = findAll(L, "ADBE Vector Graphic - Fill"); tr = findAll(L, "ADBE Vector Filter - Trim"); } // adding to a group invalidates references into it
+            for (k = 0; k < st.length; k++) {
+                var s = st[k];
+                if (a.stroke !== undefined) s.enabled = !!a.stroke;
+                if (a.strokeWidth !== undefined) put(s.property("ADBE Vector Stroke Width"), a.strokeWidth);
+                if (a.strokeColor) put(s.property("ADBE Vector Stroke Color"), [a.strokeColor[0], a.strokeColor[1], a.strokeColor[2], 1]);
+                if (a.opacity !== undefined) put(s.property("ADBE Vector Stroke Opacity"), a.opacity);
+                if (a.cap) s.property("ADBE Vector Stroke Line Cap").setValue(CAP[a.cap]);
+                if (a.join) s.property("ADBE Vector Stroke Line Join").setValue(JOIN[a.join]);
+                if (a.dashes !== undefined) {
+                    var dg = s.property("ADBE Vector Stroke Dashes");
+                    for (var q = dg.numProperties; q >= 1; q--) if (dg.property(q).matchName !== "ADBE Vector Stroke Offset") dg.property(q).remove();
+                    if (a.dashes) { dg.addProperty("ADBE Vector Stroke Dash 1").setValue(a.dashes[0]); dg.addProperty("ADBE Vector Stroke Gap 1").setValue(a.dashes[1]); }
+                }
+            }
+            for (k = 0; k < fl.length; k++) {
+                if (a.fill !== undefined) fl[k].enabled = !!a.fill;
+                if (a.fillColor) put(fl[k].property("ADBE Vector Fill Color"), [a.fillColor[0], a.fillColor[1], a.fillColor[2], 1]);
+                if (a.opacity !== undefined) put(fl[k].property("ADBE Vector Fill Opacity"), a.opacity);
+            }
+            for (k = 0; k < tr.length; k++) {
+                if (a.trimStart !== undefined) put(tr[k].property("ADBE Vector Trim Start"), a.trimStart);
+                if (a.trimEnd !== undefined) put(tr[k].property("ADBE Vector Trim End"), a.trimEnd);
+                if (a.trimOffset !== undefined) put(tr[k].property("ADBE Vector Trim Offset"), a.trimOffset);
+            }
+            out.push({ layer: L.name, strokes: st.length, fills: fl.length, trims: tr.length, created: did });
+        }
+        return { changed: out, skipped: skipped };
+    } });
 })();

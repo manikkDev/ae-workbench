@@ -195,7 +195,7 @@
         shy: ["shy", function () { return ""; }],
         solo: ["solo", function (L) { return isCL(L) ? "camera/light" : ""; }],
         guide: ["guideLayer", function () { return ""; }],
-        collapse: ["collapseTransformation", function (L) { return (L.source instanceof CompItem || L instanceof ShapeLayer || L instanceof TextLayer) ? "" : "only precomp, shape and text layers can collapse"; }],
+        collapse: ["collapseTransformation", function (L) { return ((L.source instanceof CompItem || L instanceof ShapeLayer) && L.canSetCollapseTransformation) ? "" : "only precomp and shape layers can collapse"; }],
         adjustment: ["adjustmentLayer", function (L) { return isCL(L) ? "camera/light" : (!L.hasVideo ? "no picture" : ""); }],
         lock: ["locked", function () { return ""; }],
         visible: ["enabled", function (L) { return (!isCL(L) && !L.hasVideo) ? "no video switch (audio only)" : ""; }],
@@ -256,5 +256,23 @@
         AEW.touch();
         for (i = 0; i < todo.length; i++) { todo[i].label = lb; done.push(todo[i].name); }
         return { label: lb, changed: done, skipped: skipped };
+    } });
+
+    // ---- section 9: precompose each selected layer on its own (move all attributes), stack order kept
+    AEW.def("layer.precomposeEach", { label: "Precompose each", mutates: true, run: function () {
+        var comp = AEW.needComp(), sl = AEW.sel(comp), todo = [], skipped = [], out = [], i;
+        if (!sl.length) AEW.fail("Select the layers to precompose");
+        for (i = 0; i < sl.length; i++) if (sl[i].locked) AEW.skip(skipped, sl[i], "locked"); else todo.push(sl[i]);
+        if (!todo.length) AEW.fail("All selected layers are locked");
+        var names = [];
+        for (i = 0; i < todo.length; i++) names.push({ idx: todo[i].index, name: todo[i].name });
+        AEW.touch();
+        for (i = 0; i < names.length; i++) { // the precomp layer takes the same index, so the others' indices do not move
+            var nc = comp.layers.precompose([names[i].idx], AEW.uniqueItemName(names[i].name + " Comp"), true);
+            out.push({ layer: names[i].name, comp: nc.name, compId: nc.id, index: names[i].idx });
+        }
+        for (i = 1; i <= comp.numLayers; i++) comp.layer(i).selected = false;
+        for (i = 0; i < out.length; i++) comp.layer(out[i].index).selected = true;
+        return { precomposed: out, skipped: skipped };
     } });
 })();

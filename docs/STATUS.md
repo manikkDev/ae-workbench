@@ -3,6 +3,13 @@
 Tested configuration (the only one these results apply to): After Effects 2020 **17.5x40**, Windows 11 Pro 26300, i5-12400F, 16 GB RAM, RTX 3060 12 GB. Date 2026-12-12.
 "Live" means it ran in the real installed After Effects. Evidence lives in [TEST-REPORT.md](TEST-REPORT.md) unless another file is named.
 
+## Version 2 (2026-12-12): new interface and tool set
+- Interface rebuilt: icon rail with 14 colour-coded sections, search over every tool and preset, pinned tools, collapsible groups, live-preview cards with a large preview, tooltips on the tools. Checked live at about 315, 750 and 1100 px wide: no overlap or clipping found.
+- About 80 new After Effects commands (list and exact arguments: [research/j-host-v2.md](research/j-host-v2.md)); 565 live checks pass, see TEST-REPORT section 17.
+- Libraries: 64 animation presets, 23 text animations, 20 expressions, 45 recipes + 31 looks, 26 gradients, 15 palettes. One preset file drives both the panel preview and what After Effects receives.
+- Feature comparison with the two reference toolbars: [research/i-reference-videos.md](research/i-reference-videos.md).
+- Not done: signed `.zxp` installer; three-stop gradients; loop-type text animations do not loop past their first cycle; DPI 125/150 % still untested; the panel-only tools (subtitle import, paste image, reference viewer, effects manager, shape controls, counter) were built against tested commands but only spot-checked by hand.
+
 ## Named workflows
 | Workflow | Capability today | Remaining manual step | Tested how |
 |---|---|---|---|

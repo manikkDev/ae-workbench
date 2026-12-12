@@ -138,8 +138,9 @@
         return { list: out, lines: lines };
     }
     AEW.def("text.split", { label: "Split text", mutates: true, run: function (a) {
-        var comp = AEW.needComp(), by = a.by || "words", i, j;
+        var comp = AEW.needComp(), by = a.by || "words", order = a.order || "forward", i, j;
         if (by !== "lines" && by !== "words" && by !== "chars") AEW.fail("by must be lines, words or chars");
+        if (order !== "forward" && order !== "reverse") AEW.fail("order must be forward or reverse");
         var t = textTargets(comp, function (L) {
             var w = staticWhy(L); if (w) return w;
             var pos = L.property("ADBE Transform Group").property("ADBE Position");
@@ -159,7 +160,7 @@
             var lead = src.autoLeading ? src.fontSize * 1.2 : src.leading, just = src.justification, sc = tg.property("ADBE Scale").value, rot = tg.property("ADBE Rotate Z").value * Math.PI / 180, pos = tg.property("ADBE Position").value;
             var M = L.duplicate(), mp = docProp(M), md, tm = comp.time;
             var measure = function (str, justif) { md = mp.value; md.text = str; md.justification = justif; mp.setValue(md); return M.sourceRectAtTime(tm, false); };
-            var lineLeft = {}, names = [];
+            var lineLeft = {}, names = [], pieces = [];
             for (j = 0; j < list.length; j++) {
                 var U = list[j], lx;
                 if (lineLeft[U.line] === undefined) { // where the line starts, in layer space, for the original justification
@@ -176,14 +177,94 @@
                 nd.text = U.s; nd.justification = ParagraphJustification.LEFT_JUSTIFY; np.setValue(nd);
                 N.name = L.name + " - " + U.s;
                 N.property("ADBE Transform Group").property("ADBE Position").setValue([pos[0] + ox * Math.cos(rot) - oy * Math.sin(rot), pos[1] + ox * Math.sin(rot) + oy * Math.cos(rot), pos.length > 2 ? pos[2] : 0]);
-                N.moveBefore(L); made.push(N); names.push(N.name);
+                if (!a.keepAnimators) { var na = np.parentProperty.property("ADBE Text Animators"); while (na.numProperties) na.property(na.numProperties).remove(); }
+                // forward: first piece on top; reverse: last piece on top
+                if (order === "reverse" && pieces.length) N.moveBefore(pieces[pieces.length - 1]); else N.moveBefore(L);
+                pieces.push(N); made.push(N); names.push(N.name);
             }
             M.remove();
+            var ctl = null;
+            if (a.controllerNull) {
+                ctl = comp.layers.addNull(); ctl.name = AEW.uniqueLayerName(comp, L.name + " pieces");
+                ctl.startTime = L.startTime; ctl.inPoint = Math.min(L.inPoint, L.outPoint); ctl.outPoint = Math.max(L.inPoint, L.outPoint);
+                ctl.property("ADBE Transform Group").property("ADBE Position").setValue([pos[0], pos[1], 0]);
+                if (L.parent) ctl.parent = L.parent;
+                ctl.moveBefore(order === "reverse" ? pieces[pieces.length - 1] : pieces[0]);
+                for (j = 0; j < pieces.length; j++) pieces[j].parent = ctl; // compensated: nothing moves
+            }
             L.enabled = false; // original kept, hidden
-            out.push({ layer: L.name, by: by, layers: names, originalHidden: true });
+            out.push({ layer: L.name, by: by, layers: names, originalHidden: true, controller: ctl ? ctl.name : null });
         }
         for (i = 1; i <= comp.numLayers; i++) comp.layer(i).selected = false;
         for (i = 0; i < made.length; i++) made[i].selected = true;
         return { split: out, note: "Positions are measured by script and approximate: kerning across the cut and per-character styles are not exact.", skipped: t.skipped };
+    } });
+
+    // ---- section 9: subtitles from entries, number counter
+    AEW.def("subs.import", { label: "Import subtitles", mutates: true, run: function (a) {
+        var comp = AEW.needComp(), es = a.entries, mx = a.maxEntries || 400, posn = a.position || "bottom", i;
+        if (!(es instanceof Array) || !es.length) AEW.fail("entries must be a list of {start, end, text}");
+        if (typeof mx !== "number" || mx < 1 || mx > 2000) AEW.fail("maxEntries must be 1..2000");
+        if (es.length > mx) AEW.fail(es.length + " subtitles is more than maxEntries (" + mx + ")", "Split the file or raise maxEntries");
+        if (posn !== "bottom" && posn !== "center" && posn !== "top") AEW.fail("position must be bottom, center or top");
+        var size = a.size || Math.round(comp.height * 0.045), col = a.color ? AEW.rgb(a.color) : [1, 1, 1], use = [], skipped = [];
+        if (typeof size !== "number" || size < 4 || size > 1000) AEW.fail("size must be 4..1000 px");
+        for (i = 0; i < es.length; i++) {
+            var e = es[i];
+            if (!e || typeof e.start !== "number" || typeof e.end !== "number" || isNaN(e.start) || isNaN(e.end) || e.end <= e.start || e.start < 0) AEW.fail("Entry " + (i + 1) + ": start/end must be seconds with end > start");
+            if (typeof e.text !== "string" || !e.text.replace(/\s/g, "").length) AEW.fail("Entry " + (i + 1) + ": text is empty");
+            if (e.start >= comp.duration) skipped.push({ entry: i + 1, why: "starts after the comp ends" }); else use.push(e);
+        }
+        if (!use.length) AEW.fail("Every subtitle starts after the comp ends");
+        AEW.touch();
+        var out = [];
+        for (i = 0; i < use.length; i++) {
+            var t = comp.layers.addText(use[i].text.replace(/\r\n|\n/g, "\r")), dp = t.property("ADBE Text Properties").property("ADBE Text Document"), d = dp.value;
+            d.fontSize = size; d.applyFill = true; d.fillColor = col; d.justification = ParagraphJustification.CENTER_JUSTIFY; dp.setValue(d);
+            t.name = "Sub " + (i + 1 < 10 ? "00" : (i + 1 < 100 ? "0" : "")) + (i + 1);
+            t.startTime = 0; t.inPoint = use[i].start; t.outPoint = Math.min(use[i].end, comp.duration);
+            var rc = t.sourceRectAtTime(t.inPoint, false), tg = t.property("ADBE Transform Group"), y;
+            tg.property("ADBE Anchor Point").setValue([rc.left + rc.width / 2, rc.top + rc.height / 2]);
+            y = posn === "bottom" ? comp.height * 0.9 - rc.height / 2 : (posn === "top" ? comp.height * 0.1 + rc.height / 2 : comp.height / 2); // inside the 10% title-safe band
+            tg.property("ADBE Position").setValue([comp.width / 2, y]);
+            out.push({ L: t, layer: t.name, inPoint: t.inPoint, outPoint: t.outPoint });
+        }
+        for (i = 0; i < out.length; i++) { out[i].index = out[i].L.index; delete out[i].L; } // indices settle once every layer is in
+        return { created: out.length, layers: out, skipped: skipped };
+    } });
+
+    var GROUP = { none: 1, comma: 1, dot: 1, indian: 1 };
+    AEW.def("text.counter", { label: "Number counter", mutates: true, run: function (a) {
+        var comp = AEW.needComp(), sl = AEW.sel(comp), r = AEW.range(comp, sl), fd = comp.frameDuration;
+        var from = a.from === undefined ? 0 : a.from, to = a.to === undefined ? 100 : a.to, df = a.durationFrames || 60, dec = a.decimals || 0, gr = a.grouping || "none", at = a.at || "playhead";
+        if (typeof from !== "number" || typeof to !== "number" || isNaN(from) || isNaN(to) || Math.abs(from) > 1e6 || Math.abs(to) > 1e6) AEW.fail("from and to must be numbers within +/-1,000,000 (Slider Control range)");
+        if (typeof df !== "number" || df < 1 || df > 100000) AEW.fail("durationFrames must be 1..100000");
+        if (typeof dec !== "number" || dec < 0 || dec > 6 || Math.floor(dec) !== dec) AEW.fail("decimals must be 0..6");
+        if (!GROUP[gr]) AEW.fail("grouping must be none, comma, dot or indian");
+        if (at !== "playhead" && at !== "in") AEW.fail("at must be playhead or in");
+        var pre = JSON.stringify(String(a.prefix || "")), suf = JSON.stringify(String(a.suffix || ""));
+        var th = gr === "dot" ? "." : ",", dp = gr === "dot" ? "," : ".";
+        var ex = [
+            'var v = effect("Count")("ADBE Slider Control-0001").value;',
+            'var s = Math.abs(v).toFixed(' + dec + ').split(".");',
+            'var n = s[0];',
+            gr === "none" ? '' : (gr === "indian" ? 'if (n.length > 3) { n = n.slice(0, n.length - 3).replace(/\\B(?=(\\d{2})+(?!\\d))/g, "' + th + '") + "' + th + '" + n.slice(n.length - 3); }' : 'n = n.replace(/\\B(?=(\\d{3})+(?!\\d))/g, "' + th + '");'),
+            'var neg = v < 0 && Number(s.join(".")) !== 0;',
+            pre + ' + (neg ? "-" : "") + n + (s.length > 1 ? "' + dp + '" + s[1] : "") + ' + suf
+        ].join("\n");
+        AEW.touch();
+        var t = comp.layers.addText(String(to)); t.name = AEW.uniqueLayerName(comp, "Counter");
+        AEW.place(comp, t, sl, r);
+        var sld = t.property("ADBE Effect Parade").addProperty("ADBE Slider Control"); sld.name = "Count";
+        var sp = sld.property("ADBE Slider Control-0001"), t0 = at === "in" ? t.inPoint : comp.time, t1 = t0 + df * fd;
+        t0 = Math.round(t0 / fd) * fd; t1 = Math.round(t1 / fd) * fd;
+        sp.setValueAtTime(t0, from); sp.setValueAtTime(t1, to);
+        var src = t.property("ADBE Text Properties").property("ADBE Text Document");
+        src.expression = ex;
+        var err = ""; try { err = src.expressionError; } catch (e) {}
+        if (err) throw new Error("The counter expression failed: " + err);
+        var rc = t.sourceRectAtTime(t1, false), tg = t.property("ADBE Transform Group");
+        tg.property("ADBE Anchor Point").setValue([rc.left + rc.width / 2, rc.top + rc.height / 2]); tg.property("ADBE Position").setValue([comp.width / 2, comp.height / 2]);
+        return { layer: t.name, index: t.index, keys: [t0, t1], from: from, to: to, expression: ex };
     } });
 })();

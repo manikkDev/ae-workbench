@@ -186,4 +186,70 @@
         }
         return { reset: out, removeKeys: rk, skipped: skipped };
     } });
+
+    // ---- section 9: Transform inspector and direct set
+    var TP = { position: "ADBE Position", scale: "ADBE Scale", rotation: "ADBE Rotate Z", opacity: "ADBE Opacity", anchor: "ADBE Anchor Point" };
+    AEW.def("inspect.transform", { label: "Inspect transform", run: function () {
+        var comp = AEW.needComp(), sl = AEW.sel(comp), t = comp.time;
+        if (!sl.length) return { layer: null, count: 0 };
+        var L = sl[0], tg = tgOf(L), o = { layer: L.name, index: L.index, count: sl.length, is3D: !!L.threeDLayer, hasKeys: {}, size: null }, k;
+        for (k in TP) if (TP.hasOwnProperty(k)) {
+            var p = tg.property(TP[k]), v = null, keyed = false;
+            try { if (p) { v = p.valueAtTime(t, false); keyed = k === "position" && p.dimensionsSeparated ? (tg.property("ADBE Position_0").numKeys + tg.property("ADBE Position_1").numKeys) > 0 : p.numKeys > 0; } } catch (e) { v = null; }
+            if (v !== null && k === "scale") v = [v[0], v[1]].concat(L.threeDLayer ? [v[2]] : []);
+            if (v !== null && (k === "position" || k === "anchor") && !L.threeDLayer) v = [v[0], v[1]];
+            o[k] = v; o.hasKeys[k] = keyed;
+        }
+        if (!(L instanceof CameraLayer || L instanceof LightLayer) && L.hasVideo) { var r = L.sourceRectAtTime(t, false); o.size = [r.width, r.height]; }
+        return o;
+    } });
+    function vecOk(v, n) { var i; if (!(v instanceof Array) || v.length < n) return false; for (i = 0; i < v.length; i++) if (typeof v[i] !== "number" || isNaN(v[i])) return false; return true; }
+    AEW.def("transform.set", { label: "Set transform", mutates: true, run: function (a) {
+        var comp = AEW.needComp(), sl = AEW.sel(comp), rel = !!a.relative, plan = [], skipped = [], out = [], i, k;
+        if (a.position !== undefined && !vecOk(a.position, 2)) AEW.fail("position must be [x, y] or [x, y, z]");
+        if (a.scale !== undefined && !vecOk(a.scale, 2)) AEW.fail("scale must be [x, y]");
+        if (a.anchor !== undefined && !vecOk(a.anchor, 2)) AEW.fail("anchor must be [x, y]");
+        if (a.rotation !== undefined && (typeof a.rotation !== "number" || isNaN(a.rotation))) AEW.fail("rotation must be degrees");
+        if (a.opacity !== undefined && (typeof a.opacity !== "number" || (!rel && (a.opacity < 0 || a.opacity > 100)))) AEW.fail("opacity must be 0..100");
+        var given = []; for (k in TP) if (TP.hasOwnProperty(k) && a[k] !== undefined) given.push(k);
+        if (!given.length) AEW.fail("Give position, scale, rotation, opacity or anchor");
+        if (!sl.length) AEW.fail("Select at least one layer");
+        for (i = 0; i < sl.length; i++) {
+            var L = sl[i], tg = tgOf(L), jobs = [];
+            if (L.locked) { AEW.skip(skipped, L, "locked"); continue; }
+            if (!(L instanceof CameraLayer || L instanceof LightLayer) && !L.hasVideo) { AEW.skip(skipped, L, "no picture (audio only)"); continue; }
+            for (k = 0; k < given.length; k++) {
+                var nm = given[k], p = tg.property(TP[nm]);
+                if (!p) { skipped.push({ layer: L.name, index: L.index, why: nm + ": not on this layer" }); continue; }
+                if (nm === "position" && p.dimensionsSeparated) {
+                    var sx = tg.property("ADBE Position_0"), sy = tg.property("ADBE Position_1");
+                    if (sx.expressionEnabled || sy.expressionEnabled) { skipped.push({ layer: L.name, index: L.index, why: "position: driven by an expression" }); continue; }
+                    jobs.push({ nm: nm, sep: [sx, sy, L.threeDLayer ? tg.property("ADBE Position_2") : null] }); continue;
+                }
+                if (p.expressionEnabled) { skipped.push({ layer: L.name, index: L.index, why: nm + ": driven by an expression" }); continue; }
+                jobs.push({ nm: nm, p: p });
+            }
+            if (jobs.length) plan.push({ L: L, jobs: jobs });
+        }
+        if (!plan.length) AEW.fail("Nothing to set" + (skipped.length ? ": " + skipped[0].why : ""));
+        function put(p, v) { if (p.numKeys) p.setValueAtTime(comp.time, v); else p.setValue(v); }
+        AEW.touch();
+        for (i = 0; i < plan.length; i++) {
+            var names = [];
+            for (k = 0; k < plan[i].jobs.length; k++) {
+                var J = plan[i].jobs[k], want = a[J.nm];
+                if (J.sep) { for (var d = 0; d < 3; d++) if (J.sep[d] && want.length > d) put(J.sep[d], rel ? J.sep[d].valueAtTime(comp.time, false) + want[d] : want[d]); }
+                else {
+                    var cur = J.p.valueAtTime(comp.time, false), nv;
+                    if (typeof cur === "number") nv = rel ? cur + want : want;
+                    else { nv = cur.slice(0); for (var q = 0; q < want.length && q < nv.length; q++) nv[q] = rel ? cur[q] + want[q] : want[q]; }
+                    if (J.nm === "opacity") nv = Math.max(0, Math.min(100, nv));
+                    put(J.p, nv);
+                }
+                names.push(J.nm);
+            }
+            out.push({ layer: plan[i].L.name, props: names });
+        }
+        return { set: out, relative: rel, skipped: skipped };
+    } });
 })();

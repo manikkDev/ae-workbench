@@ -15,12 +15,15 @@ $stub = Join-Path $env:TEMP "aew_stub_$name.jsx"
 $root = (Split-Path $PSScriptRoot -Parent) -replace '\\', '/'
 # try/catch so a syntax error becomes a result file instead of a modal dialog that blocks AE
 "var AEW_ROOT = '$root'; try { `$.evalFile(new File('$($full -replace '\\','/')')); } catch (e) { var f = new File('$($out -replace '\\','/')'); f.open('w'); f.write('{\`"fails\`":1,\`"total\`":1,\`"results\`":[{\`"name\`":\`"LOAD ERROR\`",\`"pass\`":false,\`"detail\`":\`"' + String(e).replace(/[\`"\\\\]/g, ' ') + ' line ' + e.line + ' ' + (e.fileName || '') .replace(/[\`"\\\\]/g, '/') + '\`"}]}'); f.close(); }" | Out-File $stub -Encoding ascii
+$flag = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'AEWorkbench\cache\HARNESS'   # tells the open panel to stop polling AE while a test runs
+try { New-Item -ItemType File -Force $flag | Out-Null } catch {}
 $sw = [Diagnostics.Stopwatch]::StartNew()
 & $ae -r $stub
 while (-not (Test-Path $out)) {
-  if ($sw.Elapsed.TotalSeconds -gt $TimeoutSec) { Write-Error "timeout waiting for $out (modal dialog open in AE?)"; exit 3 }
+  if ($sw.Elapsed.TotalSeconds -gt $TimeoutSec) { Remove-Item $flag -ErrorAction SilentlyContinue; Write-Error "timeout waiting for $out (modal dialog open in AE?)"; exit 3 }
   Start-Sleep -Milliseconds 200
 }
 Start-Sleep -Milliseconds 150
+Remove-Item $flag -ErrorAction SilentlyContinue
 Get-Content $out -Raw
 "`n[elapsed ms] $($sw.ElapsedMilliseconds)"

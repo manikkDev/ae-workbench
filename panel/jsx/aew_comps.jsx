@@ -138,7 +138,8 @@
         c.saveFrameToPng(time, f);
         var waited = 0, last = -1;
         while (waited < 15000) { if (f.exists && f.length > 0 && f.length === last) break; last = f.exists ? f.length : -1; $.sleep(100); waited += 100; }
-        if (!f.exists || !(f.length > 0)) throw new Error("After Effects did not write the frame (" + f.fsName + ")");
+        // Still rendering after 15 s: report it instead of failing, the file lands when After Effects finishes.
+        if (!f.exists || !(f.length > 0)) return null;
         return pngSize(f);
     };
     function pngPath(a, def) {

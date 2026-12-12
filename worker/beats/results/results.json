@@ -54,8 +54,8 @@
    "status": "ok",
    "confidence": 0.957,
    "tempo": 60.005,
-   "seconds": 0.3124725999950897,
-   "peak_mb": 4.9199323654174805,
+   "seconds": 1.1438966000005166,
+   "peak_mb": 4.919899940490723,
    "pass_": true,
    "soft_ok": null
   },
@@ -103,7 +103,7 @@
    "tempo_ratio": 0.9984580498866222,
    "metrical_error": "ok",
    "mir_eval_default_F": 0.9795918367346939,
-   "seconds": 3.1313427000131924,
+   "seconds": 5.884451899999476,
    "pass_": false
   }
  },
@@ -162,8 +162,8 @@
    "status": "ok",
    "confidence": 0.933,
    "tempo": 89.976,
-   "seconds": 0.30172059999313205,
-   "peak_mb": 4.916808128356934,
+   "seconds": 0.32726219999949535,
+   "peak_mb": 4.9168548583984375,
    "pass_": true,
    "soft_ok": null
   },
@@ -211,7 +211,7 @@
    "tempo_ratio": 1.0100680272108835,
    "metrical_error": "ok",
    "mir_eval_default_F": 1.0,
-   "seconds": 0.05732170000555925,
+   "seconds": 0.06877429999985907,
    "pass_": false
   }
  },
@@ -270,8 +270,8 @@
    "status": "ok",
    "confidence": 0.968,
    "tempo": 120.011,
-   "seconds": 0.30381059998762794,
-   "peak_mb": 4.915678024291992,
+   "seconds": 0.3186359999999695,
+   "peak_mb": 4.9159650802612305,
    "pass_": true,
    "soft_ok": null
   },
@@ -319,7 +319,7 @@
    "tempo_ratio": 1.021678004535147,
    "metrical_error": "ok",
    "mir_eval_default_F": 0.98989898989899,
-   "seconds": 0.06163000001106411,
+   "seconds": 0.07235649999984162,
    "pass_": false
   }
  },
@@ -378,8 +378,8 @@
    "status": "ok",
    "confidence": 0.926,
    "tempo": 127.999,
-   "seconds": 0.31308539997553453,
-   "peak_mb": 4.915534973144531,
+   "seconds": 0.3202121000003899,
+   "peak_mb": 4.9157257080078125,
    "pass_": true,
    "soft_ok": null
   },
@@ -427,7 +427,7 @@
    "tempo_ratio": 0.9907120743034061,
    "metrical_error": "ok",
    "mir_eval_default_F": 1.0,
-   "seconds": 0.05523699999321252,
+   "seconds": 0.06664089999958378,
    "pass_": false
   }
  },
@@ -486,8 +486,8 @@
    "status": "ok",
    "confidence": 0.929,
    "tempo": 174.079,
-   "seconds": 0.3025558000081219,
-   "peak_mb": 4.915909767150879,
+   "seconds": 0.32352979999996023,
+   "peak_mb": 4.915676116943359,
    "pass_": true,
    "soft_ok": null
   },
@@ -535,7 +535,7 @@
    "tempo_ratio": 1.0100611560465567,
    "metrical_error": "ok",
    "mir_eval_default_F": 0.9787234042553191,
-   "seconds": 0.05676200002199039,
+   "seconds": 0.07330930000080116,
    "pass_": false
   }
  },
@@ -598,8 +598,8 @@
    "status": "ok",
    "confidence": 0.915,
    "tempo": 127.298,
-   "seconds": 4.242970499995863,
-   "peak_mb": 36.382253646850586,
+   "seconds": 4.528614599999855,
+   "peak_mb": 36.3824987411499,
    "pass_": true,
    "soft_ok": null
   },
@@ -651,7 +651,7 @@
    "tempo_ratio": 0.9852880331765895,
    "metrical_error": "ok",
    "mir_eval_default_F": 1.0,
-   "seconds": 6.2774211000069045,
+   "seconds": 6.569399999999405,
    "pass_": false
   }
  },
@@ -710,8 +710,8 @@
    "status": "ok",
    "confidence": 0.94,
    "tempo": 130.012,
-   "seconds": 0.36363050001091324,
-   "peak_mb": 5.02513313293457,
+   "seconds": 0.3888440000000628,
+   "peak_mb": 5.025225639343262,
    "pass_": true,
    "soft_ok": null
   },
@@ -759,7 +759,7 @@
    "tempo_ratio": 1.0061904293996242,
    "metrical_error": "ok",
    "mir_eval_default_F": 0.7123287671232876,
-   "seconds": 0.10118040000088513,
+   "seconds": 0.12119340000026568,
    "pass_": false
   }
  },
@@ -818,8 +818,8 @@
    "status": "ok",
    "confidence": 0.934,
    "tempo": 120.011,
-   "seconds": 0.4280049999943003,
-   "peak_mb": 5.152539253234863,
+   "seconds": 0.477166099999522,
+   "peak_mb": 5.152246475219727,
    "pass_": null,
    "soft_ok": true
   },
@@ -867,7 +867,7 @@
    "tempo_ratio": 1.021678004535147,
    "metrical_error": "ok",
    "mir_eval_default_F": 1.0,
-   "seconds": 0.09503610001411289,
+   "seconds": 0.0968708999998853,
    "pass_": null
   }
  },
@@ -929,8 +929,8 @@
    "status": "ok",
    "confidence": 0.736,
    "tempo": 190.086,
-   "seconds": 0.5275790999876335,
-   "peak_mb": 5.301087379455566,
+   "seconds": 0.5428768000001583,
+   "peak_mb": 5.301434516906738,
    "pass_": null,
    "soft_ok": false
   },
@@ -978,7 +978,7 @@
    "tempo_ratio": 0.9926399310666721,
    "metrical_error": "ok",
    "mir_eval_default_F": 0.8344370860927153,
-   "seconds": 0.1128649000020232,
+   "seconds": 0.110950899999807,
    "pass_": null
   }
  },
@@ -1035,8 +1035,8 @@
    "status": "ok",
    "confidence": 0.851,
    "tempo": 105.067,
-   "seconds": 0.35190910001983866,
-   "peak_mb": 5.025019645690918,
+   "seconds": 0.358856900000319,
+   "peak_mb": 5.024412155151367,
    "pass_": null,
    "soft_ok": false
   },
@@ -1079,7 +1079,7 @@
    "tempo_ratio": 1.0158730158730154,
    "metrical_error": "ok",
    "mir_eval_default_F": 0.0,
-   "seconds": 0.07332250001491047,
+   "seconds": 0.07110589999956574,
    "pass_": null
   }
  },
@@ -1125,8 +1125,8 @@
    "status": "low_confidence",
    "confidence": 0.066,
    "tempo": null,
-   "seconds": 0.1603264000150375,
-   "peak_mb": 4.786352157592773,
+   "seconds": 0.16387750000012602,
+   "peak_mb": 4.786165237426758,
    "pass_": true,
    "soft_ok": null
   },
@@ -1163,7 +1163,7 @@
     "F": 0.0
    },
    "mir_eval_default_F": null,
-   "seconds": 0.03911099999095313,
+   "seconds": 0.03662809999968886,
    "pass_": false
   }
  },
@@ -1209,7 +1209,7 @@
    "status": "low_confidence",
    "confidence": 0.098,
    "tempo": null,
-   "seconds": 0.16463630000362173,
+   "seconds": 0.17300080000040907,
    "peak_mb": 4.786039352416992,
    "pass_": true,
    "soft_ok": null
@@ -1247,7 +1247,7 @@
     "F": 0.0
    },
    "mir_eval_default_F": null,
-   "seconds": 0.037285500002326444,
+   "seconds": 0.039437599999473605,
    "pass_": false
   }
  },
@@ -1293,8 +1293,8 @@
    "status": "silence",
    "confidence": 0.0,
    "tempo": null,
-   "seconds": 0.1401293000089936,
-   "peak_mb": 4.786291122436523,
+   "seconds": 0.13550779999968654,
+   "peak_mb": 4.786336898803711,
    "pass_": true,
    "soft_ok": null
   },
@@ -1331,7 +1331,7 @@
     "F": 1.0
    },
    "mir_eval_default_F": null,
-   "seconds": 0.025235699984477833,
+   "seconds": 0.024469500000122935,
    "pass_": true
   }
  }
