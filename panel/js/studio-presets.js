@@ -160,12 +160,28 @@
     }
 
     // ================= effect looks
-    var fxTag = "all", fxSel = null, fxHero;
+    // Real previews: each look rendered in After Effects on a synthetic sample (harness/tools/previews_build.js) into
+    // panel/previews/looks/<id>.webp + .jpg poster. Tiles show the poster (loaded when scrolled into view) and animate only
+    // on hover; the hero animates one large WebP with a before/after toggle. Looks without a render, and "Use my frame",
+    // fall back to the CSS approximation (with the "approximate" badge).
+    var fxTag = "all", fxSel = null, fxHero, fxIO = null, flip = null;
     var SCENE = "radial-gradient(60% 90% at 28% 62%, #ff8a5b 0, rgba(255,138,91,0) 60%), radial-gradient(50% 80% at 76% 34%, #6aa9ff 0, rgba(106,169,255,0) 62%), linear-gradient(160deg, #2b1f4a, #0e2a3a 55%, #10131b)";
+    var PV = (function () { try { return JSON.parse(fs.readFileSync(path.join(P.EXT, "previews", "manifest.json"), "utf8")); } catch (e) { return { looks: {} }; } })();
+    function pvUrl(rel) { return "file:///" + encodeURI(path.join(P.EXT, "previews", rel).replace(/\\/g, "/")); }
+    function real(p) { var m = PV.looks && PV.looks[p.id]; return !frameUrl && m && m.webp ? m : null; }
     function lookStage(p, big) {
+        var m = real(p);
+        if (m) return "<div class='stage" + (big ? " big" : "") + "'>" + (big ? "<img class='pv' alt='' src=\"" + pvUrl(m.webp) + "\">" : "<img class='pv' alt='' data-poster=\"" + pvUrl(m.poster) + "\" data-webp=\"" + pvUrl(m.webp) + "\">") + "</div>";
         var pv = p.preview || {}, bg = frameUrl ? "url('" + frameUrl + "') center/cover" : SCENE, key = "look-" + p.id + (big ? "-big" : ""), anim = "";
         if (pv.animated && pv.css) { addCss(key, "@keyframes aewl-" + key.replace(/[^a-z0-9-]/gi, "") + "{" + pv.css + "}"); anim = "animation:aewl-" + key.replace(/[^a-z0-9-]/gi, "") + " .6s linear infinite;"; }
-        return "<div class='stage" + (big ? " big" : "") + "'><div class='actor full' style=\"background:" + bg + ";filter:" + esc(pv.filter || "none") + ";" + (pv.transform ? "transform:" + esc(pv.transform) + ";" : "") + (big || pv.hoverOnly === false ? anim : "") + "\" data-anim=\"" + esc(anim) + "\"></div>" + (pv.blend ? "<div class='actor full' style=\"background:" + esc(pv.blend) + ";pointer-events:none\"></div>" : "") + "<span class='approx'>approximate</span></div>";
+        return "<div class='stage" + (big ? " big" : "") + "'><div class='actor full' style=\"background:" + bg + ";filter:" + esc(pv.filter || "none") + ";" + (pv.transform ? "transform:" + esc(pv.transform) + ";" : "") + (big || pv.hoverOnly === false ? anim : "") + "\" data-anim=\"" + esc(anim) + "\"></div>" + (pv.blend ? "<div class='actor full' style=\"background:" + esc(pv.blend) + ";pointer-events:none\"></div>" : "") + "<span class='approx' title='" + (PV.looks && PV.looks[p.id] && PV.looks[p.id].missing ? esc(PV.looks[p.id].missing) : "CSS imitation of the look") + "'>approximate</span></div>";
+    }
+    function lazy(root) { // posters load only when a tile scrolls into view; 76 animated images never play at once
+        if (fxIO) fxIO.disconnect();
+        var imgs = root.querySelectorAll("img[data-poster]");
+        if (!window.IntersectionObserver) { [].forEach.call(imgs, function (im) { im.src = im.getAttribute("data-poster"); }); return; }
+        fxIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.src = e.target.getAttribute("data-poster"); fxIO.unobserve(e.target); } }); }, { rootMargin: "160px" });
+        [].forEach.call(imgs, function (im) { fxIO.observe(im); });
     }
     function lookOff(p) { if (!fxAvail) return false; return ((p.requires && p.requires.effects) || []).some(function (m) { return fxAvail[m] === false; }); }
     function fxDraw() {
@@ -176,14 +192,43 @@
         var list = filt("fx", LOOKS, fxTag, $("fx-filter").value, function (p) { return p.intents || []; }).filter(function (p) { return !(only && lookOff(p)); });
         $("fx-count").textContent = LOOKS.length;
         $("fx-grid").innerHTML = list.length ? list.map(function (p) { return card("fx", p, lookStage(p), (p.visibleChanges || []).join("; "), lookOff(p)); }).join("") : "<div class='empty'>No look matches. Clear the filter, or turn off “Installed only”.</div>";
+        lazy($("fx-grid"));
     }
+    function stopFlip() { if (flip) { clearInterval(flip); flip = null; } }
     function fxSelect(p) {
-        fxSel = p; fxHero.hidden = false; var off = lookOff(p);
+        stopFlip(); fxSel = p; fxHero.hidden = false; var off = lookOff(p), m = real(p);
         fxHero.querySelector(".stage").outerHTML = lookStage(p, true);
         fxHero.querySelector(".hn").textContent = p.name;
-        fxHero.querySelector(".hd").textContent = (p.visibleChanges || []).join("; ") + (p.renderCost ? "  ·  render cost " + p.renderCost.level : "") + (p.preview && p.preview.note ? "  ·  " + p.preview.note : "");
-        fxHero.querySelector(".ha").innerHTML = off ? "<span class='lbl'>Needs an effect that is not installed on this PC.</span>" : "<button class='primary' id='fx-apply'>Apply to selected layers</button><button id='fx-tune' title='Copy into My presets to edit its values'>Copy to mine</button>";
-        if (!off) { $("fx-apply").onclick = function () { fxApply(p); }; $("fx-tune").onclick = function () { P.copyLookToMine && P.copyLookToMine(p); }; }
+        fxHero.querySelector(".hd").textContent = (p.visibleChanges || []).join("; ") + (p.renderCost ? "  ·  render cost " + p.renderCost.level : "") + (!m && p.preview && p.preview.note ? "  ·  " + p.preview.note : "") + (m ? "  ·  rendered in After Effects on a sample shot" : "");
+        var ba = m && PV.looks._original && PV.looks._original.webp ? "<button id='fx-ba' aria-pressed='false' title='Show the same sample without the look'>Before</button>" : "";
+        var mine = "<button id='fx-mine' title='Renders this look on a temporary copy of the active comp from the playhead (24 frames). Your comp is not changed; After Effects is busy for a few seconds.'>Render preview from my comp</button>";
+        fxHero.querySelector(".ha").innerHTML = off ? "<span class='lbl'>Needs an effect that is not installed on this PC.</span>" : "<button class='primary' id='fx-apply'>Apply to selected layers</button>" + ba + "<button id='fx-tune' title='Copy into My presets to edit its values'>Copy to mine</button>" + mine;
+        if (off) return;
+        $("fx-apply").onclick = function () { fxApply(p); }; $("fx-tune").onclick = function () { P.copyLookToMine && P.copyLookToMine(p); };
+        $("fx-mine").onclick = function () { renderMine(p); };
+        if (ba) $("fx-ba").onclick = function () {
+            var b = $("fx-ba"), on = b.getAttribute("aria-pressed") !== "true", im = fxHero.querySelector("img.pv"); stopFlip();
+            b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "After" : "Before";
+            if (im) im.src = pvUrl(on ? PV.looks._original.webp : m.webp);
+        };
+    }
+    function renderMine(p) { // previews.renderLook: real frames from the editor's comp, played as a flipbook (no ffmpeg needed)
+        var b = $("fx-mine"); b.disabled = true; b.textContent = "Rendering…";
+        P.refreshCtx().then(function (ctx) {
+            if (!ctx || !ctx.comp) return { ok: false, error: "Open a comp in the timeline first", code: "precondition" };
+            return P.host("previews.renderLook", { id: p.id, steps: p.steps, layerTypes: p.requires && p.requires.layerTypes, fits: p.fits, frames: 24, width: 384 });
+        }).then(function (r) {
+            if (fxSel !== p) return;
+            b.disabled = false; b.textContent = "Render preview from my comp";
+            if (!r.ok) { P.status(r.error + (r.hint ? " — " + r.hint : ""), r.code === "precondition" ? "warn" : "bad"); return; }
+            var st = fxHero.querySelector(".stage"), urls = [], i, t = Date.now();
+            for (i = 0; i < r.result.frames; i++) urls.push("file:///" + encodeURI(r.result.dir + "/f_" + ("00" + i).slice(-3) + ".png") + "?t=" + t);
+            st.outerHTML = "<div class='stage big'><img class='pv' alt=''><span class='approx'>your comp</span></div>";
+            var im = fxHero.querySelector("img.pv"), k = 0; urls.forEach(function (u) { new Image().src = u; });
+            stopFlip(); im.src = urls[0];
+            flip = setInterval(function () { if (!document.body.contains(im)) { stopFlip(); return; } k = (k + 1) % urls.length; im.src = urls[k]; }, 1000 / Math.min(30, r.result.fps || 24));
+            P.status("Preview rendered from your comp (applied to " + r.result.appliedTo + "); the comp was not changed", "ok");
+        });
     }
     function fxApply(p) {
         if (lookOff(p)) { P.status("“" + p.name + "” needs an effect that is not installed", "warn"); return; }
@@ -196,14 +241,17 @@
         P.run("context.frame", { maxWidth: 480 }, { label: "Capture frame" }).then(function (r) {
             if (!r.ok) return; var f = (r.result.path || r.result.file || "").replace(/\\/g, "/");
             var tries = 0; (function waitFile() { // saveFrameToPng finishes after the script returns
-                if (fs.existsSync(f) && fs.statSync(f).size > 0) { frameUrl = "file:///" + f + "?t=" + Date.now(); fxDraw(); animDraw(); if (fxSel) fxSelect(fxSel); if (animSel) animSelect(animSel); $("use-frame").textContent = "Refresh my frame"; P.status("Previews now use your frame", "ok"); }
+                if (fs.existsSync(f) && fs.statSync(f).size > 0) { frameUrl = "file:///" + f + "?t=" + Date.now(); fxDraw(); animDraw(); if (fxSel) fxSelect(fxSel); if (animSel) animSelect(animSel); $("use-frame").textContent = "Refresh my frame"; P.status("Previews now use your frame (approximations; “Render preview from my comp” shows the real look)", "ok"); }
                 else if (tries++ < 30) setTimeout(waitFile, 150); else P.status("The frame was not written; try again with the comp viewer open", "warn");
             })();
         });
     }
     function fxInit() {
         fxHero = hero("fx-grid", "fx-hero");
-        wire("fx-grid", "fx", LOOKS, { play: function (c) { var a = c.querySelector(".actor"); if (a.getAttribute("data-anim")) a.style.animation = a.getAttribute("data-anim").replace(/^animation:|;$/g, ""); }, stop: function (c) { var a = c.querySelector(".actor"); if (a) a.style.animation = ""; }, select: fxSelect, apply: fxApply, count: fxDraw });
+        wire("fx-grid", "fx", LOOKS, {
+            play: function (c) { var im = c.querySelector("img.pv"); if (im) { im.src = im.getAttribute("data-webp"); return; } var a = c.querySelector(".actor"); if (a && a.getAttribute("data-anim")) a.style.animation = a.getAttribute("data-anim").replace(/^animation:|;$/g, ""); },
+            stop: function (c) { var im = c.querySelector("img.pv"); if (im) { im.src = im.getAttribute("data-poster"); return; } var a = c.querySelector(".actor"); if (a) a.style.animation = ""; },
+            select: fxSelect, apply: fxApply, count: fxDraw });
         $("fx-filter").addEventListener("input", fxDraw);
         $("fx-avail").onclick = function () { $("fx-avail").setAttribute("aria-pressed", String($("fx-avail").getAttribute("aria-pressed") !== "true")); fxDraw(); };
         $("use-frame").onclick = useFrame;

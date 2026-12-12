@@ -54,14 +54,15 @@ def rate(s):
     return float(n) / float(d) if float(d) else 0.0
 
 
-def decode(path, w, h):
-    """Yield (gray_frame_float32, md5) per decoded frame in presentation order."""
+def decode(path, w, h, md5=True):
+    """Yield (gray_frame_float32, md5) per decoded frame in presentation order. md5=False (fast mode) skips the
+    full-resolution checksum decode and yields an empty md5 list at the end."""
     with tempfile.TemporaryDirectory() as td:
         md5f, errf = os.path.join(td, "md5.txt"), os.path.join(td, "err.txt")
         with open(errf, "wb") as err:
-            p = subprocess.Popen(["ffmpeg", "-v", "error", "-nostdin", "-i", path,
-                                  "-map", "0:v:0", "-fps_mode", "passthrough", "-f", "framemd5", md5f,
-                                  "-map", "0:v:0", "-fps_mode", "passthrough",
+            md5_out = ["-map", "0:v:0", "-fps_mode", "passthrough", "-f", "framemd5", md5f] if md5 else []
+            p = subprocess.Popen(["ffmpeg", "-v", "error", "-nostdin", "-i", path] + md5_out +
+                                 ["-map", "0:v:0", "-fps_mode", "passthrough",
                                   "-vf", f"scale={w}:{h}:flags=area,format=gray", "-f", "rawvideo", "pipe:1"],
                                  stdout=subprocess.PIPE, stderr=err)
             frames, size = [], w * h
@@ -75,7 +76,7 @@ def decode(path, w, h):
             p.wait()
         if p.returncode != 0:
             raise RuntimeError("ffmpeg failed: " + open(errf, encoding="utf8", errors="replace").read()[-2000:])
-        md5s = [ln.rsplit(",", 1)[1].strip() for ln in open(md5f) if ln.strip() and not ln.startswith("#")]
+        md5s = [ln.rsplit(",", 1)[1].strip() for ln in open(md5f) if ln.strip() and not ln.startswith("#")] if md5 else []
         for f in frames:
             yield f
         yield md5s  # sentinel: md5 list arrives last (file complete only after ffmpeg exits)
@@ -321,11 +322,67 @@ def analyze(path, width=160):
     }
 
 
+# --- duplicate-frame remover (--dedupe) ------------------------------------------------------------------
+# Every frame is compared with the last frame that was KEPT (not just the previous one), so a slow drift cannot
+# hide inside a chain of small steps. Units: max over 8x8 blocks of mean |gray diff| at 160 px width.
+DEDUPE = {
+    "block_max": {"low": 5.0, "medium": 3.0, "high": 1.5},      # at or below this a frame repeats the last kept one
+    # "Detect small movements": these thresholds and no drift tolerance. Calibrated on fixtures.py drift_twos.mp4
+    # (1 source px of drift: raw diff >= 1.06) against H.264 crf 16 repeats (noise <= 0.56); grainier footage needs Low.
+    "small_motion": {"low": 0.95, "medium": 0.8, "high": 0.7},
+    "drift_px": 1.0,  # otherwise a global shift up to this (analysis px, phase correlation) is treated as camera jitter
+}
+
+
+def dedupe(path, accuracy="medium", small_motion=False, fast=False, width=160):
+    st, _ = probe(path)
+    if fast:
+        width = width // 2  # half the pixels, no full-res checksums; block size scales so blocks cover the same area
+    h = max(2, int(round(width * st["height"] / st["width"] / 2)) * 2)
+    b = max(2, T["block"] * width // 160)
+    th = DEDUPE["small_motion" if small_motion else "block_max"][accuracy]
+    keep, diffs, dup_of = [], [], []
+    ref, ref_i, n = None, -1, 0
+    # Streamed, only the reference frame is held. No full-res checksums: identical decoded frames give d = 0 anyway.
+    for item in decode(path, width, h, md5=False):
+        if isinstance(item, list):
+            break
+        i, cur, n = n, item, n + 1
+        if ref is None:
+            keep.append(i); diffs.append(None); dup_of.append(None); ref, ref_i = cur, i
+            continue
+        d = float(block_mean(np.abs(cur - ref), b).max())
+        if d > th and not small_motion:  # tolerate camera jitter/drift up to drift_px (held cel over a drifting BG too)
+            diff = np.abs(cur - ref)
+            for dx, dy in shift_candidates(ref, cur):
+                if not 0.05 <= math.hypot(dx, dy) <= DEDUPE["drift_px"]:
+                    continue
+                warped = cv2.warpAffine(ref, np.float32([[1, 0, dx], [0, 1, dy]]), ref.shape[::-1],
+                                        flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                d = min(d, float(block_mean(np.minimum(diff, np.abs(cur - warped)), b)[1:-1, 1:-1].max()))
+        diffs.append(round(d, 3))
+        if d <= th:
+            dup_of.append(ref_i)
+        else:
+            keep.append(i); dup_of.append(None); ref, ref_i = cur, i
+    fps = rate(st["avg_frame_rate"]) or rate(st["r_frame_rate"]) or 30.0
+    return {"input": os.path.abspath(path), "tool": "cadence.py", "mode": "dedupe", "accuracy": accuracy,
+            "small_motion": small_motion, "fast": fast, "threshold": th, "analysis_size": [width, h], "block": b,
+            "stream": {k: st.get(k) for k in ("codec_name", "width", "height", "r_frame_rate", "avg_frame_rate")},
+            "fps": fps, "frames_decoded": n, "unique": len(keep), "duplicates": n - len(keep),
+            "duration": n / fps, "unique_duration": len(keep) / fps,
+            "keep": keep, "diffs": diffs, "dup_of": dup_of}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("input"); ap.add_argument("--out"); ap.add_argument("--width", type=int, default=160)  # thresholds are calibrated at 160 px; 320 was tried and rejected
+    ap.add_argument("--dedupe", action="store_true", help="list every non-duplicate source frame (duplicate-frame remover)")
+    ap.add_argument("--accuracy", choices=["low", "medium", "high"], default="medium")
+    ap.add_argument("--small-motion", action="store_true", help="count tiny movements (drift, jitter) as new frames")
+    ap.add_argument("--fast", action="store_true", help="half-resolution analysis (about 4x less pixel work)")
     a = ap.parse_args()
-    rep = analyze(a.input, a.width)
+    rep = dedupe(a.input, a.accuracy, a.small_motion, a.fast, a.width) if a.dedupe else analyze(a.input, a.width)
     txt = json.dumps(rep, indent=1)
     if a.out:
         with open(a.out, "w") as fh:

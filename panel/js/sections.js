@@ -147,7 +147,8 @@ var AEWSections = (function () {
         "comps.this": [
             { cmd: "comp.trimToWorkArea", label: "Trim to work area", icon: "trim" },
             { cmd: "comp.cropToSelection", label: "Crop to selection", icon: "crop", args: { margin: 0 } },
-            { cmd: "comp.duplicate", label: "Duplicate", icon: "duplicate" },
+            { cmd: "comp.duplicate", label: "Duplicate", icon: "duplicate", tip: "Plain AE duplicate: nested comps are still shared with the original" },
+            { cmd: "dup.independent", label: "True duplicate", icon: "duplicate", tip: "Duplicate this comp and every comp nested inside it, so editing the copy never changes the original" },
             { cmd: "comp.saveFrame", label: "Save frame", icon: "snapshot", args: {}, tip: "PNG of the current frame" }
         ],
         "project.tools": [

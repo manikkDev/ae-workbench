@@ -353,7 +353,7 @@
       "matchName": "ADBE Glo2",
       "displayName": "Glow",
       "props": {
-       "Glow Threshold": 45,
+       "Glow Threshold": 114.75,
        "Glow Radius": 90,
        "Glow Intensity": 2.2
       }
@@ -1258,7 +1258,7 @@
       "matchName": "ADBE Glo2",
       "displayName": "Glow",
       "props": {
-       "Glow Threshold": 60,
+       "Glow Threshold": 153.0,
        "Glow Radius": 25,
        "Glow Intensity": 1.2
       }
@@ -2180,7 +2180,7 @@
       "matchName": "ADBE Glo2",
       "displayName": "Glow",
       "props": {
-       "Glow Threshold": 80,
+       "Glow Threshold": 204.0,
        "Glow Radius": 40,
        "Glow Intensity": 0.3
       }
@@ -3107,7 +3107,7 @@
       "matchName": "ADBE Glo2",
       "displayName": "Glow",
       "props": {
-       "Glow Threshold": 30,
+       "Glow Threshold": 76.5,
        "Glow Radius": 60,
        "Glow Intensity": 1.8
       }
@@ -3742,7 +3742,7 @@
       "matchName": "ADBE Glo2",
       "displayName": "Glow",
       "props": {
-       "Glow Threshold": 70,
+       "Glow Threshold": 178.5,
        "Glow Radius": 60,
        "Glow Intensity": 0.6
       }
@@ -4930,7 +4930,7 @@
       "displayName": "Find Edges",
       "props": {
        "Invert": 0,
-       "Blend With Original": 20
+       "Blend With Original": 0.2
       }
      }
     }
@@ -5059,7 +5059,7 @@
       "matchName": "ADBE Glo2",
       "displayName": "Glow",
       "props": {
-       "Glow Threshold": 20,
+       "Glow Threshold": 51.0,
        "Glow Radius": 200,
        "Glow Intensity": 3
       }

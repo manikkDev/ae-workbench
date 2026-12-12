@@ -301,3 +301,27 @@ Full live run after the interface rebuild, all in After Effects 17.5x40 with the
 - By hand in the live panel: animation preset applied by double-click (inspector then showed scale 0 at the first key), text animation by character applied, *Use my frame* captured the comp and redrew every look preview, a look made for footage was refused on a text layer with a plain message, Save frame wrote a PNG, comps navigator listed the comp.
 - Layout looked at in every section at about 1100 px and 750 px wide, and Motion / Transform / Color / Stats at about 315 px: no overlap; one clipped tile label and one misplaced inspector field were found and fixed.
 - Not exercised by hand: effects manager, shape controls, subtitle import, paste image, reference viewer, number counter, rigs, easing editor drag, palettes and gradients apply, search palette. Their commands pass in the suites; the panel wiring around them is untested.
+
+## 18. Version 3: tools from the user's list (host-verified, 2026-12-12)
+Full live run, After Effects 17.5x40, panel open, every suite through the locked runner:
+
+| Suite | Checks | Failed |
+|---|---|---|
+| v3_retime / v3_shelf / v3_interp / v3_previews / v3_outros | 127 / 23 / 49 / 10 / 19 | 0 |
+| all v2 suites (9) | 565 | 0 |
+| all v1 t_* and r_* suites (12) | 336 | 0 |
+
+Offline: `run-all.js` 8 of 8 (cadence now also checks dedupe: 5 clips × 12 settings exact), curves 16, anim 35, panel 14, MCP 35.
+
+Clicked through by hand in the live panel (scratch project in `fixtures/generated/`):
+- Keyframe curves: double-clicking "Out quint" on two linear Position keys set out influence 22 % / in influence 64 % with zero landing speed, read back from AE.
+- Duplicate frame remover on a clip with irregular holds: 47 frames → 20 unique (the clip's known answer is 20); Remove KF restored it.
+- Smooth slow motion found Twixtor Pro; 50 % made the layer 3.13 s from 1.57 s.
+- AI slow motion: 90 source frames → 180 frames in 4 s on the RTX 3060, placed above the source as a ProRes layer.
+- FX looks show the rendered WebP previews; "Render preview from my comp" rendered the open comp and left it unchanged.
+- My outros: saved a comp with its preview, then "Add to end of this comp" placed it at 6.00 s after the last shot and extended the comp to 11 s (option ticked).
+- Folder set with 12 folders: 12 tabs in one Explorer window in 12.9 s.
+
+Found and fixed during the run: broken Find Edges blend value and Glow Threshold scale in 7 recipes (exposed by the real previews; previews re-rendered), empty-state width in card grids, checkbox spacing, curve value field clipping. The preview build tool crashed After Effects once during development (custom render resolution, back-to-back batches); it now uses standard resolutions and waits between batches, and the panel never uses the render queue.
+
+Not exercised by hand: shelf whole-timeline UI (live suite only), reference viewer, outro Replace and Remove-this-paste buttons (live suite only), panel at widths below 600 px for the new groups.

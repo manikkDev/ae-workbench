@@ -26,7 +26,7 @@ $sw = [Diagnostics.Stopwatch]::StartNew()
 try {
 & $ae -r $stub
 while (-not (Test-Path $out)) {
-  if ($sw.Elapsed.TotalSeconds -gt $TimeoutSec) { Remove-Item $flag -ErrorAction SilentlyContinue; Write-Error "timeout waiting for $out (modal dialog open in AE?)"; exit 3 }
+  if ($sw.Elapsed.TotalSeconds -gt $TimeoutSec) { Write-Error "timeout waiting for $out (modal dialog open in AE?)"; exit 3 }
   Start-Sleep -Milliseconds 200
 }
 Start-Sleep -Milliseconds 150

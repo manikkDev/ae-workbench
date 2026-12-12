@@ -165,11 +165,6 @@ select { width: auto; max-width: 100%; }
 .kv output { color: var(--mute); font-size: 11px; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
 
 /* curve editor */
-.curve { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); grid-gap: 10px; align-items: start; }
-.curve canvas { width: 100%; background: #121317; border: 1px solid var(--line); border-radius: 8px; cursor: crosshair; display: block; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5); }
-.curve .demo { position: relative; height: 26px; border-radius: 6px; background: #121317; border: 1px solid var(--line); margin-bottom: 8px; overflow: hidden; }
-.curve .demo i { position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 5px; background: var(--hue); box-shadow: 0 0 10px var(--hue-ring); }
-@media (max-width: 380px) { .curve { grid-template-columns: minmax(0, 1fr); } }
 
 /* legacy module markup (shelf, presets, beats, matte, ideas, folders) */
 h2 { font-size: 13px; font-weight: 600; margin: var(--s3) 0 var(--s2); }
@@ -279,3 +274,37 @@ canvas#beat-wave { width: 100%; height: 96px; background: #121317; border: 1px s
 .duo { display: flex; align-items: center; min-width: 0; }
 .duo .lbl { margin-right: 6px; }
 .duo input { flex: 1; min-width: 0; }
+
+/* ---------- v3 shell polish: one accent per section, light that follows the section hue, quieter chrome */
+header { position: relative; background: radial-gradient(140% 120% at 0% 0%, var(--hue-soft), transparent 55%); transition: background .25s linear; }
+#rail { box-shadow: inset -1px 0 0 rgba(255, 255, 255, .025); }
+.rb { transition: background-color .12s linear, color .12s linear, transform .12s ease; }
+.rb:active { transform: scale(.94); }
+.sec-title h1 { font-size: 16px; letter-spacing: -.015em; }
+.sec-title .sub { background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .05); border-radius: 999px; padding: 2px 9px; }
+.pins .tile { flex-direction: row; justify-content: center; height: 34px; padding: 0 8px; }
+.pins .tile .tl { margin: 0 0 0 7px; font-size: 11.5px; }
+.group { transition: border-color .15s linear, box-shadow .15s linear; }
+.group:hover { border-color: #33363f; }
+.group[open] { border-color: #30333b; box-shadow: 0 1px 0 rgba(255, 255, 255, .035) inset, 0 4px 14px rgba(0, 0, 0, .28); }
+.group > summary { border-radius: var(--r-card); transition: background-color .1s linear; }
+.group > summary:hover { background: rgba(255, 255, 255, .025); }
+.group > summary .cnt { color: var(--hue); border-color: var(--hue-ring); background: var(--hue-soft); }
+.group[open] > summary .chev { color: var(--hue); }
+/* tiles: icon sits in a soft well of the section colour; a single highlight sweep on hover */
+.tile .ic { padding: 3px; box-sizing: content-box; border-radius: 7px; background: var(--hue-soft); }
+.tile::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .07), transparent); transform: skewX(-18deg); opacity: 0; pointer-events: none; }
+.tile:hover:not([aria-disabled="true"])::before { animation: sweep .55s ease-out; }
+@keyframes sweep { from { left: -60%; opacity: 1; } to { left: 120%; opacity: 1; } }
+.pc .meta { background: linear-gradient(180deg, #1d1f25, #191b20); }
+.pc:hover .nm { color: #fff; }
+.stage img.pv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+footer .status { position: relative; padding-left: 23px; }
+footer .status::before { content: ""; position: absolute; left: 10px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--faint); }
+footer .status.ok::before { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+footer .status.warn::before { background: var(--warn); box-shadow: 0 0 6px var(--warn); }
+footer .status.bad::before { background: var(--bad); box-shadow: 0 0 6px var(--bad); }
+.empty { border: 1px dashed #343843; border-radius: 8px; background: rgba(255, 255, 255, .015); }
+@media (prefers-reduced-motion: reduce) { .tile::before { display: none; } header { transition: none; } }
+.cards > .empty, .tiles > .empty { grid-column: 1 / -1; }
+.bar > label.chk { margin-right: 12px; }

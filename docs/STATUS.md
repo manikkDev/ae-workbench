@@ -3,6 +3,11 @@
 Tested configuration (the only one these results apply to): After Effects 2020 **17.5x40**, Windows 11 Pro 26300, i5-12400F, 16 GB RAM, RTX 3060 12 GB. Date 2026-12-12.
 "Live" means it ran in the real installed After Effects. Evidence lives in [TEST-REPORT.md](TEST-REPORT.md) unless another file is named.
 
+## Version 3 (2026-12-12): editing tools from the user's list
+- Keyframe curve library (Flow-style), duplicate frame remover, smooth slow motion (Twixtor Pro / Twixtor / Pixel Motion) with speed ramps, AI slow motion (RIFE, local GPU), real rendered look previews, My outros library, shelf whole-timeline copy, True duplicate tile.
+- Each was clicked through in the live panel on a scratch project (see TEST-REPORT section 18); the shelf whole-timeline UI only through its live suite.
+- Already present before and answered: unprecompose (Layers → Un-precomp), any number of comps on the shelf, no folder-set limit.
+
 ## Version 2 (2026-12-12): new interface and tool set
 - Interface rebuilt: icon rail with 14 colour-coded sections, search over every tool and preset, pinned tools, collapsible groups, live-preview cards with a large preview, tooltips on the tools. Checked live at about 315, 750 and 1100 px wide: no overlap or clipping found.
 - About 80 new After Effects commands (list and exact arguments: [research/j-host-v2.md](research/j-host-v2.md)); 565 live checks pass, see TEST-REPORT section 17.

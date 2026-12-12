@@ -24,14 +24,14 @@ The icon rail on the left (a strip across the top when the panel is docked narro
 |---|---|
 | Layers | Null, adjustment, solid, background, text, camera, light, shapes; parent to null; switches; select by type; label colours; rigs (orbit ring, fake 3D depth, glass card, follow path, split masks, luma matte, precompose each) |
 | Transform | Live position / scale / rotation / opacity / anchor fields that follow the selection, three clipboard slots, anchor and align grids, fit, flip, distribute, reset |
-| Motion | 64 animation presets with animated tiles (hover plays, click opens the large preview, double-click applies), a draggable easing-curve editor with 24 named curves and "into key / out of key" sides, 20 expressions with sliders, keyframe tools |
-| Time | Sequence, trim, split, loop, freeze, reverse, beat markers, repeated-frame and retime checks |
-| FX | 76 looks previewed on a sample scene or on **your own frame** (*Use my frame*), your saved presets and .ffx files, an effects manager (turn off or delete every instance of an effect in the comp or project) |
+| Motion | 64 animation presets with animated tiles (hover plays, click opens the large preview, double-click applies); **Keyframe curves**: 76 curves in 10 categories (Flow-style), big draggable editor, favourites, recents, your own folders, import/export and paste of "x1, y1, x2, y2" lists, apply to both sides / into key / out of key, read from keys, speed and influence readout; 20 expressions with sliders |
+| Time | Sequence, trim, split, loop, freeze, reverse, beat markers; **Duplicate frame remover** (accuracy, small movements, fast mode, Remove KF); **Smooth slow motion** with Twixtor / Twixtor Pro when installed or AE Pixel Motion, plus 7 speed-ramp presets; **AI slow motion**: local RIFE frame interpolation on your GPU, 2×/4×/8× |
+| FX | 76 looks with **real After Effects renders** as previews (hover plays, Before/After in the large view, or *Render preview from my comp*), your saved presets and .ffx files, an effects manager (turn off or delete every instance of an effect in the comp or project) |
 | Text | 23 text animations by character, word or line, number counter, subtitles from an .srt file, font replacer, case, split |
 | Color | Colour apply and read-back, 15 palettes, 26 gradients, randomise colours |
 | Shapes | New shapes, controls for the selected shape layer (stroke, fill, trim paths, dashes), operators |
-| Comps | Navigator (parents and children of the open comp), new comp sizes, resize, crop, save frame, reference viewer |
-| Project | Paste image from the clipboard, organise, unused footage, save +1, purge memory, the shelf |
+| Comps | Navigator, new comp sizes, resize, crop, save frame, **True duplicate** (nested comps copied too), reference viewer; **My outros**: save your own outro comps with a rendered preview, then add one to the end of any edit in any project |
+| Project | Paste image from the clipboard, organise, unused footage, save +1, purge memory; the shelf: any number of comps, selected layers, or the **whole timeline** of a comp, pasted into another project |
 | Matte, Ideas, Folders, Stats | Subject matte, offline suggestions, Explorer folder workspaces, working time and system monitor |
 
 **Is this a plugin or a script?** It is a panel extension, the same kind of plugin as the commercial toolbars it was compared against (an HTML panel driving After Effects through its scripting engine). A native C++ plugin (`.aex`) is only needed for new pixel effects, which this tool does not add; it drives the effects you already have. What it does not have yet is a signed one-click installer (`.zxp`).
@@ -57,7 +57,9 @@ The steps below name the older tab layout; the same tools now live in the sectio
 - **Purge memory clears After Effects' undo history.** The button asks twice.
 - **Font replacement cannot check that a font is installed** (After Effects 2020 cannot list fonts). If the font is missing the change is refused and rolled back.
 - **Gradients are two-colour** (the built-in Gradient Ramp); extra stops in a library gradient are dropped and the result says so.
-- **Look previews are approximations** drawn by the panel, marked as such; the effect itself is applied by After Effects.
+- **Look previews** are real After Effects renders on a sample scene; the 3 looks whose effects are not installed here show no preview. *Use my frame* falls back to a drawn approximation, marked as such.
+- **Folder sets have no limit**: a 12-folder set opened as 12 tabs in one Explorer window.
+- **AI slow motion** needs the RIFE engine (430 MB, downloaded once from its official GitHub release when you click Download in the panel). Results are ProRes files in `Documents\AEWorkbench\jobs`; delete old ones yourself.
 - **Files that exist only in OneDrive's cloud** (not downloaded) cannot be read by AE or ffmpeg. Make them available offline first.
 
 ## Optional: let Claude drive it (local MCP)

@@ -1,4 +1,4 @@
-// Studio: the interactive tools of v2. Part 1: anchor/align grids, easing editor, colour, comps navigator, stats, misc tile results.
+// Studio: the interactive tools of v2. Part 1: anchor/align grids, colour, comps navigator, stats, misc tile results.
 // Part 2 (preset grids with live previews) is in studio-presets.js.
 (function (P) {
     var $ = P.$, esc = P.esc, ic = AEWIcons.icon, fs = P.fs, path = P.path, rgb = AEWSections.rgb;
@@ -22,79 +22,7 @@
         $("align-to").addEventListener("change", function () { P.settings.opts.alignTo = $("align-to").value; P.save(); });
     }
 
-    // ---------- easing: presets + draggable curve editor with a live demo
-    var CURVES = [
-        ["Linear", [0, 0, 1, 1]], ["Ease", [0.25, 0.1, 0.25, 1]], ["Smooth", [0.33, 0, 0.67, 1]], ["Soft", [0.6, 0, 0.4, 1]],
-        ["In sine", [0.47, 0, 0.745, 0.715]], ["Out sine", [0.39, 0.575, 0.565, 1]], ["In-out sine", [0.445, 0.05, 0.55, 0.95]],
-        ["In cubic", [0.55, 0.055, 0.675, 0.19]], ["Out cubic", [0.215, 0.61, 0.355, 1]], ["In-out cubic", [0.645, 0.045, 0.355, 1]],
-        ["In quart", [0.895, 0.03, 0.685, 0.22]], ["Out quart", [0.165, 0.84, 0.44, 1]], ["In-out quart", [0.77, 0, 0.175, 1]],
-        ["In expo", [0.95, 0.05, 0.795, 0.035]], ["Out expo", [0.19, 1, 0.22, 1]], ["In-out expo", [1, 0, 0, 1]],
-        ["Snappy", [0.1, 0.9, 0.2, 1]], ["Whip", [0.7, 0, 0.1, 1]], ["Anticipate", [0.6, -0.28, 0.735, 0.045]], ["Overshoot", [0.175, 0.885, 0.32, 1.275]],
-        ["Back in-out", [0.68, -0.55, 0.265, 1.55]], ["Settle", [0.34, 1.56, 0.64, 1]], ["Heavy start", [0.8, 0, 0.6, 1]], ["Late brake", [0.3, 0, 0, 1]]
-    ];
-    var cur = [0.33, 0, 0.67, 1], drag = -1, demoT = 0;
-    var YMIN = -0.5, YMAX = 1.5; // room for overshoot
-    function cx(c, x) { return 24 + x * (c.width - 48); }
-    function cy(c, y) { return c.height - 24 - (y - YMIN) / (YMAX - YMIN) * (c.height - 48); }
-    function drawCurve() {
-        var c = $("ease-canvas"), g = c.getContext("2d"), hue = getComputedStyle($("app")).getPropertyValue("--hue").trim() || "#b48cff", i;
-        g.clearRect(0, 0, c.width, c.height);
-        g.strokeStyle = "rgba(255,255,255,.06)"; g.lineWidth = 1;
-        for (i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(cx(c, i / 4), cy(c, YMIN)); g.lineTo(cx(c, i / 4), cy(c, YMAX)); g.stroke(); }
-        for (i = 0; i <= 8; i++) { var yy = YMIN + i / 8 * (YMAX - YMIN); g.beginPath(); g.moveTo(cx(c, 0), cy(c, yy)); g.lineTo(cx(c, 1), cy(c, yy)); g.stroke(); }
-        g.strokeStyle = "rgba(255,255,255,.22)"; g.strokeRect(cx(c, 0), cy(c, 1), cx(c, 1) - cx(c, 0), cy(c, 0) - cy(c, 1));
-        g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1.5;
-        g.beginPath(); g.moveTo(cx(c, 0), cy(c, 0)); g.lineTo(cx(c, cur[0]), cy(c, cur[1])); g.stroke();
-        g.beginPath(); g.moveTo(cx(c, 1), cy(c, 1)); g.lineTo(cx(c, cur[2]), cy(c, cur[3])); g.stroke();
-        g.strokeStyle = hue; g.lineWidth = 4; g.shadowColor = hue; g.shadowBlur = 14;
-        g.beginPath(); g.moveTo(cx(c, 0), cy(c, 0)); g.bezierCurveTo(cx(c, cur[0]), cy(c, cur[1]), cx(c, cur[2]), cy(c, cur[3]), cx(c, 1), cy(c, 1)); g.stroke(); g.shadowBlur = 0;
-        [[cur[0], cur[1]], [cur[2], cur[3]]].forEach(function (p) { g.beginPath(); g.arc(cx(c, p[0]), cy(c, p[1]), 9, 0, 6.3); g.fillStyle = "#17181c"; g.fill(); g.lineWidth = 3; g.strokeStyle = "#fff"; g.stroke(); });
-        $("ease-val").value = cur.map(function (v) { return String(Math.round(v * 100) / 100); }).join(", ");
-    }
-    function setCurve(c, noDemo) { cur = [Math.max(0, Math.min(1, c[0])), Math.max(YMIN, Math.min(YMAX, c[1])), Math.max(0, Math.min(1, c[2])), Math.max(YMIN, Math.min(YMAX, c[3]))]; drawCurve(); if (!noDemo) demo(); }
-    function demo() { // the dot crosses its track with exactly this curve
-        var d = $("ease-dot"), w = d.parentNode.clientWidth - 24; clearTimeout(demoT);
-        d.style.transition = "none"; d.style.transform = "translateX(0)"; void d.offsetWidth;
-        d.style.transition = "transform .9s cubic-bezier(" + cur.join(",") + ")"; d.style.transform = "translateX(" + w + "px)";
-        demoT = setTimeout(function () { if (!document.hidden && !$("ease-canvas").closest("[hidden]")) demo(); }, 1700);
-    }
-    function miniCurve(c) { // small svg of a curve for a preset card
-        var X = function (x) { return 8 + x * 84; }, Y = function (y) { return 52 - (y + 0.3) / 1.6 * 44; };
-        return "<svg viewBox='0 0 100 56' preserveAspectRatio='none' style='position:absolute;left:0;top:0;width:100%;height:100%'><path d='M" + X(0) + " " + Y(0) + " C" + X(c[0]) + " " + Y(c[1]) + " " + X(c[2]) + " " + Y(c[3]) + " " + X(1) + " " + Y(1) + "' fill='none' stroke='var(--hue)' stroke-width='2.5' stroke-linecap='round'/></svg><i class='run' style='position:absolute;left:8%;bottom:6px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--hue)'></i>";
-    }
-    function easeGrid() {
-        var mine = (P.settings.curves || []).map(function (c, i) { return ["My curve " + (i + 1), c, true]; });
-        $("ease-grid").innerHTML = mine.concat(CURVES).map(function (e, i) {
-            return "<button class='pc' data-ease='" + e[1].join(",") + "' title='" + esc(e[0] + "  " + e[1].join(", ") + "  ·  click applies it to the selected keyframes" + (e[2] ? "  ·  Alt-click deletes" : "")) + "'" + (e[2] ? " data-mine='" + i + "'" : "") + "><div class='stage' style='padding-top:50%'>" + miniCurve(e[1]) + "</div><div class='meta'><div class='nm'>" + esc(e[0]) + "</div></div></button>";
-        }).join("");
-    }
-    function applyCurve(label) { var a = { x1: cur[0], y1: cur[1], x2: cur[2], y2: cur[3] }; if (P.easeSide && P.easeSide !== "both") { a.side = P.easeSide; return runNote("keys.easeSide", a, label || "Easing", "motion"); } return runNote("ease.bezier", a, label || "Easing", "motion"); }
-    function easing() {
-        var c = $("ease-canvas");
-        function at(e) { var r = c.getBoundingClientRect(), sx = c.width / r.width, sy = c.height / r.height, px = (e.clientX - r.left) * sx, py = (e.clientY - r.top) * sy; return [(px - 24) / (c.width - 48), YMIN + (c.height - 24 - py) / (c.height - 48) * (YMAX - YMIN), px, py]; }
-        c.addEventListener("mousedown", function (e) {
-            var p = at(e), d1 = Math.hypot(p[2] - cx(c, cur[0]), p[3] - cy(c, cur[1])), d2 = Math.hypot(p[2] - cx(c, cur[2]), p[3] - cy(c, cur[3]));
-            drag = d1 <= d2 ? 0 : 1; move(e);
-        });
-        function move(e) { if (drag < 0) return; var p = at(e), n = cur.slice(); n[drag * 2] = p[0]; n[drag * 2 + 1] = p[1]; setCurve(n, true); }
-        window.addEventListener("mousemove", move);
-        window.addEventListener("mouseup", function () { if (drag >= 0) { drag = -1; demo(); } });
-        c.addEventListener("keydown", function (e) { var d = { ArrowLeft: [-0.02, 0], ArrowRight: [0.02, 0], ArrowUp: [0, 0.02], ArrowDown: [0, -0.02] }[e.key]; if (!d) return; var k = e.shiftKey ? 2 : 0, n = cur.slice(); n[k] += d[0]; n[k + 1] += d[1]; setCurve(n); e.preventDefault(); });
-        $("ease-val").addEventListener("change", function () { var v = $("ease-val").value.split(/[\s,]+/).map(Number); if (v.length === 4 && v.every(isFinite)) setCurve(v); else drawCurve(); });
-        $("ease-apply").onclick = function () { applyCurve("Easing"); };
-        $("ease-read").onclick = function () { P.run("ease.read", {}, { label: "Read curve" }).then(function (r) { if (!r.ok) return; if (r.result.hold) { P.status("That segment is a hold: there is no curve to read", "warn"); return; } if (r.result.x1 !== undefined) setCurve([r.result.x1, r.result.y1, r.result.x2, r.result.y2]); }); };
-        $("ease-save").onclick = function () { P.settings.curves = (P.settings.curves || []).concat([cur.slice()]).slice(-12); P.save(); easeGrid(); P.status("Curve saved to the top of the list", "ok"); };
-        $("ease-grid").addEventListener("click", function (e) {
-            var b = e.target.closest("[data-ease]"); if (!b) return;
-            if (e.altKey && b.hasAttribute("data-mine")) { P.settings.curves.splice(+b.getAttribute("data-mine"), 1); P.save(); easeGrid(); return; }
-            setCurve(b.getAttribute("data-ease").split(",").map(Number)); applyCurve(b.querySelector(".nm").textContent);
-        });
-        $("ease-grid").addEventListener("mouseover", function (e) { // the white dot rides the hovered curve
-            var b = e.target.closest("[data-ease]"); if (!b || b === easing.h) return; easing.h = b; var d = b.querySelector(".run");
-            d.style.transition = "none"; d.style.transform = "translateX(0)"; void d.offsetWidth; d.style.transition = "transform .8s cubic-bezier(" + b.getAttribute("data-ease") + ")"; d.style.transform = "translateX(" + (b.clientWidth * 0.84 - 8) + "px)";
-        });
-        easeGrid(); drawCurve();
-    }
+    // easing editor and curve library: curves.js
 
     // ---------- colour
     function recentColors() { return P.settings.colors || (P.settings.colors = ["#ff6fae", "#ffd75e", "#6aa9ff", "#5ee0a0", "#ffffff", "#101014"]); }
@@ -190,8 +118,8 @@
     P.tileResult["layer.label"] = function (r, t) { t.args.label = t.args.label % 16 + 1; return ""; }; // each click walks to the next label colour
 
     P.initStudio = function () {
-        grids(); easing(); colour(); comps(); stats();
+        grids(); colour(); comps(); stats();
         if (P.initStudioPresets) P.initStudioPresets();
-        P.onSection = function (id) { if (id === "comps") refreshComps(); if (id === "stats") drawStats(); if (id === "motion") { drawCurve(); demo(); } if (P.onSectionPresets) P.onSectionPresets(id); };
+        P.onSection = function (id) { if (id === "comps") refreshComps(); if (id === "stats") drawStats(); if (P.onSectionPresets) P.onSectionPresets(id); };
     };
 })(AEWP);

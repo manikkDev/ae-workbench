@@ -1,0 +1,251 @@
+{
+ "fixture": {
+  "src": "1920x1080 30 fps H.264 CRF 12, 120 frames",
+  "truth": "1920x1080 120 fps lossless"
+ },
+ "runs": [
+  {
+   "factor": 2,
+   "model": "rife-v4.6",
+   "fast": false,
+   "frames": 240,
+   "timings": {
+    "decode_s": 1.55,
+    "interp_s": 14.23,
+    "encode_tail_s": 2.46,
+    "total_s": 18.24,
+    "interp_fps": 16.9
+   },
+   "wall_s": 18.54,
+   "interp_fps": 16.9,
+   "quality": {
+    "frames": 119,
+    "rgb": {
+     "psnr": 25.97,
+     "ssim": 0.931
+    },
+    "y": {
+     "psnr": 38.52,
+     "ssim": 0.9915
+    }
+   },
+   "ceiling": {
+    "frames": 120,
+    "rgb": {
+     "psnr": 26.43,
+     "ssim": 0.9323
+    },
+    "y": {
+     "psnr": 45.52,
+     "ssim": 0.9958
+    }
+   }
+  },
+  {
+   "factor": 4,
+   "model": "rife-v4.6",
+   "fast": false,
+   "frames": 480,
+   "timings": {
+    "decode_s": 1.54,
+    "interp_s": 13.31,
+    "encode_tail_s": 8.0,
+    "total_s": 22.85,
+    "interp_fps": 36.1
+   },
+   "wall_s": 23.95,
+   "interp_fps": 36.1,
+   "quality": {
+    "frames": 357,
+    "rgb": {
+     "psnr": 26.0,
+     "ssim": 0.9307
+    },
+    "y": {
+     "psnr": 38.66,
+     "ssim": 0.9918
+    }
+   },
+   "ceiling": {
+    "frames": 120,
+    "rgb": {
+     "psnr": 26.43,
+     "ssim": 0.9323
+    },
+    "y": {
+     "psnr": 45.52,
+     "ssim": 0.9958
+    }
+   }
+  },
+  {
+   "factor": 8,
+   "model": "rife-v4.6",
+   "fast": false,
+   "frames": 960,
+   "timings": {
+    "decode_s": 1.54,
+    "interp_s": 43.89,
+    "encode_tail_s": 30.83,
+    "total_s": 76.26,
+    "interp_fps": 21.9
+   },
+   "wall_s": 76.62,
+   "interp_fps": 21.9
+  },
+  {
+   "factor": 2,
+   "model": "rife-v4",
+   "fast": false,
+   "frames": 240,
+   "timings": {
+    "decode_s": 1.54,
+    "interp_s": 5.23,
+    "encode_tail_s": 2.61,
+    "total_s": 9.38,
+    "interp_fps": 45.9
+   },
+   "wall_s": 9.67,
+   "interp_fps": 45.9,
+   "quality": {
+    "frames": 119,
+    "rgb": {
+     "psnr": 25.88,
+     "ssim": 0.9306
+    },
+    "y": {
+     "psnr": 37.71,
+     "ssim": 0.99
+    }
+   },
+   "ceiling": {
+    "frames": 120,
+    "rgb": {
+     "psnr": 26.43,
+     "ssim": 0.9323
+    },
+    "y": {
+     "psnr": 45.52,
+     "ssim": 0.9958
+    }
+   }
+  },
+  {
+   "factor": 2,
+   "model": "rife-v4.6",
+   "fast": true,
+   "frames": 240,
+   "timings": {
+    "decode_s": 0.92,
+    "interp_s": 2.57,
+    "encode_tail_s": 1.84,
+    "total_s": 5.32,
+    "interp_fps": 93.4
+   },
+   "wall_s": 5.56,
+   "interp_fps": 93.4,
+   "quality": {
+    "frames": 119,
+    "rgb": {
+     "psnr": 23.95,
+     "ssim": 0.9144
+    },
+    "y": {
+     "psnr": 30.84,
+     "ssim": 0.964
+    }
+   },
+   "ceiling": {
+    "frames": 120,
+    "rgb": {
+     "psnr": 24.38,
+     "ssim": 0.9158
+    },
+    "y": {
+     "psnr": 32.0,
+     "ssim": 0.9677
+    }
+   }
+  }
+ ],
+ "blend_2x": {
+  "frames": 119,
+  "rgb": {
+   "psnr": 19.19,
+   "ssim": 0.8474
+  },
+  "y": {
+   "psnr": 23.6,
+   "ssim": 0.8845
+  }
+ },
+ "minterpolate_2x": {
+  "frames": 119,
+  "rgb": {
+   "psnr": 25.39,
+   "ssim": 0.9345
+  },
+  "y": {
+   "psnr": 37.5,
+   "ssim": 0.993
+  },
+  "seconds": 64.8
+ },
+ "single_frame_242": {
+  "ae_pixelmotion": {
+   "frames": 1,
+   "rgb": {
+    "psnr": 19.93,
+    "ssim": 0.8716
+   },
+   "y": {
+    "psnr": 24.29,
+    "ssim": 0.9086
+   }
+  },
+  "ae_framemix": {
+   "frames": 1,
+   "rgb": {
+    "psnr": 19.32,
+    "ssim": 0.8247
+   },
+   "y": {
+    "psnr": 23.51,
+    "ssim": 0.8747
+   }
+  },
+  "ae_aesource": {
+   "frames": 1,
+   "rgb": {
+    "psnr": 25.86,
+    "ssim": 0.9297
+   },
+   "y": {
+    "psnr": 52.77,
+    "ssim": 0.9987
+   }
+  },
+  "rife_v4.6": {
+   "frames": 1,
+   "rgb": {
+    "psnr": 25.35,
+    "ssim": 0.9268
+   },
+   "y": {
+    "psnr": 36.62,
+    "ssim": 0.9917
+   }
+  },
+  "blend": {
+   "frames": 1,
+   "rgb": {
+    "psnr": 19.1,
+    "ssim": 0.8426
+   },
+   "y": {
+    "psnr": 23.46,
+    "ssim": 0.8738
+   }
+  }
+ }
+}

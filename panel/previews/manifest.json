@@ -1,0 +1,537 @@
+{
+ "looks": {
+  "hit-exposure-flash": {
+   "webp": "looks/hit-exposure-flash.webp",
+   "poster": "looks/hit-exposure-flash.jpg",
+   "frames": 48,
+   "bytes": 186243,
+   "posterFrame": 0
+  },
+  "sm-echo-trail": {
+   "webp": "looks/sm-echo-trail.webp",
+   "poster": "looks/sm-echo-trail.jpg",
+   "frames": 48,
+   "bytes": 162146,
+   "posterFrame": 0
+  },
+  "lk-neon-glow": {
+   "webp": "looks/lk-neon-glow.webp",
+   "poster": "looks/lk-neon-glow.jpg",
+   "frames": 48,
+   "bytes": 158685,
+   "posterFrame": 0
+  },
+  "lk-vignette": {
+   "missing": "needs CC Vignette (not installed on the build machine)"
+  },
+  "_original": {
+   "webp": "looks/_original.webp",
+   "poster": "looks/_original.jpg",
+   "frames": 48,
+   "bytes": 169855,
+   "posterFrame": 0
+  },
+  "hit-invert-frame": {
+   "webp": "looks/hit-invert-frame.webp",
+   "poster": "looks/hit-invert-frame.jpg",
+   "frames": 48,
+   "bytes": 169453,
+   "posterFrame": 0
+  },
+  "hit-zoom-punch": {
+   "webp": "looks/hit-zoom-punch.webp",
+   "poster": "looks/hit-zoom-punch.jpg",
+   "frames": 48,
+   "bytes": 142615,
+   "posterFrame": 0
+  },
+  "hit-distort-jolt": {
+   "webp": "looks/hit-distort-jolt.webp",
+   "poster": "looks/hit-distort-jolt.jpg",
+   "frames": 48,
+   "bytes": 176642,
+   "posterFrame": 0
+  },
+  "hit-stop-hold": {
+   "webp": "looks/hit-stop-hold.webp",
+   "poster": "looks/hit-stop-hold.jpg",
+   "frames": 48,
+   "bytes": 128307,
+   "posterFrame": 0
+  },
+  "hit-glow-burst": {
+   "webp": "looks/hit-glow-burst.webp",
+   "poster": "looks/hit-glow-burst.jpg",
+   "frames": 48,
+   "bytes": 161174,
+   "posterFrame": 0
+  },
+  "tr-whip-blur-bridge": {
+   "webp": "looks/tr-whip-blur-bridge.webp",
+   "poster": "looks/tr-whip-blur-bridge.jpg",
+   "frames": 48,
+   "bytes": 129773,
+   "posterFrame": 0
+  },
+  "tr-skew-smear": {
+   "webp": "looks/tr-skew-smear.webp",
+   "poster": "looks/tr-skew-smear.jpg",
+   "frames": 48,
+   "bytes": 145546,
+   "posterFrame": 0
+  },
+  "tr-zoom-blur-bridge": {
+   "webp": "looks/tr-zoom-blur-bridge.webp",
+   "poster": "looks/tr-zoom-blur-bridge.jpg",
+   "frames": 48,
+   "bytes": 134533,
+   "posterFrame": 0
+  },
+  "tr-flash-blur-cut": {
+   "webp": "looks/tr-flash-blur-cut.webp",
+   "poster": "looks/tr-flash-blur-cut.jpg",
+   "frames": 48,
+   "bytes": 156197,
+   "posterFrame": 0
+  },
+  "tr-pixel-bridge": {
+   "webp": "looks/tr-pixel-bridge.webp",
+   "poster": "looks/tr-pixel-bridge.jpg",
+   "frames": 48,
+   "bytes": 116806,
+   "posterFrame": 0
+  },
+  "tr-wave-smear": {
+   "webp": "looks/tr-wave-smear.webp",
+   "poster": "looks/tr-wave-smear.jpg",
+   "frames": 48,
+   "bytes": 206539,
+   "posterFrame": 0
+  },
+  "sm-force-motion-blur": {
+   "webp": "looks/sm-force-motion-blur.webp",
+   "poster": "looks/sm-force-motion-blur.jpg",
+   "frames": 48,
+   "bytes": 167030,
+   "posterFrame": 0
+  },
+  "sm-motion-blur-switch": {
+   "webp": "looks/sm-motion-blur-switch.webp",
+   "poster": "looks/sm-motion-blur-switch.jpg",
+   "frames": 48,
+   "bytes": 166416,
+   "posterFrame": 0
+  },
+  "sm-pixel-motion-blur": {
+   "webp": "looks/sm-pixel-motion-blur.webp",
+   "poster": "looks/sm-pixel-motion-blur.jpg",
+   "frames": 48,
+   "bytes": 158562,
+   "posterFrame": 0
+  },
+  "sm-anime-twos": {
+   "webp": "looks/sm-anime-twos.webp",
+   "poster": "looks/sm-anime-twos.jpg",
+   "frames": 48,
+   "bytes": 97667,
+   "posterFrame": 0
+  },
+  "sm-timewarp-slowmo": {
+   "webp": "looks/sm-timewarp-slowmo.webp",
+   "poster": "looks/sm-timewarp-slowmo.jpg",
+   "frames": 48,
+   "bytes": 160675,
+   "posterFrame": 0
+  },
+  "ti-glow-title": {
+   "webp": "looks/ti-glow-title.webp",
+   "poster": "looks/ti-glow-title.jpg",
+   "frames": 48,
+   "bytes": 161423,
+   "posterFrame": 0
+  },
+  "ti-drop-lift": {
+   "webp": "looks/ti-drop-lift.webp",
+   "poster": "looks/ti-drop-lift.jpg",
+   "frames": 48,
+   "bytes": 173737,
+   "posterFrame": 0
+  },
+  "ti-sticker-shadow": {
+   "webp": "looks/ti-sticker-shadow.webp",
+   "poster": "looks/ti-sticker-shadow.jpg",
+   "frames": 48,
+   "bytes": 177065,
+   "posterFrame": 0
+  },
+  "ti-light-rays-glint": {
+   "webp": "looks/ti-light-rays-glint.webp",
+   "poster": "looks/ti-light-rays-glint.jpg",
+   "frames": 48,
+   "bytes": 169855,
+   "posterFrame": 0
+  },
+  "rd-caption-scrim": {
+   "webp": "looks/rd-caption-scrim.webp",
+   "poster": "looks/rd-caption-scrim.jpg",
+   "frames": 48,
+   "bytes": 129736,
+   "posterFrame": 0
+  },
+  "rd-bg-soften": {
+   "webp": "looks/rd-bg-soften.webp",
+   "poster": "looks/rd-bg-soften.jpg",
+   "frames": 48,
+   "bytes": 131144,
+   "posterFrame": 0
+  },
+  "rd-bg-desat": {
+   "webp": "looks/rd-bg-desat.webp",
+   "poster": "looks/rd-bg-desat.jpg",
+   "frames": 48,
+   "bytes": 147523,
+   "posterFrame": 0
+  },
+  "rd-text-halo": {
+   "webp": "looks/rd-text-halo.webp",
+   "poster": "looks/rd-text-halo.jpg",
+   "frames": 48,
+   "bytes": 173655,
+   "posterFrame": 0
+  },
+  "rd-game-ui-sharpen": {
+   "webp": "looks/rd-game-ui-sharpen.webp",
+   "poster": "looks/rd-game-ui-sharpen.jpg",
+   "frames": 48,
+   "bytes": 176389,
+   "posterFrame": 0
+  },
+  "vr-mirror-blur-backdrop": {
+   "webp": "looks/vr-mirror-blur-backdrop.webp",
+   "poster": "looks/vr-mirror-blur-backdrop.jpg",
+   "frames": 48,
+   "bytes": 122669,
+   "posterFrame": 0
+  },
+  "vr-fast-backdrop": {
+   "webp": "looks/vr-fast-backdrop.webp",
+   "poster": "looks/vr-fast-backdrop.jpg",
+   "frames": 48,
+   "bytes": 118973,
+   "posterFrame": 0
+  },
+  "vr-punchin-sharpen": {
+   "webp": "looks/vr-punchin-sharpen.webp",
+   "poster": "looks/vr-punchin-sharpen.jpg",
+   "frames": 48,
+   "bytes": 186988,
+   "posterFrame": 0
+  },
+  "qd-warm-skin": {
+   "webp": "looks/qd-warm-skin.webp",
+   "poster": "looks/qd-warm-skin.jpg",
+   "frames": 48,
+   "bytes": 168944,
+   "posterFrame": 0
+  },
+  "qd-soft-halation": {
+   "webp": "looks/qd-soft-halation.webp",
+   "poster": "looks/qd-soft-halation.jpg",
+   "frames": 48,
+   "bytes": 169844,
+   "posterFrame": 0
+  },
+  "qd-film-grain": {
+   "webp": "looks/qd-film-grain.webp",
+   "poster": "looks/qd-film-grain.jpg",
+   "frames": 48,
+   "bytes": 171136,
+   "posterFrame": 0
+  },
+  "qd-gentle-contrast": {
+   "webp": "looks/qd-gentle-contrast.webp",
+   "poster": "looks/qd-gentle-contrast.jpg",
+   "frames": 48,
+   "bytes": 172129,
+   "posterFrame": 0
+  },
+  "qd-muted-tritone": {
+   "webp": "looks/qd-muted-tritone.webp",
+   "poster": "looks/qd-muted-tritone.jpg",
+   "frames": 48,
+   "bytes": 158103,
+   "posterFrame": 0
+  },
+  "lh-heat-breath": {
+   "webp": "looks/lh-heat-breath.webp",
+   "poster": "looks/lh-heat-breath.jpg",
+   "frames": 48,
+   "bytes": 199742,
+   "posterFrame": 0
+  },
+  "lh-bulge-focus": {
+   "webp": "looks/lh-bulge-focus.webp",
+   "poster": "looks/lh-bulge-focus.jpg",
+   "frames": 48,
+   "bytes": 170771,
+   "posterFrame": 0
+  },
+  "cl-key-edge-choke": {
+   "webp": "looks/cl-key-edge-choke.webp",
+   "poster": "looks/cl-key-edge-choke.jpg",
+   "frames": 48,
+   "bytes": 169923,
+   "posterFrame": 0
+  },
+  "cl-soft-capture-sharpen": {
+   "webp": "looks/cl-soft-capture-sharpen.webp",
+   "poster": "looks/cl-soft-capture-sharpen.jpg",
+   "frames": 48,
+   "bytes": 193291,
+   "posterFrame": 0
+  },
+  "em-hero-pop": {
+   "webp": "looks/em-hero-pop.webp",
+   "poster": "looks/em-hero-pop.jpg",
+   "frames": 48,
+   "bytes": 176973,
+   "posterFrame": 0
+  },
+  "tp-twixtor-slowmo": {
+   "webp": "looks/tp-twixtor-slowmo.webp",
+   "poster": "looks/tp-twixtor-slowmo.jpg",
+   "frames": 48,
+   "bytes": 157345,
+   "posterFrame": 0
+  },
+  "tp-deepglow-bloom": {
+   "webp": "looks/tp-deepglow-bloom.webp",
+   "poster": "looks/tp-deepglow-bloom.jpg",
+   "frames": 48,
+   "bytes": 106474,
+   "posterFrame": 0
+  },
+  "tp-rsmb-smooth": {
+   "webp": "looks/tp-rsmb-smooth.webp",
+   "poster": "looks/tp-rsmb-smooth.jpg",
+   "frames": 48,
+   "bytes": 169029,
+   "posterFrame": 0
+  },
+  "tp-uni-chromatic-hit": {
+   "missing": "needs uni.Chromatic Aberration (not installed on the build machine)"
+  },
+  "tp-uni-camera-shake": {
+   "missing": "needs uni.Camera Shake (not installed on the build machine)"
+  },
+  "lk-bleach-bypass": {
+   "webp": "looks/lk-bleach-bypass.webp",
+   "poster": "looks/lk-bleach-bypass.jpg",
+   "frames": 48,
+   "bytes": 158011,
+   "posterFrame": 0
+  },
+  "lk-noir": {
+   "webp": "looks/lk-noir.webp",
+   "poster": "looks/lk-noir.jpg",
+   "frames": 48,
+   "bytes": 124938,
+   "posterFrame": 0
+  },
+  "lk-sepia-memory": {
+   "webp": "looks/lk-sepia-memory.webp",
+   "poster": "looks/lk-sepia-memory.jpg",
+   "frames": 48,
+   "bytes": 139380,
+   "posterFrame": 0
+  },
+  "lk-vhs-wobble": {
+   "webp": "looks/lk-vhs-wobble.webp",
+   "poster": "looks/lk-vhs-wobble.jpg",
+   "frames": 48,
+   "bytes": 221513,
+   "posterFrame": 0
+  },
+  "lk-8bit": {
+   "webp": "looks/lk-8bit.webp",
+   "poster": "looks/lk-8bit.jpg",
+   "frames": 48,
+   "bytes": 123380,
+   "posterFrame": 0
+  },
+  "lk-dramatic-pop": {
+   "webp": "looks/lk-dramatic-pop.webp",
+   "poster": "looks/lk-dramatic-pop.jpg",
+   "frames": 48,
+   "bytes": 201291,
+   "posterFrame": 0
+  },
+  "lk-cool-grade": {
+   "webp": "looks/lk-cool-grade.webp",
+   "poster": "looks/lk-cool-grade.jpg",
+   "frames": 48,
+   "bytes": 168979,
+   "posterFrame": 0
+  },
+  "lk-dream-halation": {
+   "webp": "looks/lk-dream-halation.webp",
+   "poster": "looks/lk-dream-halation.jpg",
+   "frames": 48,
+   "bytes": 157170,
+   "posterFrame": 0
+  },
+  "lk-speed-streak": {
+   "webp": "looks/lk-speed-streak.webp",
+   "poster": "looks/lk-speed-streak.jpg",
+   "frames": 48,
+   "bytes": 156262,
+   "posterFrame": 0
+  },
+  "lk-echo-ghost": {
+   "webp": "looks/lk-echo-ghost.webp",
+   "poster": "looks/lk-echo-ghost.jpg",
+   "frames": 48,
+   "bytes": 156851,
+   "posterFrame": 0
+  },
+  "lk-anime-crisp": {
+   "webp": "looks/lk-anime-crisp.webp",
+   "poster": "looks/lk-anime-crisp.jpg",
+   "frames": 48,
+   "bytes": 190300,
+   "posterFrame": 0
+  },
+  "lk-fisheye-punch": {
+   "webp": "looks/lk-fisheye-punch.webp",
+   "poster": "looks/lk-fisheye-punch.jpg",
+   "frames": 48,
+   "bytes": 171714,
+   "posterFrame": 0
+  },
+  "lk-heat-haze": {
+   "webp": "looks/lk-heat-haze.webp",
+   "poster": "looks/lk-heat-haze.jpg",
+   "frames": 48,
+   "bytes": 182542,
+   "posterFrame": 0
+  },
+  "lk-glitch-tear": {
+   "webp": "looks/lk-glitch-tear.webp",
+   "poster": "looks/lk-glitch-tear.jpg",
+   "frames": 48,
+   "bytes": 196732,
+   "posterFrame": 0
+  },
+  "lk-focus-pull": {
+   "webp": "looks/lk-focus-pull.webp",
+   "poster": "looks/lk-focus-pull.jpg",
+   "frames": 48,
+   "bytes": 117278,
+   "posterFrame": 0
+  },
+  "lk-hard-long-shadow": {
+   "webp": "looks/lk-hard-long-shadow.webp",
+   "poster": "looks/lk-hard-long-shadow.jpg",
+   "frames": 48,
+   "bytes": 179338,
+   "posterFrame": 0
+  },
+  "lk-stop-motion-boil": {
+   "webp": "looks/lk-stop-motion-boil.webp",
+   "poster": "looks/lk-stop-motion-boil.jpg",
+   "frames": 48,
+   "bytes": 152468,
+   "posterFrame": 0
+  },
+  "lk-old-film": {
+   "webp": "looks/lk-old-film.webp",
+   "poster": "looks/lk-old-film.jpg",
+   "frames": 48,
+   "bytes": 141108,
+   "posterFrame": 0
+  },
+  "lk-comic-punch": {
+   "webp": "looks/lk-comic-punch.webp",
+   "poster": "looks/lk-comic-punch.jpg",
+   "frames": 48,
+   "bytes": 224174,
+   "posterFrame": 0
+  },
+  "lk-color-isolate": {
+   "webp": "looks/lk-color-isolate.webp",
+   "poster": "looks/lk-color-isolate.jpg",
+   "frames": 48,
+   "bytes": 137611,
+   "posterFrame": 0
+  },
+  "lk-duotone": {
+   "webp": "looks/lk-duotone.webp",
+   "poster": "looks/lk-duotone.jpg",
+   "frames": 48,
+   "bytes": 109766,
+   "posterFrame": 0
+  },
+  "lk-manga-threshold": {
+   "webp": "looks/lk-manga-threshold.webp",
+   "poster": "looks/lk-manga-threshold.jpg",
+   "frames": 48,
+   "bytes": 69922,
+   "posterFrame": 0
+  },
+  "lk-cel-posterize": {
+   "webp": "looks/lk-cel-posterize.webp",
+   "poster": "looks/lk-cel-posterize.jpg",
+   "frames": 48,
+   "bytes": 242178,
+   "posterFrame": 0
+  },
+  "lk-sketch-edges": {
+   "webp": "looks/lk-sketch-edges.webp",
+   "poster": "looks/lk-sketch-edges.jpg",
+   "frames": 48,
+   "bytes": 445610,
+   "posterFrame": 0
+  },
+  "lk-burnout": {
+   "webp": "looks/lk-burnout.webp",
+   "poster": "looks/lk-burnout.jpg",
+   "frames": 48,
+   "bytes": 135214,
+   "posterFrame": 0
+  },
+  "lk-zoom-energy": {
+   "webp": "looks/lk-zoom-energy.webp",
+   "poster": "looks/lk-zoom-energy.jpg",
+   "frames": 48,
+   "bytes": 119999,
+   "posterFrame": 0
+  },
+  "lk-spin-blur": {
+   "webp": "looks/lk-spin-blur.webp",
+   "poster": "looks/lk-spin-blur.jpg",
+   "frames": 48,
+   "bytes": 144957,
+   "posterFrame": 0
+  },
+  "lk-retro-twelve": {
+   "webp": "looks/lk-retro-twelve.webp",
+   "poster": "looks/lk-retro-twelve.jpg",
+   "frames": 48,
+   "bytes": 117961,
+   "posterFrame": 0
+  },
+  "lk-underwater-sway": {
+   "webp": "looks/lk-underwater-sway.webp",
+   "poster": "looks/lk-underwater-sway.jpg",
+   "frames": 48,
+   "bytes": 215599,
+   "posterFrame": 0
+  }
+ },
+ "sample": "Synthetic 1920x1080 scene built by script (harness/tools/previews_build.jsx): drifting 4-colour gradient, soft warm blob, bright sparks, a fine dot lattice, six saturated colour chips, a sliding cyan card and the word MOTION. Everything moves on a 2 s period so the preview loops. Looks follow requires.layerTypes: adjustment layer on top, else the title, else the footage precomp; looks made for cuts (shotLength up to 1 s) last 0.4-0.8 s at the start.",
+ "builtWith": "AE 17.5x40",
+ "fps": 24,
+ "size": {
+  "looks": "384x216"
+ }
+}

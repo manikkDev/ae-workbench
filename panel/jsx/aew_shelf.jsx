@@ -26,12 +26,13 @@
         // Project.dirty does not exist in AE 17.5x40, so unsaved edits cannot be detected: the caller chooses.
         var savedNow = false;
         if (a.saveFirst) { app.project.save(); savedNow = true; }
-        var mode = a.mode === "layers" ? "layers" : "comps", roots, layerIdx = [], comp = AEW.comp(), i;
-        if (mode === "layers") {
+        var mode = (a.mode === "layers" || a.mode === "timeline") ? a.mode : "comps", roots, layerIdx = [], comp = AEW.comp(), i;
+        if (mode !== "comps") { // layers: the selection; timeline: every layer of the open comp, selected or not
             if (!comp) AEW.fail("No active composition", "Open the comp that holds the layers");
-            var sl = AEW.sel(comp);
-            if (!sl.length) AEW.fail("Nothing selected", "Select the layers to copy");
-            for (i = 0; i < sl.length; i++) layerIdx.push({ index: sl[i].index, name: sl[i].name, inPoint: sl[i].inPoint });
+            var sl = [];
+            if (mode === "layers") sl = AEW.sel(comp); else for (i = 1; i <= comp.numLayers; i++) sl.push(comp.layer(i));
+            if (!sl.length) AEW.fail(mode === "layers" ? "Nothing selected" : "The comp has no layers", mode === "layers" ? "Select the layers to copy" : "");
+            for (i = 0; i < sl.length; i++) layerIdx.push({ index: sl[i].index, name: sl[i].name, inPoint: sl[i].inPoint, parent: sl[i].parent ? sl[i].parent.index : 0 });
             roots = [comp];
         } else roots = AEW.rootComps(a);
         var g = AEW.graph(roots, {}), dest = new Folder(a.dest), tmp = new Folder(a.dest + ".partial");
@@ -68,7 +69,8 @@
     AEW.def("shelf.check", { label: "Check shelf item", run: function (a) {
         var dir = new Folder(a.pkg), mf = new File(dir.fsName + "/manifest.json");
         if (!mf.exists || !(new File(dir.fsName + "/project.aep")).exists) AEW.fail("Shelf package is incomplete or was moved: " + dir.fsName, "Remove it from the shelf or restore the folder");
-        var m = readJson(mf), fx = installedEffects(), i, rep = { name: m.name, mode: m.mode, portable: m.portable, missingEffects: [], missingMedia: [], fonts: m.fonts, nameCollisions: [], differences: [], unresolved: m.unresolved || [], canPaste: true, needsComp: m.mode === "layers" };
+        var m = readJson(mf), fx = installedEffects(), i, layerMode = m.mode === "layers" || (m.mode === "timeline" && !a.asNewComp);
+        var rep = { name: m.name, mode: m.mode, portable: m.portable, missingEffects: [], missingMedia: [], fonts: m.fonts, nameCollisions: [], differences: [], unresolved: m.unresolved || [], canPaste: true, needsComp: layerMode };
         for (i = 0; i < m.effects.length; i++) if (!fx[m.effects[i].matchName]) rep.missingEffects.push(m.effects[i].name);
         for (i = 0; i < m.footage.length; i++) {
             var e = m.footage[i]; if (!e.path) continue;
@@ -82,7 +84,7 @@
             if (Math.abs(comp.frameRate - m.roots[0].frameRate) > 0.001) rep.differences.push("Frame rate " + m.roots[0].frameRate + " vs this comp " + comp.frameRate);
             if (comp.width !== m.roots[0].width || comp.height !== m.roots[0].height) rep.differences.push("Size " + m.roots[0].width + "x" + m.roots[0].height + " vs this comp " + comp.width + "x" + comp.height);
         }
-        if (m.mode === "layers" && !comp) { rep.canPaste = false; rep.why = "Open a comp to paste layers into"; }
+        if (layerMode && !comp) { rep.canPaste = false; rep.why = "Open a comp to paste layers into"; }
         return rep;
     } });
 
@@ -101,7 +103,9 @@
         var dir = new Folder(a.pkg), mf = new File(dir.fsName + "/manifest.json"), aep = new File(dir.fsName + "/project.aep");
         if (!mf.exists || !aep.exists) AEW.fail("Shelf package is incomplete or was moved: " + dir.fsName);
         var m = readJson(mf), target = AEW.comp(), i, k;
-        if (m.mode === "layers" && !target) AEW.fail("No active composition", "Open the comp to paste the layers into");
+        // timeline packages paste their layers into the open comp, or (asNewComp) keep the source comp with its settings
+        var layerMode = m.mode === "layers" || (m.mode === "timeline" && !a.asNewComp);
+        if (layerMode && !target) AEW.fail("No active composition", "Open the comp to paste the layers into");
         var before = AEW.compsByName();
         var folder;
         // Without the original media AE raises a modal "files are missing" warning during import, which would block
@@ -125,7 +129,7 @@
             roots.push(best);
         }
         var minIn = 1e12, ls = [];
-        if (m.mode === "layers") for (i = 0; i < m.layers.length; i++) { var L = roots[0].layer(m.layers[i].index); if (!L || L.name !== m.layers[i].name) throw new Error("Layer '" + m.layers[i].name + "' not found in the package (was the project saved after selecting it?)"); ls.push(L); if (L.inPoint < minIn) minIn = L.inPoint; }
+        if (layerMode) for (i = 0; i < m.layers.length; i++) { var L = roots[0].layer(m.layers[i].index); if (!L || L.name !== m.layers[i].name) throw new Error("Layer '" + m.layers[i].name + "' not found in the package (was the project saved after selecting it?)"); ls.push(L); if (L.inPoint < minIn) minIn = L.inPoint; }
         var g = AEW.graph(roots, { scope: inside }), keep = {};
         for (i = 0; i < g.comps.length; i++) keep[g.comps[i].id] = true;
         for (i = 0; i < g.footage.length; i++) keep[g.footage[i].id] = true;
@@ -156,14 +160,25 @@
         }
         var exprFixed = renamed.length ? AEW.retargetExpr(g.comps, nameMap) : 0;
         var pasted = [], offset = 0;
-        if (m.mode === "layers") {
-            var src = roots[0];
-            offset = (a.at === "original") ? 0 : target.time - minIn;
+        var parentsLost = [];
+        if (layerMode) {
+            var src = roots[0], at = a.at || (m.mode === "timeline" ? "original" : "playhead");
+            offset = (at === "original") ? 0 : target.time - minIn;
+            // 17.5: copyToComp refuses a parented layer inside an undo group, so unlink in the (throw-away) donor comp
+            // with setParentWithJump (local values kept) and link the copies again afterwards.
+            var pos = {}, par = [];
+            for (i = 0; i < ls.length; i++) pos[ls[i].index] = i;
+            for (i = 0; i < ls.length; i++) {
+                par.push(ls[i].parent ? ls[i].parent.index : 0);
+                if (par[i]) { if (pos[par[i]] === undefined) parentsLost.push(ls[i].name); if (ls[i].locked) ls[i].locked = false; ls[i].setParentWithJump(null); }
+            }
+            for (i = 1; i <= target.numLayers; i++) if (target.layer(i).selected) target.layer(i).selected = false; // copyToComp lands above a selected layer
             for (i = ls.length - 1; i >= 0; i--) { // bottom first so the stack order is preserved at the top of the target
                 var lk = ls[i].locked; if (lk) ls[i].locked = false;
                 ls[i].copyToComp(target);
                 var nl = target.layer(1); nl.startTime += offset; pasted.unshift(nl.name);
             }
+            for (i = 0; i < ls.length; i++) if (par[i] && pos[par[i]] !== undefined) target.layer(i + 1).setParentWithJump(target.layer(pos[par[i]] + 1));
             delete keep[src.id]; // the donor comp itself is not needed once its layers are copied
             var g2roots = [], sset = {};
             for (i = 1; i <= ls.length; i++) { var s2 = null; try { s2 = target.layer(i).source; } catch (e3) {} if (s2 instanceof CompItem && inside[s2.id] && !sset[s2.id]) { sset[s2.id] = 1; g2roots.push(s2); } }
@@ -182,9 +197,9 @@
         folder.name = AEW.uniqueItemName("Shelf - " + m.name);
         var itemIds = [], layerInfo = [];
         for (i = 0; i < items.length; i++) { try { if (!(items[i] instanceof FolderItem) && keep[items[i].id]) itemIds.push(items[i].id); } catch (eI) {} } // removed items throw; they are not ours to list
-        if (m.mode === "layers") for (i = 1; i <= ls.length; i++) { var pl = target.layer(i), ps = null; try { ps = pl.source; } catch (eL) {} layerInfo.push({ name: pl.name, inPoint: pl.inPoint, sourceless: !ps }); }
+        if (layerMode) for (i = 1; i <= ls.length; i++) { var pl = target.layer(i), ps = null; try { ps = pl.source; } catch (eL) {} layerInfo.push({ name: pl.name, inPoint: pl.inPoint, sourceless: !ps }); }
         app.endUndoGroup(); st.grouped = false;
-        return { folder: folder.name, folderId: folder.id, itemIds: itemIds, pastedLayerInfo: layerInfo, targetCompId: (m.mode === "layers" ? target.id : null), undo: "shelf.removePaste", mode: m.mode, rootIds: rootIds, pastedLayers: pasted, timeOffset: offset, mediaRelinked: relinked, relinkedViaCopy: viaCopy, missingMedia: missing,
+        return { folder: folder.name, folderId: folder.id, itemIds: itemIds, pastedLayerInfo: layerInfo, targetCompId: (layerMode ? target.id : null), undo: "shelf.removePaste", mode: m.mode, asNewComp: !layerMode && m.mode === "timeline", parentsNotCopied: parentsLost, rootIds: rootIds, pastedLayers: pasted, timeOffset: offset, mediaRelinked: relinked, relinkedViaCopy: viaCopy, missingMedia: missing,
                  renamed: renamed, expressionsRetargeted: exprFixed, prunedItems: removed, unresolved: g.unresolved };
     }
     // AE 17.5 cannot undo a project import (verified: Edit > Undo leaves the imported items in place),

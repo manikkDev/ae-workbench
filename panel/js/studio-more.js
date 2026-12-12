@@ -35,7 +35,10 @@
             $("in-px").value = r(x.position[0]); $("in-py").value = r(x.position[1]); $("in-sx").value = r(x.scale[0]); $("in-sy").value = r(x.scale[1]);
             $("in-r").value = r(x.rotation); $("in-o").value = r(x.opacity); $("in-ax").value = r(x.anchor[0]); $("in-ay").value = r(x.anchor[1]);
         }
-        function read() { if (document.querySelector('[data-view="transform"]').hidden || editing || !g.open) return; P.host("inspect.transform", {}).then(function (r) { insp = r.ok ? r.result : null; fill(); }); }
+        function read() { // every shared poll: the fields must follow edits made in After Effects, which do not change the revision token
+            if (document.querySelector('[data-view="transform"]').hidden || editing || !g.open) return;
+            P.host("inspect.transform", {}).then(function (r) { insp = r.ok ? r.result : null; fill(); });
+        }
         P.onCtx(read);
         var t = null;
         function push(what) { clearTimeout(t); t = setTimeout(function () {

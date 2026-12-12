@@ -37,9 +37,9 @@
         { id: "preset.list", label: "List presets", group: "Presets", where: "panel", requires: {}, undo: "none", mcp: true, args: {} },
 
         { id: "shelf.capture", label: "Copy to Shelf", aliases: ["save to shelf", "copy comp"], group: "Shelf", where: "panel", requires: {}, undo: "receipt:shelf.delete",
-          args: { mode: { type: S, "enum": ["comps", "layers"], def: "comps" }, portable: { type: B, def: false }, saveFirst: { type: B, def: true }, name: { type: S } }, affects: "writes a package in the shelf folder; the project is only saved if saveFirst" },
+          args: { mode: { type: S, "enum": ["comps", "layers", "timeline"], def: "comps" }, portable: { type: B, def: false }, saveFirst: { type: B, def: true }, name: { type: S } }, affects: "writes a package in the shelf folder; the project is only saved if saveFirst" },
         { id: "shelf.paste", label: "Paste from Shelf", group: "Shelf", where: "panel", mutates: true, requires: {}, undo: "receipt:shelf.removePaste",
-          args: { item: { type: S }, at: { type: S, "enum": ["playhead", "original"], def: "playhead" } }, affects: "imports items; layers mode also adds layers to the active comp" },
+          args: { item: { type: S }, at: { type: S, "enum": ["playhead", "original"] }, asNewComp: { type: B, def: false } }, affects: "imports items; layers mode also adds layers to the active comp" },
         { id: "dup.plan", label: "Preview independent duplicate", group: "Shelf", where: "host", requires: {}, undo: "none", args: {} },
         { id: "dup.independent", label: "Duplicate Independently", aliases: ["true duplicate", "deep duplicate", "clone comp"], group: "Shelf", where: "host", mutates: true, requires: {}, undo: "single",
           args: { suffix: { type: S, def: " copy" }, includeExpressionComps: { type: B, def: true } }, affects: "adds cloned comps in a new folder; originals untouched" },

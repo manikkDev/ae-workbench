@@ -155,6 +155,73 @@ def gen(d):
     print("wrote", len(truth), "fixtures to", d)
 
 
+# ---- duplicate-frame remover fixtures (cadence.py --dedupe). H.264 MP4 so After Effects 2020 can import them too.
+DEDUPE_DIR = os.path.join(HERE, "..", "..", "fixtures", "generated", "media", "dedupe")
+IRREGULAR = [1, 3, 2, 1, 4, 2, 5, 1, 1, 3, 2, 6, 1, 2, 3, 1, 4, 2, 1, 2]  # hold lengths (sum 47)
+H264 = ("-c:v", "libx264", "-preset", "medium", "-crf", "16", "-g", "30", "-pix_fmt", "yuv420p")
+
+
+def drift_frame(k, dx):
+    """Drawing k of a scene that sits on a background sub-pixel-shifted by dx (tiny camera drift)."""
+    big = texture(61, W + 160, H + 40)
+    f = cv2.warpAffine(big, np.float32([[1, 0, -80 + dx], [0, 1, -20]]), (W, H), flags=cv2.INTER_LINEAR)
+    return objects(f, 5, 161, k)
+
+
+def gen_dedupe(d=DEDUPE_DIR):
+    os.makedirs(d, exist_ok=True)
+    truth = {}
+
+    def starts(lengths):
+        out, s = [], 0
+        for n in lengths:
+            out.append(s); s += n
+        return out
+
+    fr = [motion_frame(k // 2, seed=71) for k in range(60)]
+    encode(os.path.join(d, "twos.mp4"), fr, codec=H264)
+    truth["twos.mp4"] = dict(frames=60, keep=list(range(0, 60, 2)))
+    fr = [motion_frame(k // 3, seed=72) for k in range(60)]
+    encode(os.path.join(d, "threes.mp4"), fr, codec=H264)
+    truth["threes.mp4"] = dict(frames=60, keep=list(range(0, 60, 3)))
+    fr = [motion_frame(j, seed=73) for j, n in enumerate(IRREGULAR) for _ in range(n)]
+    encode(os.path.join(d, "irregular.mp4"), fr, codec=H264)
+    truth["irregular.mp4"] = dict(frames=sum(IRREGULAR), keep=starts(IRREGULAR))
+    fr = [motion_frame(k, seed=74) for k in range(45)]
+    encode(os.path.join(d, "motion.mp4"), fr, codec=H264)
+    truth["motion.mp4"] = dict(frames=45, keep=list(range(45)))
+    # drawings on twos while the camera drifts 1 px (source) every frame: held frames differ only by the drift
+    fr = [drift_frame(3 * (k // 2), 1.0 * k - 30) for k in range(60)]  # objects step 3 per drawing: clearly new drawings
+    encode(os.path.join(d, "drift_twos.mp4"), fr, codec=H264)
+    truth["drift_twos.mp4"] = dict(frames=60, keep=list(range(0, 60, 2)), keep_small_motion=list(range(60)))
+    # plain 10 s motion clip for the speed-ramp tests in harness/tests/v3_retime.jsx (not a dedupe case)
+    encode(os.path.join(d, "ramp_10s.mp4"), [motion_frame(k, seed=75) for k in range(300)], codec=H264)
+    with open(os.path.join(d, "truth.json"), "w") as fh:
+        json.dump(truth, fh, indent=1)
+    return truth
+
+
+def check_dedupe(d=DEDUPE_DIR):
+    import cadence
+    if not os.path.exists(os.path.join(d, "truth.json")):
+        gen_dedupe(d)
+    truth = json.load(open(os.path.join(d, "truth.json")))
+    fails = 0
+    for name, t in truth.items():
+        for acc in ("low", "medium", "high"):
+            for fast in (False, True):
+                for sm in (False, True):
+                    want = t.get("keep_small_motion", t["keep"]) if sm else t["keep"]
+                    rep = cadence.dedupe(os.path.join(d, name), acc, sm, fast)
+                    ok = rep["keep"] == want and rep["frames_decoded"] == t["frames"]
+                    fails += not ok
+                    if not ok:
+                        print(f"FAIL dedupe {name} accuracy={acc} fast={fast} small_motion={sm}: want {len(want)} unique "
+                              f"got {rep['unique']}; diffs {rep['diffs']}")
+    print(f"dedupe: {len(truth)} clips x 12 settings, {fails} failed")
+    return fails
+
+
 def check(d):
     sys.path.insert(0, HERE)
     import cadence
@@ -194,8 +261,9 @@ def check(d):
               f"auto={s['automatic_changes']} protected={len(s['protected'])}")
         for e in errs:
             print("     ", e)
-    print(f"\n{len(truth) - fails}/{len(truth)} fixtures exact")
-    return fails
+    dfails = check_dedupe()
+    print(f"\n{len(truth) - fails}/{len(truth)} fixtures exact, dedupe {'ok' if not dfails else str(dfails) + ' failed'}")
+    return fails + dfails
 
 
 if __name__ == "__main__":

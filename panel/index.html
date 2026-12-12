@@ -72,17 +72,9 @@
         </div>
         <div class="cards" id="anim-grid"></div>
       </div></details>
-      <details class="group" data-key="mo.ease" open><summary><span class="chev"></span><span class="gt">Easing</span></summary><div class="gb">
-        <p class="note">Select keyframes, then click a curve. Drag the two handles to shape your own.</p>
-        <div class="curve">
-          <canvas id="ease-canvas" width="380" height="380" tabindex="0" aria-label="Easing curve editor"></canvas>
-          <div>
-            <div class="demo"><i id="ease-dot"></i></div>
-            <div class="bar"><input type="text" id="ease-val" value="0.33, 0, 0.67, 1" aria-label="Curve values"><button id="ease-apply" class="primary">Apply</button></div>
-            <div class="bar"><button id="ease-read" title="Read the curve from the selected keyframes">Read from keys</button><button id="ease-save" title="Keep this curve in My curves">Save curve</button></div>
-          </div>
-        </div>
-        <div class="cards small" id="ease-grid" style="margin-top:8px"></div>
+      <details class="group" data-key="mo.ease" open><summary><span class="chev"></span><span class="gt">Keyframe curves</span><span class="cnt" id="cv-count">0</span></summary><div class="gb cv" id="cv-root">
+        <!-- curves.js builds the library here; #ease-grid only anchors studio-more's Both / Out / In chips, which curves.js moves into its side panel -->
+        <div id="ease-grid" hidden></div>
       </div></details>
       <details class="group" data-key="mo.expr"><summary><span class="chev"></span><span class="gt">Expressions</span><span class="cnt" id="expr-count">0</span></summary><div class="gb">
         <p class="note">Select a property (or just a layer) and click one. Sliders set its values first.</p>
@@ -248,11 +240,13 @@
         <div class="bar">
           <button id="shelf-copy-comps" title="Copy the selected comps (Project panel) or the open comp">Copy comp</button>
           <button id="shelf-copy-layers" title="Copy the selected layers of the open comp">Copy layers</button>
+          <button id="shelf-copy-timeline" title="Copy every layer of the open comp (selected or not), to paste a whole edit into another project">Copy whole timeline</button>
           <button id="dup-indep" title="Clone this comp and every nested comp so the copy is fully separate">Duplicate independently</button>
         </div>
         <label class="chk"><input type="checkbox" id="shelf-portable"> Portable: also copy media into the package</label>
         <label class="chk"><input type="checkbox" id="shelf-save" checked> Save project first (unsaved edits are otherwise not included)</label>
-        <div id="shelf-list" class="list" style="margin-top:8px"></div>
+        <div class="bar" style="margin-top:8px"><input id="shelf-q" type="text" placeholder="Filter the shelf"><select id="shelf-sort" title="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">Name</option><option value="size">Largest first</option></select></div>
+        <div id="shelf-list" class="list"></div>
         <div id="shelf-out" class="out"></div>
       </div></details>
       <div id="out-project" class="out"></div>
@@ -301,7 +295,7 @@
           <label class="chk" style="margin:0"><input type="checkbox" id="folder-windows"> Separate windows instead of tabs</label></div>
         <div id="folder-editor" hidden>
           <input id="fe-name" type="text" placeholder="Set name">
-          <textarea id="fe-paths" rows="6" spellcheck="false" style="margin-top:6px" placeholder="One folder per line, in tab order"></textarea>
+          <textarea id="fe-paths" rows="6" spellcheck="false" style="margin-top:6px" placeholder="One folder per line, in tab order. Any number of folders: each opens as a tab in one Explorer window."></textarea>
           <div class="bar" style="margin-top:6px"><button id="fe-browse">Add folder…</button><button id="fe-save" class="primary">Save</button><button id="fe-cancel">Cancel</button><button id="fe-delete" class="danger">Delete</button></div>
         </div>
         <div id="folder-out" class="out"></div>

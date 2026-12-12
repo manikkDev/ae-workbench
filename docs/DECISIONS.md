@@ -37,9 +37,15 @@ Newest entries at the bottom. Machine: Windows 11 Pro 26300, i5-12400F, 16 GB RA
 
 ## Version 2 findings (live AE 17.5x40)
 - A test script that closes or replaces the project while a frame save is still pending makes After Effects raise "internal verification failure {no current context}" a little later. `saveFrameToPng` on a just-created 4K comp can take longer than 15 s; the command now reports "still rendering" instead of failing, and the tile self-test skips it.
+- A harness script that closes and replaces the project (e.g. `ui_scene.jsx`) is followed by AE's "internal verification failure {no current context}" dialog even when the Workbench panel makes no calls at all (checked with polling paused and every host call logged). Not caused by the panel; seen only after `-r` scripts that swap projects, never after opening a project from the menu or Explorer. Dismiss it before clicking through.
 - The panel stops polling while the harness runs a script (flag file `Documents\AEWorkbench\cache\HARNESS`).
 - `app.executeCommand(16)` (Undo) does nothing right after a `-r` script has replaced the project until After Effects receives a click; in normal use (user clicking in the app) it works. The tile self-test must be started after one click in After Effects.
 - `layer.canSetCollapseTransformation` must be checked; text layers refuse the switch.
+- `copyToComp` inserts above the target comp's selected layer: clear the target selection before pasting.
+- Twixtor on this PC: Twixtor Pro and Twixtor Lite (Speed % matchNames `Twixtor 45-0005`, `Twixtor 45 Lite-0005`); found by the name "Speed %" at run time for other builds.
+- Layer stretch scales in and out points around startTime.
+- Importing footage inside an undo group is fine and undoable; only importing an `.aep` project breaks the group ("Undo group mismatch").
+- AI slow motion uses rife-ncnn-vulkan (Vulkan, no Python deps) and writes ProRes 422 HQ; AE Pixel Motion scored 24.3 dB vs RIFE 36.6 dB on a withheld frame (docs/research/n-interp.md).
 - Chromium 74: a native double-click also fires two clicks, so opening the large preview is delayed 260 ms to keep double-click-to-apply from moving the grid.
 - Other quirks (copyToComp with parents, inPoint/outPoint order, Time Remap keys, shape group references): end of [research/j-host-v2.md](research/j-host-v2.md).
 

@@ -54,23 +54,38 @@
         }).sort(function (a, b) { return a.id < b.id ? 1 : -1; });
     }
     P.shelfItems = shelfItems;
+    function shelfDate(m) { var d = new Date(m.created); return isNaN(d) ? "" : d.toLocaleDateString() + " " + d.toLocaleTimeString().replace(/:\d\d(\s|$)/, "$1"); }
+    function shelfWhat(m) {
+        if (m.mode === "comps") return m.roots.length + " comp" + (m.roots.length > 1 ? "s" : "") + (m.comps.length > m.roots.length ? " (+" + (m.comps.length - m.roots.length) + " nested)" : "");
+        return m.layers.length + " layer" + (m.layers.length === 1 ? "" : "s") + (m.mode === "timeline" ? " · whole timeline of " + (m.roots[0] ? m.roots[0].name : "") : "");
+    }
     function renderShelf() {
-        var items = shelfItems(), last = P.settings.lastPaste;
+        var items = shelfItems(), last = P.settings.lastPaste, q = ($("shelf-q").value || "").toLowerCase().trim(), sort = $("shelf-sort").value;
+        var shown = items.filter(function (it) { return !q || (it.broken ? it.id : it.m.name + " " + it.m.mode + " " + it.m.roots.map(function (r) { return r.name; }).join(" ")).toLowerCase().indexOf(q) >= 0; });
+        shown.sort(function (a, b) {
+            if (a.broken || b.broken) return (a.broken ? 1 : 0) - (b.broken ? 1 : 0);
+            if (sort === "name") return a.m.name.localeCompare(b.m.name);
+            if (sort === "size") return b.m.bytes - a.m.bytes;
+            return sort === "old" ? (a.id < b.id ? -1 : 1) : (a.id < b.id ? 1 : -1); // ids start with the capture time
+        });
         $("shelf-list").innerHTML = (last ? "<div class='item'><div class='t'><b>Last paste: " + esc(last.folder) + "</b></div><div class='a'><button id='shelf-unpaste'>Remove this paste</button></div><div class='m'>Ctrl+Z cannot undo a project import in AE 2020, so use this button.</div></div>" : "") +
-            (items.length ? items.map(function (it) {
+            (shown.length ? shown.map(function (it) {
                 if (it.broken) return "<div class='item bad'><div class='t'><b>" + esc(it.id) + "</b></div><div class='m'>Package is incomplete (interrupted copy or moved files).</div><div class='a'><button data-shelf-del='" + esc(it.id) + "' class='danger'>Remove</button></div></div>";
-                var m = it.m;
-                return "<div class='item'><div class='t'><b title='" + esc(m.name) + "'>" + esc(m.name) + "</b><span class='m'>" + (m.mode === "layers" ? m.layers.length + " layers" : m.roots.length + " comp" + (m.roots.length > 1 ? "s" : "")) + "</span></div>" +
-                    "<div class='m'>" + (m.portable ? "<span class='tag'>portable</span>" : "<span class='tag'>linked media</span>") + m.comps.length + " comps · " + m.footage.length + " media · " + P.fmtBytes(m.bytes) + " · " + esc(m.snapshot || "") + "</div>" +
-                    "<div class='a'><button class='primary' data-shelf-paste='" + esc(it.id) + "' data-at='playhead'>Paste" + (m.mode === "layers" ? " at playhead" : "") + "</button>" + (m.mode === "layers" ? "<button data-shelf-paste='" + esc(it.id) + "' data-at='original'>Paste at original time</button>" : "") + "<button data-shelf-del='" + esc(it.id) + "' class='danger'>Delete</button></div></div>";
-            }).join("") : "<div class='empty'>Nothing on the shelf yet. Copy a comp or some layers to reuse them in any project.</div>");
+                var m = it.m, id = esc(it.id), btn;
+                if (m.mode === "layers") btn = "<button class='primary' data-shelf-paste='" + id + "' data-at='playhead'>Paste at playhead</button><button data-shelf-paste='" + id + "' data-at='original'>Paste at original time</button>";
+                else if (m.mode === "timeline") btn = "<button class='primary' data-shelf-paste='" + id + "' data-at='original' title='Every layer into the open comp, at its original time'>Paste into this comp</button><button data-shelf-paste='" + id + "' data-at='playhead'>At playhead</button><button data-shelf-paste='" + id + "' data-new='1' title='A new comp with the source comp’s size, frame rate and length'>Paste as new comp</button>";
+                else btn = "<button class='primary' data-shelf-paste='" + id + "' data-at='playhead'>Paste</button>";
+                return "<div class='item'><div class='t'><b title='" + esc(m.name) + "'>" + esc(m.name) + "</b><span class='m'>" + esc(shelfWhat(m)) + "</span></div>" +
+                    "<div class='m'><span class='tag'>" + esc({ comps: "comps", layers: "layers", timeline: "timeline" }[m.mode] || m.mode) + "</span>" + (m.portable ? "<span class='tag'>portable</span>" : "<span class='tag'>linked media</span>") + m.comps.length + " comps · " + m.footage.length + " media · " + P.fmtBytes(m.bytes) + " · " + esc(shelfDate(m)) + " · " + esc(m.snapshot || "") + "</div>" +
+                    "<div class='a'>" + btn + "<button data-shelf-del='" + id + "' class='danger'>Delete</button></div></div>";
+            }).join("") : "<div class='empty'>" + (items.length ? "Nothing on the shelf matches that filter." : "Nothing on the shelf yet. Copy a comp, some layers or a whole timeline to reuse them in any project.") + "</div>");
         if (last) $("shelf-unpaste").onclick = function () { P.run("shelf.removePaste", last).then(function (r) { if (r.ok) { P.settings.lastPaste = null; P.save(); renderShelf(); P.out("shelf-out", "<span class='ok'>Removed " + r.result.removedItems + " imported item(s)" + (r.result.removedLayers ? " and " + r.result.removedLayers + " layer(s)" : "") + ".</span>" + warnList("Layers left in place (moved, renamed or retimed since the paste):", r.result.leftInPlace) + warnList("Kept because your own comps use them:", r.result.keptBecauseInUse)); } }); };
     }
     P.renderShelf = renderShelf;
     function capture(mode, extra) {
         extra = extra || {};
         return P.refreshCtx().then(function () {
-            var name = extra.name || (mode === "layers" ? (P.ctx && P.ctx.layers.length ? P.ctx.layers[0].name + (P.ctx.layers.length > 1 ? " +" + (P.ctx.layers.length - 1) : "") : "layers") : (P.ctx && P.ctx.comp ? P.ctx.comp.name : "comp"));
+            var name = extra.name || (mode === "layers" ? (P.ctx && P.ctx.layers.length ? P.ctx.layers[0].name + (P.ctx.layers.length > 1 ? " +" + (P.ctx.layers.length - 1) : "") : "layers") : (P.ctx && P.ctx.comp ? P.ctx.comp.name + (mode === "timeline" ? " (timeline)" : "") : "comp"));
             var id = Date.now().toString(36) + "-" + slug(name);
             return P.host("shelf.capture", { mode: mode, dest: P.dataPath("shelf", id).replace(/\\/g, "/"), portable: extra.portable !== undefined ? extra.portable : $("shelf-portable").checked, saveFirst: extra.saveFirst !== undefined ? extra.saveFirst : $("shelf-save").checked, name: name });
         }).then(function (r) {
@@ -79,30 +94,32 @@
             renderShelf(); return r;
         });
     }
-    function paste(id, at, force) {
+    function paste(id, at, force, asNewComp) {
         var pkg = P.dataPath("shelf", id).replace(/\\/g, "/");
-        return P.host("shelf.check", { pkg: pkg }).then(function (c) {
+        return P.host("shelf.check", { pkg: pkg, asNewComp: !!asNewComp }).then(function (c) {
             if (!c.ok) { P.status(c.error, "bad"); return c; }
             var x = c.result, blocking = x.missingEffects.length || x.missingMedia.length || !x.canPaste;
             if (blocking && !force) { // decide before a misleading paste
                 P.out("shelf-out", "<div class='warn'>Before pasting “" + esc(x.name) + "”</div>" + (x.why ? "<div class='bad'>" + esc(x.why) + "</div>" : "") + warnList("Effects not installed here (those layers will show a missing-effect warning):", x.missingEffects, "bad") + warnList("Media not found (will be offline until relinked):", x.missingMedia.map(function (m) { return m.name + "  (" + m.path + ")"; }), "bad") + warnList("Different from the open comp:", x.differences) + (x.canPaste ? "<div class='row'><button id='shelf-force' class='primary'>Paste anyway</button><button id='shelf-nvm'>Cancel</button></div>" : ""));
-                if (x.canPaste) { $("shelf-force").onclick = function () { paste(id, at, true); }; $("shelf-nvm").onclick = function () { P.out("shelf-out", ""); }; }
+                if (x.canPaste) { $("shelf-force").onclick = function () { paste(id, at, true, asNewComp); }; $("shelf-nvm").onclick = function () { P.out("shelf-out", ""); }; }
                 P.status("Paste needs a decision", "warn"); return { ok: false, code: "precondition", error: "needs decision", check: x };
             }
-            return P.host("shelf.paste", { pkg: pkg, at: at || "playhead" }).then(function (r) {
+            return P.host("shelf.paste", { pkg: pkg, at: at || (x.mode === "timeline" ? "original" : "playhead"), asNewComp: !!asNewComp }).then(function (r) {
                 if (!r.ok) { P.status(r.error, "bad"); return r; }
                 var y = r.result; P.settings.lastPaste = { folderId: y.folderId, folder: y.folder, targetCompId: y.targetCompId, itemIds: y.itemIds, pastedLayerInfo: y.pastedLayerInfo }; P.save();
                 P.status("Pasted " + y.folder, "ok");
-                P.out("shelf-out", "<span class='ok'>Pasted into “" + esc(y.folder) + "”</span>" + (y.pastedLayers.length ? " · " + y.pastedLayers.length + " layers" : "") + (y.mediaRelinked ? " · " + y.mediaRelinked + " media relinked to the package" : "") + warnList("Renamed to avoid clashing with comps already here:", y.renamed.map(function (n) { return n.from + " → " + n.to; }), "ok") + warnList("Still offline:", y.missingMedia.map(function (m) { return m.name; }), "bad") + warnList("Different from the open comp (kept as authored):", x.differences) + warnList("References that could not be traced:", y.unresolved));
+                P.out("shelf-out", "<span class='ok'>Pasted into “" + esc(y.folder) + "”</span>" + (y.pastedLayers.length ? " · " + y.pastedLayers.length + " layers" : "") + (y.mediaRelinked ? " · " + y.mediaRelinked + " media relinked to the package" : "") + warnList("Renamed to avoid clashing with comps already here:", y.renamed.map(function (n) { return n.from + " → " + n.to; }), "ok") + warnList("Still offline:", y.missingMedia.map(function (m) { return m.name; }), "bad") + warnList("Different from the open comp (kept as authored):", x.differences) + warnList("References that could not be traced:", y.unresolved) + warnList("Parent layer was not copied, link dropped:", y.parentsNotCopied));
                 renderShelf(); P.refreshCtx(); return r;
             });
         });
     }
     P.panelCommands["shelf.capture"] = function (a) { return capture(a.mode || "comps", a); };
-    P.panelCommands["shelf.paste"] = function (a) { var it = shelfItems().filter(function (i) { return !i.broken && (i.id === a.item || i.m.name.toLowerCase() === String(a.item || "").toLowerCase()); })[0] || (a.item ? null : shelfItems()[0]); if (!it) return { ok: false, code: "precondition", error: "No such shelf item" }; return paste(it.id, a.at, a.force); };
+    P.panelCommands["shelf.paste"] = function (a) { var it = shelfItems().filter(function (i) { return !i.broken && (i.id === a.item || i.m.name.toLowerCase() === String(a.item || "").toLowerCase()); })[0] || (a.item ? null : shelfItems()[0]); if (!it) return { ok: false, code: "precondition", error: "No such shelf item" }; return paste(it.id, a.at, a.force, a.asNewComp); };
     P.initShelf = function () {
         on("shelf-copy-comps", function () { capture("comps"); });
         on("shelf-copy-layers", function () { capture("layers"); });
+        on("shelf-copy-timeline", function () { capture("timeline"); });
+        $("shelf-q").addEventListener("input", renderShelf); $("shelf-sort").addEventListener("change", renderShelf);
         on("dup-indep", function () {
             P.host("dup.plan", {}).then(function (pl) {
                 if (!pl.ok) { P.status(pl.error + (pl.hint ? " — " + pl.hint : ""), "warn"); return; }
@@ -114,7 +131,7 @@
         });
         $("shelf-list").addEventListener("click", function (e) {
             var b = e.target; if (b.tagName !== "BUTTON") return;
-            if (b.getAttribute("data-shelf-paste")) paste(b.getAttribute("data-shelf-paste"), b.getAttribute("data-at"));
+            if (b.getAttribute("data-shelf-paste")) paste(b.getAttribute("data-shelf-paste"), b.getAttribute("data-at"), false, !!b.getAttribute("data-new"));
             if (b.getAttribute("data-shelf-del")) {
                 if (b.textContent !== "Really delete?") { b.textContent = "Really delete?"; return; }
                 var d = P.dataPath("shelf", b.getAttribute("data-shelf-del"));
