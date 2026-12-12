@@ -1,0 +1,847 @@
+{
+ "version": 1,
+ "note": "Original gradient presets. rgb is 0..1, hex is sRGB. angle in degrees, CSS convention (0 = to top, 90 = to right) for linear; radial goes from the centre outwards. gradient.apply drives Gradient Ramp, which has two colours: check how the host treats the middle stop of three-stop gradients.",
+ "gradients": [
+  {
+   "id": "sunset-ember",
+   "name": "Sunset ember",
+   "type": "linear",
+   "angle": 135,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#ff5f6d",
+     "rgb": [
+      1,
+      0.3725,
+      0.4275
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#ffc371",
+     "rgb": [
+      1,
+      0.7647,
+      0.4431
+     ]
+    }
+   ],
+   "tags": [
+    "warm"
+   ]
+  },
+  {
+   "id": "electric-violet",
+   "name": "Electric violet",
+   "type": "linear",
+   "angle": 135,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#4f00bc",
+     "rgb": [
+      0.3098,
+      0,
+      0.7373
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#29abe2",
+     "rgb": [
+      0.1608,
+      0.6706,
+      0.8863
+     ]
+    }
+   ],
+   "tags": [
+    "cool",
+    "gaming"
+   ]
+  },
+  {
+   "id": "mint-lagoon",
+   "name": "Mint lagoon",
+   "type": "linear",
+   "angle": 120,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#0fd8a5",
+     "rgb": [
+      0.0588,
+      0.8471,
+      0.6471
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#0b6e8f",
+     "rgb": [
+      0.0431,
+      0.4314,
+      0.5608
+     ]
+    }
+   ],
+   "tags": [
+    "cool"
+   ]
+  },
+  {
+   "id": "peach-cream",
+   "name": "Peach cream",
+   "type": "linear",
+   "angle": 90,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#ffd3a5",
+     "rgb": [
+      1,
+      0.8275,
+      0.6471
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#fd6585",
+     "rgb": [
+      0.9922,
+      0.3961,
+      0.5216
+     ]
+    }
+   ],
+   "tags": [
+    "warm",
+    "soft"
+   ]
+  },
+  {
+   "id": "night-drive",
+   "name": "Night drive",
+   "type": "linear",
+   "angle": 160,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#0f0c29",
+     "rgb": [
+      0.0588,
+      0.0471,
+      0.1608
+     ]
+    },
+    {
+     "pos": 0.5,
+     "hex": "#302b63",
+     "rgb": [
+      0.1882,
+      0.1686,
+      0.3882
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#24243e",
+     "rgb": [
+      0.1412,
+      0.1412,
+      0.2431
+     ]
+    }
+   ],
+   "tags": [
+    "dark"
+   ]
+  },
+  {
+   "id": "neon-arcade",
+   "name": "Neon arcade",
+   "type": "linear",
+   "angle": 90,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#ff00cc",
+     "rgb": [
+      1,
+      0,
+      0.8
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#3333ff",
+     "rgb": [
+      0.2,
+      0.2,
+      1
+     ]
+    }
+   ],
+   "tags": [
+    "gaming",
+    "neon"
+   ]
+  },
+  {
+   "id": "acid-lime",
+   "name": "Acid lime",
+   "type": "linear",
+   "angle": 135,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#d4fc79",
+     "rgb": [
+      0.8314,
+      0.9882,
+      0.4745
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#96e6a1",
+     "rgb": [
+      0.5882,
+      0.902,
+      0.6314
+     ]
+    }
+   ],
+   "tags": [
+    "fresh"
+   ]
+  },
+  {
+   "id": "ocean-depth",
+   "name": "Ocean depth",
+   "type": "linear",
+   "angle": 180,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#2e9bd6",
+     "rgb": [
+      0.1804,
+      0.6078,
+      0.8392
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#0a2a5e",
+     "rgb": [
+      0.0392,
+      0.1647,
+      0.3686
+     ]
+    }
+   ],
+   "tags": [
+    "cool"
+   ]
+  },
+  {
+   "id": "fire-rush",
+   "name": "Fire rush",
+   "type": "linear",
+   "angle": 0,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#f12711",
+     "rgb": [
+      0.9451,
+      0.1529,
+      0.0667
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#f5af19",
+     "rgb": [
+      0.9608,
+      0.6863,
+      0.098
+     ]
+    }
+   ],
+   "tags": [
+    "warm",
+    "impact"
+   ]
+  },
+  {
+   "id": "sakura",
+   "name": "Sakura",
+   "type": "linear",
+   "angle": 135,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#fbc2eb",
+     "rgb": [
+      0.9843,
+      0.7608,
+      0.9216
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#a6c1ee",
+     "rgb": [
+      0.651,
+      0.7569,
+      0.9333
+     ]
+    }
+   ],
+   "tags": [
+    "anime",
+    "soft"
+   ]
+  },
+  {
+   "id": "cyber-teal",
+   "name": "Cyber teal",
+   "type": "linear",
+   "angle": 135,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#00f5d4",
+     "rgb": [
+      0,
+      0.9608,
+      0.8314
+     ]
+    },
+    {
+     "pos": 0.5,
+     "hex": "#00bbf9",
+     "rgb": [
+      0,
+      0.7333,
+      0.9765
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#9b5de5",
+     "rgb": [
+      0.6078,
+      0.3647,
+      0.898
+     ]
+    }
+   ],
+   "tags": [
+    "gaming",
+    "neon"
+   ]
+  },
+  {
+   "id": "royal-gold",
+   "name": "Royal gold",
+   "type": "linear",
+   "angle": 135,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#3a1c71",
+     "rgb": [
+      0.2275,
+      0.1098,
+      0.4431
+     ]
+    },
+    {
+     "pos": 0.5,
+     "hex": "#d76d77",
+     "rgb": [
+      0.8431,
+      0.4275,
+      0.4667
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#ffaf7b",
+     "rgb": [
+      1,
+      0.6863,
+      0.4824
+     ]
+    }
+   ],
+   "tags": [
+    "warm"
+   ]
+  },
+  {
+   "id": "aurora",
+   "name": "Aurora",
+   "type": "linear",
+   "angle": 45,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#00c9a7",
+     "rgb": [
+      0,
+      0.7882,
+      0.6549
+     ]
+    },
+    {
+     "pos": 0.5,
+     "hex": "#845ec2",
+     "rgb": [
+      0.5176,
+      0.3686,
+      0.7608
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#ff6f91",
+     "rgb": [
+      1,
+      0.4353,
+      0.5686
+     ]
+    }
+   ],
+   "tags": [
+    "neon"
+   ]
+  },
+  {
+   "id": "steel-blue",
+   "name": "Steel blue",
+   "type": "linear",
+   "angle": 180,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#bdc3c7",
+     "rgb": [
+      0.7412,
+      0.7647,
+      0.7804
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#2c3e50",
+     "rgb": [
+      0.1725,
+      0.2431,
+      0.3137
+     ]
+    }
+   ],
+   "tags": [
+    "neutral",
+    "explainer"
+   ]
+  },
+  {
+   "id": "charcoal-fade",
+   "name": "Charcoal fade",
+   "type": "linear",
+   "angle": 180,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#434343",
+     "rgb": [
+      0.2627,
+      0.2627,
+      0.2627
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#000000",
+     "rgb": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "tags": [
+    "dark",
+    "neutral"
+   ]
+  },
+  {
+   "id": "paper-warm",
+   "name": "Warm paper",
+   "type": "linear",
+   "angle": 180,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#fdfbfb",
+     "rgb": [
+      0.9922,
+      0.9843,
+      0.9843
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#ebedee",
+     "rgb": [
+      0.9216,
+      0.9294,
+      0.9333
+     ]
+    }
+   ],
+   "tags": [
+    "light",
+    "explainer"
+   ]
+  },
+  {
+   "id": "spotlight",
+   "name": "Spotlight",
+   "type": "radial",
+   "angle": 0,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#ffffff",
+     "rgb": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#7a7a7a",
+     "rgb": [
+      0.4784,
+      0.4784,
+      0.4784
+     ]
+    }
+   ],
+   "tags": [
+    "light",
+    "focus"
+   ]
+  },
+  {
+   "id": "vignette-dark",
+   "name": "Dark vignette",
+   "type": "radial",
+   "angle": 0,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#2b2b2b",
+     "rgb": [
+      0.1686,
+      0.1686,
+      0.1686
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#000000",
+     "rgb": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "tags": [
+    "dark",
+    "focus"
+   ]
+  },
+  {
+   "id": "sun-core",
+   "name": "Sun core",
+   "type": "radial",
+   "angle": 0,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#fff6b7",
+     "rgb": [
+      1,
+      0.9647,
+      0.7176
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#f6416c",
+     "rgb": [
+      0.9647,
+      0.2549,
+      0.4235
+     ]
+    }
+   ],
+   "tags": [
+    "warm",
+    "impact"
+   ]
+  },
+  {
+   "id": "plasma-orb",
+   "name": "Plasma orb",
+   "type": "radial",
+   "angle": 0,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#f9f871",
+     "rgb": [
+      0.9765,
+      0.9725,
+      0.4431
+     ]
+    },
+    {
+     "pos": 0.5,
+     "hex": "#ff6f91",
+     "rgb": [
+      1,
+      0.4353,
+      0.5686
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#4b2c80",
+     "rgb": [
+      0.2941,
+      0.1725,
+      0.502
+     ]
+    }
+   ],
+   "tags": [
+    "neon",
+    "impact"
+   ]
+  },
+  {
+   "id": "ice-glow",
+   "name": "Ice glow",
+   "type": "radial",
+   "angle": 0,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#e0f7ff",
+     "rgb": [
+      0.8784,
+      0.9686,
+      1
+     ]
+    },
+    {
+     "pos": 0.5,
+     "hex": "#5ac8fa",
+     "rgb": [
+      0.3529,
+      0.7843,
+      0.9804
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#0a3d62",
+     "rgb": [
+      0.0392,
+      0.2392,
+      0.3843
+     ]
+    }
+   ],
+   "tags": [
+    "cool"
+   ]
+  },
+  {
+   "id": "toxic-core",
+   "name": "Toxic core",
+   "type": "radial",
+   "angle": 0,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#ccff00",
+     "rgb": [
+      0.8,
+      1,
+      0
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#1b5e20",
+     "rgb": [
+      0.1059,
+      0.3686,
+      0.1255
+     ]
+    }
+   ],
+   "tags": [
+    "gaming"
+   ]
+  },
+  {
+   "id": "dusk-sky",
+   "name": "Dusk sky",
+   "type": "linear",
+   "angle": 180,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#355c7d",
+     "rgb": [
+      0.2078,
+      0.3608,
+      0.4902
+     ]
+    },
+    {
+     "pos": 0.5,
+     "hex": "#6c5b7b",
+     "rgb": [
+      0.4235,
+      0.3569,
+      0.4824
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#c06c84",
+     "rgb": [
+      0.7529,
+      0.4235,
+      0.5176
+     ]
+    }
+   ],
+   "tags": [
+    "soft"
+   ]
+  },
+  {
+   "id": "lava-lamp",
+   "name": "Lava lamp",
+   "type": "linear",
+   "angle": 45,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#ff512f",
+     "rgb": [
+      1,
+      0.3176,
+      0.1843
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#dd2476",
+     "rgb": [
+      0.8667,
+      0.1412,
+      0.4627
+     ]
+    }
+   ],
+   "tags": [
+    "warm",
+    "neon"
+   ]
+  },
+  {
+   "id": "forest-mist",
+   "name": "Forest mist",
+   "type": "linear",
+   "angle": 160,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#5a7d5a",
+     "rgb": [
+      0.3529,
+      0.4902,
+      0.3529
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#c2d6b0",
+     "rgb": [
+      0.7608,
+      0.8392,
+      0.6902
+     ]
+    }
+   ],
+   "tags": [
+    "natural"
+   ]
+  },
+  {
+   "id": "anime-sky",
+   "name": "Anime sky",
+   "type": "linear",
+   "angle": 180,
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#3a7bd5",
+     "rgb": [
+      0.2275,
+      0.4824,
+      0.8353
+     ]
+    },
+    {
+     "pos": 0.5,
+     "hex": "#a8e0ff",
+     "rgb": [
+      0.6588,
+      0.8784,
+      1
+     ]
+    },
+    {
+     "pos": 1,
+     "hex": "#fff1d6",
+     "rgb": [
+      1,
+      0.9451,
+      0.8392
+     ]
+    }
+   ],
+   "tags": [
+    "anime",
+    "light"
+   ]
+  }
+ ]
+}

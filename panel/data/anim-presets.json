@@ -1,0 +1,4555 @@
+{
+ "version": 1,
+ "note": "Original presets written for AE Workbench. Format: docs/SPEC-V2.md section 3; engine and approximations: docs/research/k-presets-engine.md. Times t are 0..1 of durationFrames (30 fps authoring).",
+ "presets": [
+  {
+   "id": "fade-in",
+   "name": "Fade in",
+   "group": "in",
+   "tags": [
+    "opacity",
+    "subtle"
+   ],
+   "durationFrames": 10,
+   "hint": "Plain opacity fade for anything that should simply appear.",
+   "tracks": [
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pop-in",
+   "name": "Pop in",
+   "group": "in",
+   "tags": [
+    "scale",
+    "bouncy"
+   ],
+   "durationFrames": 12,
+   "hint": "Grows from nothing past full size and settles: the classic sticker pop.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.7,
+       "v": 1.12
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.2,
+       0.8,
+       0.3,
+       1
+      ],
+      [
+       0.4,
+       0,
+       0.6,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.35,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.2,
+       0.6,
+       0.4,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-in-left",
+   "name": "Slide in from left",
+   "group": "in",
+   "tags": [
+    "position",
+    "slide"
+   ],
+   "durationFrames": 14,
+   "hint": "Enters from the left by half its width with a long ease-out.",
+   "tracks": [
+    {
+     "prop": "position",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        -0.5,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        0,
+        0
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.16,
+       1,
+       0.3,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.35,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-in-right",
+   "name": "Slide in from right",
+   "group": "in",
+   "tags": [
+    "position",
+    "slide"
+   ],
+   "durationFrames": 14,
+   "hint": "Enters from the right by half its width with a long ease-out.",
+   "tracks": [
+    {
+     "prop": "position",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        0.5,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        0,
+        0
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.16,
+       1,
+       0.3,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.35,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-in-up",
+   "name": "Slide up into place",
+   "group": "in",
+   "tags": [
+    "position",
+    "slide"
+   ],
+   "durationFrames": 14,
+   "hint": "Comes up from below by half its height.",
+   "tracks": [
+    {
+     "prop": "position",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        0,
+        0.5
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        0,
+        0
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.16,
+       1,
+       0.3,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.35,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-in-down",
+   "name": "Slide down into place",
+   "group": "in",
+   "tags": [
+    "position",
+    "slide"
+   ],
+   "durationFrames": 14,
+   "hint": "Comes down from above by half its height.",
+   "tracks": [
+    {
+     "prop": "position",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        0,
+        -0.5
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        0,
+        0
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.16,
+       1,
+       0.3,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.35,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-overshoot",
+   "name": "Slide in with overshoot",
+   "group": "in",
+   "tags": [
+    "position",
+    "bouncy",
+    "slide"
+   ],
+   "durationFrames": 18,
+   "hint": "Slides in from the left, runs a little past its mark and settles back.",
+   "tracks": [
+    {
+     "prop": "position",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        -0.6,
+        0
+       ]
+      },
+      {
+       "t": 0.6,
+       "v": [
+        0.05,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        0,
+        0
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.2,
+       0.6,
+       0.35,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.3,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drop-bounce",
+   "name": "Drop and bounce",
+   "group": "in",
+   "tags": [
+    "position",
+    "bouncy",
+    "gravity"
+   ],
+   "durationFrames": 26,
+   "hint": "Falls in from above and bounces twice on its resting place.",
+   "tracks": [
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": -1.2
+      },
+      {
+       "t": 0.42,
+       "v": 0
+      },
+      {
+       "t": 0.6,
+       "v": -0.14
+      },
+      {
+       "t": 0.76,
+       "v": 0
+      },
+      {
+       "t": 0.88,
+       "v": -0.04
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.55,
+       0,
+       0.95,
+       0.5
+      ],
+      [
+       0.05,
+       0.5,
+       0.45,
+       1
+      ],
+      [
+       0.55,
+       0,
+       0.95,
+       0.5
+      ],
+      [
+       0.05,
+       0.5,
+       0.45,
+       1
+      ],
+      [
+       0.55,
+       0,
+       0.95,
+       0.5
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.15,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zoom-in",
+   "name": "Zoom in",
+   "group": "in",
+   "tags": [
+    "scale",
+    "camera"
+   ],
+   "durationFrames": 14,
+   "hint": "Starts large and transparent and shrinks onto its mark.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1.6
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.16,
+       1,
+       0.3,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.5,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zoom-out-settle",
+   "name": "Zoom settle",
+   "group": "in",
+   "tags": [
+    "scale",
+    "bouncy"
+   ],
+   "durationFrames": 18,
+   "hint": "Starts slightly too big, dips under full size and settles.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1.35
+      },
+      {
+       "t": 0.6,
+       "v": 0.97
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.75,
+       0.35,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.4,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spin-in",
+   "name": "Spin in",
+   "group": "in",
+   "tags": [
+    "rotation",
+    "scale"
+   ],
+   "durationFrames": 16,
+   "hint": "Turns half a revolution while growing from nothing.",
+   "tracks": [
+    {
+     "prop": "rotation",
+     "keys": [
+      {
+       "t": 0,
+       "v": -180
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.16,
+       1,
+       0.3,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.16,
+       1,
+       0.3,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.3,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flip-in-x",
+   "name": "Flip in",
+   "group": "in",
+   "tags": [
+    "scale",
+    "flip"
+   ],
+   "durationFrames": 14,
+   "hint": "Opens from a vertical sliver like a card turning to face you.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        0,
+        1
+       ]
+      },
+      {
+       "t": 0.7,
+       "v": [
+        1.08,
+        1
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        1,
+        1
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.2,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blur-in",
+   "name": "Blur in",
+   "group": "in",
+   "tags": [
+    "blur",
+    "soft"
+   ],
+   "durationFrames": 16,
+   "hint": "Comes into focus from a soft blur while easing down from slightly larger.",
+   "tracks": [
+    {
+     "prop": "blur",
+     "keys": [
+      {
+       "t": 0,
+       "v": 40
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.75,
+       0.35,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1.08
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.75,
+       0.35,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.5,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rise-fade",
+   "name": "Rise and fade in",
+   "group": "in",
+   "tags": [
+    "position",
+    "subtle"
+   ],
+   "durationFrames": 16,
+   "hint": "A short rise from below with a fade: calm, readable, good for captions.",
+   "tracks": [
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0.25
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.6,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stretch-in",
+   "name": "Stretch in",
+   "group": "in",
+   "tags": [
+    "scale",
+    "cartoon"
+   ],
+   "durationFrames": 16,
+   "hint": "Arrives squashed wide, overshoots tall and settles: cartoon squash and stretch.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        1.6,
+        0.2
+       ]
+      },
+      {
+       "t": 0.45,
+       "v": [
+        0.85,
+        1.2
+       ]
+      },
+      {
+       "t": 0.75,
+       "v": [
+        1.05,
+        0.96
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        1,
+        1
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.25,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whip-in",
+   "name": "Whip in",
+   "group": "in",
+   "tags": [
+    "position",
+    "blur",
+    "fast"
+   ],
+   "durationFrames": 9,
+   "hint": "A fast whip from the left with motion-blur feel.",
+   "tracks": [
+    {
+     "prop": "x",
+     "keys": [
+      {
+       "t": 0,
+       "v": -1.5
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.1,
+       0.9,
+       0.2,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "blur",
+     "keys": [
+      {
+       "t": 0,
+       "v": 60
+      },
+      {
+       "t": 0.8,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.1,
+       0.8,
+       0.3,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.3,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "swing-in",
+   "name": "Swing in",
+   "group": "in",
+   "tags": [
+    "rotation",
+    "bouncy"
+   ],
+   "durationFrames": 22,
+   "hint": "Swings in from a tilt and rocks back to level, decaying.",
+   "tracks": [
+    {
+     "prop": "rotation",
+     "keys": [
+      {
+       "t": 0,
+       "v": -60
+      },
+      {
+       "t": 0.45,
+       "v": 12
+      },
+      {
+       "t": 0.7,
+       "v": -5
+      },
+      {
+       "t": 0.87,
+       "v": 2
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.3,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elastic-scale",
+   "name": "Elastic pop",
+   "group": "in",
+   "tags": [
+    "scale",
+    "bouncy",
+    "elastic"
+   ],
+   "durationFrames": 24,
+   "hint": "Springs from nothing with three decaying wobbles.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.35,
+       "v": 1.25
+      },
+      {
+       "t": 0.55,
+       "v": 0.9
+      },
+      {
+       "t": 0.72,
+       "v": 1.05
+      },
+      {
+       "t": 0.87,
+       "v": 0.98
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.2,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "soft-scale",
+   "name": "Soft scale in",
+   "group": "in",
+   "tags": [
+    "scale",
+    "subtle"
+   ],
+   "durationFrames": 14,
+   "hint": "Grows from 85 % with a fade. Quiet and elegant.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0.85
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.6,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pop-up",
+   "name": "Pop up from below",
+   "group": "in",
+   "tags": [
+    "position",
+    "scale",
+    "bouncy"
+   ],
+   "durationFrames": 16,
+   "hint": "Jumps up from below, slightly past its mark, while growing.",
+   "tracks": [
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0.6
+      },
+      {
+       "t": 0.65,
+       "v": -0.05
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0.8
+      },
+      {
+       "t": 0.65,
+       "v": 1.04
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.3,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tilt-in",
+   "name": "Tilt in",
+   "group": "in",
+   "tags": [
+    "rotation",
+    "position"
+   ],
+   "durationFrames": 15,
+   "hint": "Rises from below while rotating level from a slight tilt.",
+   "tracks": [
+    {
+     "prop": "rotation",
+     "keys": [
+      {
+       "t": 0,
+       "v": 12
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0.2
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.5,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grow-up",
+   "name": "Grow up",
+   "group": "in",
+   "tags": [
+    "scale",
+    "bar"
+   ],
+   "durationFrames": 14,
+   "hint": "Grows vertically from a flat line: for bars, columns and underlines.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        1,
+        0
+       ]
+      },
+      {
+       "t": 0.75,
+       "v": [
+        1,
+        1.06
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        1,
+        1
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slam-in",
+   "name": "Slam in",
+   "group": "in",
+   "tags": [
+    "scale",
+    "impact"
+   ],
+   "durationFrames": 10,
+   "hint": "Drops from twice the size onto its mark with a hard landing.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 2.2
+      },
+      {
+       "t": 0.7,
+       "v": 0.94
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.4,
+       0,
+       0.7,
+       0.4
+      ],
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.3,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fade-out",
+   "name": "Fade out",
+   "group": "out",
+   "tags": [
+    "opacity",
+    "subtle"
+   ],
+   "durationFrames": 10,
+   "hint": "Plain opacity fade to nothing.",
+   "tracks": [
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pop-out",
+   "name": "Pop out",
+   "group": "out",
+   "tags": [
+    "scale",
+    "bouncy"
+   ],
+   "durationFrames": 12,
+   "hint": "Swells slightly, then shrinks to nothing.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 0.3,
+       "v": 1.1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.5,
+       0,
+       0.8,
+       0.2
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.65,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-out-left",
+   "name": "Slide out to left",
+   "group": "out",
+   "tags": [
+    "position",
+    "slide"
+   ],
+   "durationFrames": 12,
+   "hint": "Leaves to the left by half its width, accelerating.",
+   "tracks": [
+    {
+     "prop": "position",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        -0.5,
+        0
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.5,
+       0,
+       0.75,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.5,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-out-right",
+   "name": "Slide out to right",
+   "group": "out",
+   "tags": [
+    "position",
+    "slide"
+   ],
+   "durationFrames": 12,
+   "hint": "Leaves to the right by half its width, accelerating.",
+   "tracks": [
+    {
+     "prop": "position",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        0.5,
+        0
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.5,
+       0,
+       0.75,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.5,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-out-up",
+   "name": "Slide out upwards",
+   "group": "out",
+   "tags": [
+    "position",
+    "slide"
+   ],
+   "durationFrames": 12,
+   "hint": "Leaves upwards by half its height.",
+   "tracks": [
+    {
+     "prop": "position",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        0,
+        -0.5
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.5,
+       0,
+       0.75,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.5,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-out-down",
+   "name": "Slide out downwards",
+   "group": "out",
+   "tags": [
+    "position",
+    "slide"
+   ],
+   "durationFrames": 12,
+   "hint": "Leaves downwards by half its height.",
+   "tracks": [
+    {
+     "prop": "position",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        0,
+        0.5
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.5,
+       0,
+       0.75,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.5,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zoom-out",
+   "name": "Zoom away",
+   "group": "out",
+   "tags": [
+    "scale",
+    "camera"
+   ],
+   "durationFrames": 12,
+   "hint": "Shrinks to 60 % while fading.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0.6
+      }
+     ],
+     "ease": [
+      [
+       0.5,
+       0,
+       0.75,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.3,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blow-out",
+   "name": "Blow out",
+   "group": "out",
+   "tags": [
+    "scale",
+    "camera"
+   ],
+   "durationFrames": 12,
+   "hint": "Grows towards the camera and fades: an exit through the lens.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 1.6
+      }
+     ],
+     "ease": [
+      [
+       0.4,
+       0,
+       0.7,
+       0.4
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.25,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spin-out",
+   "name": "Spin out",
+   "group": "out",
+   "tags": [
+    "rotation",
+    "scale"
+   ],
+   "durationFrames": 14,
+   "hint": "Turns half a revolution while shrinking away.",
+   "tracks": [
+    {
+     "prop": "rotation",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 1,
+       "v": 180
+      }
+     ],
+     "ease": [
+      [
+       0.5,
+       0,
+       0.75,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.5,
+       0,
+       0.75,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.6,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flip-out-x",
+   "name": "Flip out",
+   "group": "out",
+   "tags": [
+    "scale",
+    "flip"
+   ],
+   "durationFrames": 12,
+   "hint": "Closes to a vertical sliver like a card turning away.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        1,
+        1
+       ]
+      },
+      {
+       "t": 0.25,
+       "v": [
+        1.06,
+        1
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        0,
+        1
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.5,
+       0,
+       0.75,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.8,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blur-out",
+   "name": "Blur out",
+   "group": "out",
+   "tags": [
+    "blur",
+    "soft"
+   ],
+   "durationFrames": 14,
+   "hint": "Dissolves into a soft blur while growing slightly.",
+   "tracks": [
+    {
+     "prop": "blur",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 1,
+       "v": 40
+      }
+     ],
+     "ease": [
+      [
+       0.4,
+       0,
+       0.7,
+       0.4
+      ]
+     ]
+    },
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 1.08
+      }
+     ],
+     "ease": [
+      [
+       0.4,
+       0,
+       0.7,
+       0.4
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.4,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sink-fade",
+   "name": "Sink and fade",
+   "group": "out",
+   "tags": [
+    "position",
+    "subtle"
+   ],
+   "durationFrames": 14,
+   "hint": "Sinks a little and fades. The calm counterpart of Rise and fade in.",
+   "tracks": [
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 1,
+       "v": 0.25
+      }
+     ],
+     "ease": [
+      [
+       0.4,
+       0,
+       0.7,
+       0.4
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.3,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shrink-out",
+   "name": "Shrink out",
+   "group": "out",
+   "tags": [
+    "scale"
+   ],
+   "durationFrames": 10,
+   "hint": "Shrinks to nothing, accelerating.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.5,
+       0,
+       0.75,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whip-out",
+   "name": "Whip out",
+   "group": "out",
+   "tags": [
+    "position",
+    "blur",
+    "fast"
+   ],
+   "durationFrames": 8,
+   "hint": "A fast whip off to the right with motion-blur feel.",
+   "tracks": [
+    {
+     "prop": "x",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 1,
+       "v": 1.5
+      }
+     ],
+     "ease": [
+      [
+       0.8,
+       0,
+       0.9,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "blur",
+     "keys": [
+      {
+       "t": 0.2,
+       "v": 0
+      },
+      {
+       "t": 1,
+       "v": 60
+      }
+     ],
+     "ease": [
+      [
+       0.4,
+       0,
+       0.7,
+       0.4
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.7,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drop-out",
+   "name": "Fall away",
+   "group": "out",
+   "tags": [
+    "position",
+    "gravity"
+   ],
+   "durationFrames": 14,
+   "hint": "Hops up a touch, then falls out of frame under gravity.",
+   "tracks": [
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.25,
+       "v": -0.12
+      },
+      {
+       "t": 1,
+       "v": 1.4
+      }
+     ],
+     "ease": [
+      [
+       0.2,
+       0.6,
+       0.4,
+       1
+      ],
+      [
+       0.55,
+       0,
+       0.95,
+       0.5
+      ]
+     ]
+    },
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0.7,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.25,
+       0.1,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "squash-out",
+   "name": "Squash out",
+   "group": "out",
+   "tags": [
+    "scale",
+    "cartoon"
+   ],
+   "durationFrames": 12,
+   "hint": "Stretches tall, then squashes flat and vanishes.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        1,
+        1
+       ]
+      },
+      {
+       "t": 0.35,
+       "v": [
+        0.85,
+        1.15
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        1.4,
+        0
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.5,
+       0,
+       0.75,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulse",
+   "name": "Pulse",
+   "group": "emphasis",
+   "tags": [
+    "scale",
+    "subtle"
+   ],
+   "durationFrames": 14,
+   "hint": "One soft swell to 108 % and back.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 0.5,
+       "v": 1.08
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "punch-zoom",
+   "name": "Punch zoom",
+   "group": "emphasis",
+   "tags": [
+    "scale",
+    "impact"
+   ],
+   "durationFrames": 10,
+   "hint": "A hard punch to 118 % that eases back: put it on a beat.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 0.25,
+       "v": 1.18
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.2,
+       0.8,
+       0.3,
+       1
+      ],
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shake-x",
+   "name": "Shake sideways",
+   "group": "emphasis",
+   "tags": [
+    "position",
+    "shake"
+   ],
+   "durationFrames": 14,
+   "hint": "A quick decaying side-to-side shake: denial, error, impact.",
+   "tracks": [
+    {
+     "prop": "x",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.12,
+       "v": -0.06
+      },
+      {
+       "t": 0.28,
+       "v": 0.05
+      },
+      {
+       "t": 0.44,
+       "v": -0.04
+      },
+      {
+       "t": 0.6,
+       "v": 0.03
+      },
+      {
+       "t": 0.76,
+       "v": -0.015
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shake-y",
+   "name": "Shake vertical",
+   "group": "emphasis",
+   "tags": [
+    "position",
+    "shake"
+   ],
+   "durationFrames": 14,
+   "hint": "A quick decaying up-and-down shake: a rumble.",
+   "tracks": [
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.12,
+       "v": -0.06
+      },
+      {
+       "t": 0.28,
+       "v": 0.05
+      },
+      {
+       "t": 0.44,
+       "v": -0.04
+      },
+      {
+       "t": 0.6,
+       "v": 0.03
+      },
+      {
+       "t": 0.76,
+       "v": -0.015
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nod",
+   "name": "Nod",
+   "group": "emphasis",
+   "tags": [
+    "position",
+    "rotation"
+   ],
+   "durationFrames": 16,
+   "hint": "Dips down with a slight tilt and comes back: a yes.",
+   "tracks": [
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.35,
+       "v": 0.06
+      },
+      {
+       "t": 0.7,
+       "v": -0.015
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "rotation",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.35,
+       "v": 3
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wobble",
+   "name": "Wobble",
+   "group": "emphasis",
+   "tags": [
+    "rotation",
+    "bouncy"
+   ],
+   "durationFrames": 20,
+   "hint": "Rocks left and right with decaying swings.",
+   "tracks": [
+    {
+     "prop": "rotation",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.15,
+       "v": -8
+      },
+      {
+       "t": 0.35,
+       "v": 6
+      },
+      {
+       "t": 0.55,
+       "v": -4
+      },
+      {
+       "t": 0.75,
+       "v": 2
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heartbeat",
+   "name": "Heartbeat",
+   "group": "emphasis",
+   "tags": [
+    "scale",
+    "rhythm"
+   ],
+   "durationFrames": 24,
+   "hint": "Two beats, strong then weaker, like a heart.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 0.14,
+       "v": 1.14
+      },
+      {
+       "t": 0.3,
+       "v": 1
+      },
+      {
+       "t": 0.44,
+       "v": 1.09
+      },
+      {
+       "t": 0.62,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jello",
+   "name": "Jello",
+   "group": "emphasis",
+   "tags": [
+    "scale",
+    "cartoon",
+    "bouncy"
+   ],
+   "durationFrames": 22,
+   "hint": "Squashes and stretches back and forth like jelly.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        1,
+        1
+       ]
+      },
+      {
+       "t": 0.2,
+       "v": [
+        1.25,
+        0.75
+       ]
+      },
+      {
+       "t": 0.4,
+       "v": [
+        0.8,
+        1.2
+       ]
+      },
+      {
+       "t": 0.6,
+       "v": [
+        1.12,
+        0.9
+       ]
+      },
+      {
+       "t": 0.8,
+       "v": [
+        0.96,
+        1.04
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        1,
+        1
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flash",
+   "name": "Flash",
+   "group": "emphasis",
+   "tags": [
+    "opacity",
+    "blink"
+   ],
+   "durationFrames": 16,
+   "hint": "Blinks twice by dropping opacity: draws the eye without moving.",
+   "tracks": [
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 0.2,
+       "v": 0.15
+      },
+      {
+       "t": 0.45,
+       "v": 1
+      },
+      {
+       "t": 0.65,
+       "v": 0.15
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tilt",
+   "name": "Tilt",
+   "group": "emphasis",
+   "tags": [
+    "rotation",
+    "subtle"
+   ],
+   "durationFrames": 14,
+   "hint": "Leans 8 degrees and comes back.",
+   "tracks": [
+    {
+     "prop": "rotation",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.4,
+       "v": -8
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bounce-in-place",
+   "name": "Bounce in place",
+   "group": "emphasis",
+   "tags": [
+    "position",
+    "gravity",
+    "bouncy"
+   ],
+   "durationFrames": 22,
+   "hint": "Hops up and lands with a small second hop.",
+   "tracks": [
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.3,
+       "v": -0.25
+      },
+      {
+       "t": 0.6,
+       "v": 0
+      },
+      {
+       "t": 0.78,
+       "v": -0.07
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.05,
+       0.5,
+       0.45,
+       1
+      ],
+      [
+       0.55,
+       0,
+       0.95,
+       0.5
+      ],
+      [
+       0.05,
+       0.5,
+       0.45,
+       1
+      ],
+      [
+       0.55,
+       0,
+       0.95,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "breathe",
+   "name": "Breathe",
+   "group": "emphasis",
+   "tags": [
+    "scale",
+    "subtle",
+    "slow"
+   ],
+   "durationFrames": 40,
+   "hint": "A slow 4 % swell and release, like a breath.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 0.5,
+       "v": 1.04
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pop-accent",
+   "name": "Pop accent",
+   "group": "emphasis",
+   "tags": [
+    "scale",
+    "bouncy"
+   ],
+   "durationFrames": 12,
+   "hint": "A quick springy pop: up, a dip under, back.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 0.3,
+       "v": 1.25
+      },
+      {
+       "t": 0.65,
+       "v": 0.95
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.22,
+       1,
+       0.36,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snap-rotate",
+   "name": "Snap rotate",
+   "group": "emphasis",
+   "tags": [
+    "rotation",
+    "fast"
+   ],
+   "durationFrames": 14,
+   "hint": "A full turn that starts lazy and snaps home.",
+   "tracks": [
+    {
+     "prop": "rotation",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 1,
+       "v": 360
+      }
+     ],
+     "ease": [
+      [
+       0.2,
+       0,
+       0.25,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rubber-band",
+   "name": "Rubber band",
+   "group": "emphasis",
+   "tags": [
+    "scale",
+    "cartoon"
+   ],
+   "durationFrames": 18,
+   "hint": "Stretches wide, snaps tall, settles.",
+   "tracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        1,
+        1
+       ]
+      },
+      {
+       "t": 0.3,
+       "v": [
+        1.25,
+        0.8
+       ]
+      },
+      {
+       "t": 0.5,
+       "v": [
+        0.85,
+        1.15
+       ]
+      },
+      {
+       "t": 0.7,
+       "v": [
+        1.06,
+        0.95
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        1,
+        1
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ],
+      [
+       0.45,
+       0,
+       0.55,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "float",
+   "name": "Float",
+   "group": "loop",
+   "tags": [
+    "position",
+    "gentle"
+   ],
+   "durationFrames": 60,
+   "hint": "Drifts up and down by 6 % of its height, forever.",
+   "prop": "position",
+   "expression": "var T = {{frames}} * thisComp.frameDuration;\nvar ph = 2 * Math.PI * (time - inPoint) / T;\nvar r = sourceRectAtTime(inPoint, false);\nvar w = r.width * Math.abs(transform.scale[0]) / 100;\nvar h = r.height * Math.abs(transform.scale[1]) / 100;\nvar o = mul(value, 0);\no[1] = -0.06 * {{strength}} * h * Math.cos(ph);\nadd(value, o)",
+   "previewTracks": [
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": -0.06
+      },
+      {
+       "t": 0.5,
+       "v": 0.06
+      },
+      {
+       "t": 1,
+       "v": -0.06
+      }
+     ],
+     "ease": [
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sway",
+   "name": "Sway",
+   "group": "loop",
+   "tags": [
+    "rotation",
+    "gentle"
+   ],
+   "durationFrames": 60,
+   "hint": "Rocks 6 degrees either side like a sign in the wind.",
+   "prop": "rotation",
+   "expression": "var T = {{frames}} * thisComp.frameDuration;\nvar ph = 2 * Math.PI * (time - inPoint) / T;\nvalue + 6 * {{strength}} * Math.cos(ph)",
+   "previewTracks": [
+    {
+     "prop": "rotation",
+     "keys": [
+      {
+       "t": 0,
+       "v": 6
+      },
+      {
+       "t": 0.5,
+       "v": -6
+      },
+      {
+       "t": 1,
+       "v": 6
+      }
+     ],
+     "ease": [
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spin",
+   "name": "Spin",
+   "group": "loop",
+   "tags": [
+    "rotation"
+   ],
+   "durationFrames": 60,
+   "hint": "Constant clockwise rotation, one turn per loop.",
+   "prop": "rotation",
+   "expression": "var T = {{frames}} * thisComp.frameDuration;\nvalue + 360 * {{strength}} * (time - inPoint) / T",
+   "previewTracks": [
+    {
+     "prop": "rotation",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 1,
+       "v": 360
+      }
+     ],
+     "ease": [
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulse-loop",
+   "name": "Pulse loop",
+   "group": "loop",
+   "tags": [
+    "scale",
+    "rhythm"
+   ],
+   "durationFrames": 30,
+   "hint": "Swells to 106 % and back once per loop. Set the loop to the beat length.",
+   "prop": "scale",
+   "expression": "var T = {{frames}} * thisComp.frameDuration;\nvar ph = 2 * Math.PI * (time - inPoint) / T;\nmul(value, 1 + 0.06 * {{strength}} * (1 - Math.cos(ph)) / 2)",
+   "previewTracks": [
+    {
+     "prop": "scale",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 0.5,
+       "v": 1.06
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bob",
+   "name": "Bob",
+   "group": "loop",
+   "tags": [
+    "position",
+    "bouncy"
+   ],
+   "durationFrames": 24,
+   "hint": "Hops up 8 % of its height and drops back, like a bouncing ball.",
+   "prop": "position",
+   "expression": "var T = {{frames}} * thisComp.frameDuration;\nvar r = sourceRectAtTime(inPoint, false);\nvar w = r.width * Math.abs(transform.scale[0]) / 100;\nvar h = r.height * Math.abs(transform.scale[1]) / 100;\nvar o = mul(value, 0);\no[1] = -0.08 * {{strength}} * h * Math.abs(Math.sin(Math.PI * (time - inPoint) / T));\nadd(value, o)",
+   "previewTracks": [
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.5,
+       "v": -0.08
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.61,
+       1,
+       0.88,
+       1
+      ],
+      [
+       0.12,
+       0,
+       0.39,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flicker",
+   "name": "Flicker",
+   "group": "loop",
+   "tags": [
+    "opacity",
+    "glitch"
+   ],
+   "durationFrames": 30,
+   "hint": "An irregular light flicker (a fixed 15-step pattern, so the preview matches exactly).",
+   "prop": "opacity",
+   "expression": "var p = [1, 0.35, 1, 1, 0.75, 1, 0.15, 1, 1, 1, 0.55, 1, 1, 0.85, 1];\nvar T = {{frames}} * thisComp.frameDuration;\nvar u = ((time - inPoint) % T + T) % T;\nvar d = 1 - p[Math.min(p.length - 1, Math.floor(u / T * p.length))];\nvalue * Math.max(0, 1 - d * {{strength}})",
+   "previewTracks": [
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 0.065667,
+       "v": 1
+      },
+      {
+       "t": 0.06666666666666667,
+       "v": 0.35
+      },
+      {
+       "t": 0.132333,
+       "v": 0.35
+      },
+      {
+       "t": 0.13333333333333333,
+       "v": 1
+      },
+      {
+       "t": 0.199,
+       "v": 1
+      },
+      {
+       "t": 0.2,
+       "v": 1
+      },
+      {
+       "t": 0.265667,
+       "v": 1
+      },
+      {
+       "t": 0.26666666666666666,
+       "v": 0.75
+      },
+      {
+       "t": 0.332333,
+       "v": 0.75
+      },
+      {
+       "t": 0.3333333333333333,
+       "v": 1
+      },
+      {
+       "t": 0.399,
+       "v": 1
+      },
+      {
+       "t": 0.4,
+       "v": 0.15
+      },
+      {
+       "t": 0.465667,
+       "v": 0.15
+      },
+      {
+       "t": 0.4666666666666667,
+       "v": 1
+      },
+      {
+       "t": 0.532333,
+       "v": 1
+      },
+      {
+       "t": 0.5333333333333333,
+       "v": 1
+      },
+      {
+       "t": 0.599,
+       "v": 1
+      },
+      {
+       "t": 0.6,
+       "v": 1
+      },
+      {
+       "t": 0.665667,
+       "v": 1
+      },
+      {
+       "t": 0.6666666666666666,
+       "v": 0.55
+      },
+      {
+       "t": 0.732333,
+       "v": 0.55
+      },
+      {
+       "t": 0.7333333333333333,
+       "v": 1
+      },
+      {
+       "t": 0.799,
+       "v": 1
+      },
+      {
+       "t": 0.8,
+       "v": 1
+      },
+      {
+       "t": 0.865667,
+       "v": 1
+      },
+      {
+       "t": 0.8666666666666667,
+       "v": 0.85
+      },
+      {
+       "t": 0.932333,
+       "v": 0.85
+      },
+      {
+       "t": 0.9333333333333333,
+       "v": 1
+      },
+      {
+       "t": 0.999,
+       "v": 1
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drift",
+   "name": "Drift",
+   "group": "loop",
+   "tags": [
+    "position",
+    "gentle",
+    "slow"
+   ],
+   "durationFrames": 120,
+   "hint": "A slow figure-eight drift: 4 % sideways, 3 % up and down.",
+   "prop": "position",
+   "expression": "var T = {{frames}} * thisComp.frameDuration;\nvar ph = 2 * Math.PI * (time - inPoint) / T;\nvar r = sourceRectAtTime(inPoint, false);\nvar w = r.width * Math.abs(transform.scale[0]) / 100;\nvar h = r.height * Math.abs(transform.scale[1]) / 100;\nvar o = mul(value, 0);\no[0] = 0.04 * {{strength}} * w * Math.cos(ph);\no[1] = 0.03 * {{strength}} * h * Math.cos(2 * ph);\nadd(value, o)",
+   "previewTracks": [
+    {
+     "prop": "x",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0.04
+      },
+      {
+       "t": 0.5,
+       "v": -0.04
+      },
+      {
+       "t": 1,
+       "v": 0.04
+      }
+     ],
+     "ease": [
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0.03
+      },
+      {
+       "t": 0.25,
+       "v": -0.03
+      },
+      {
+       "t": 0.5,
+       "v": 0.03
+      },
+      {
+       "t": 0.75,
+       "v": -0.03
+      },
+      {
+       "t": 1,
+       "v": 0.03
+      }
+     ],
+     "ease": [
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orbit",
+   "name": "Orbit",
+   "group": "loop",
+   "tags": [
+    "position"
+   ],
+   "durationFrames": 90,
+   "hint": "Circles its resting place: 5 % of its width sideways, 5 % of its height up and down.",
+   "prop": "position",
+   "expression": "var T = {{frames}} * thisComp.frameDuration;\nvar ph = 2 * Math.PI * (time - inPoint) / T;\nvar r = sourceRectAtTime(inPoint, false);\nvar w = r.width * Math.abs(transform.scale[0]) / 100;\nvar h = r.height * Math.abs(transform.scale[1]) / 100;\nvar o = mul(value, 0);\no[0] = 0.05 * {{strength}} * w * Math.cos(ph);\no[1] = 0.05 * {{strength}} * h * Math.sin(ph);\nadd(value, o)",
+   "previewTracks": [
+    {
+     "prop": "x",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0.05
+      },
+      {
+       "t": 0.5,
+       "v": -0.05
+      },
+      {
+       "t": 1,
+       "v": 0.05
+      }
+     ],
+     "ease": [
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "y",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.25,
+       "v": 0.05
+      },
+      {
+       "t": 0.75,
+       "v": -0.05
+      },
+      {
+       "t": 1,
+       "v": 0
+      }
+     ],
+     "ease": [
+      [
+       0.61,
+       1,
+       0.88,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.12,
+       0,
+       0.39,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jitter",
+   "name": "Jitter",
+   "group": "loop",
+   "tags": [
+    "position",
+    "glitch",
+    "shake"
+   ],
+   "durationFrames": 16,
+   "hint": "Nervous small jumps every two frames (a fixed pattern, so the preview matches exactly).",
+   "prop": "position",
+   "expression": "var p = [[0.02, -0.01], [-0.015, 0.02], [0.01, 0.015], [-0.02, -0.015], [0.015, 0.005], [-0.005, -0.02], [0.02, 0.01], [-0.01, 0.005]];\nvar T = {{frames}} * thisComp.frameDuration;\nvar r = sourceRectAtTime(inPoint, false);\nvar w = r.width * Math.abs(transform.scale[0]) / 100;\nvar h = r.height * Math.abs(transform.scale[1]) / 100;\nvar u = ((time - inPoint) % T + T) % T;\nvar j = p[Math.min(p.length - 1, Math.floor(u / T * p.length))];\nvar o = mul(value, 0);\no[0] = j[0] * {{strength}} * w;\no[1] = j[1] * {{strength}} * h;\nadd(value, o)",
+   "previewTracks": [
+    {
+     "prop": "position",
+     "keys": [
+      {
+       "t": 0,
+       "v": [
+        0.02,
+        -0.01
+       ]
+      },
+      {
+       "t": 0.124,
+       "v": [
+        0.02,
+        -0.01
+       ]
+      },
+      {
+       "t": 0.125,
+       "v": [
+        -0.015,
+        0.02
+       ]
+      },
+      {
+       "t": 0.249,
+       "v": [
+        -0.015,
+        0.02
+       ]
+      },
+      {
+       "t": 0.25,
+       "v": [
+        0.01,
+        0.015
+       ]
+      },
+      {
+       "t": 0.374,
+       "v": [
+        0.01,
+        0.015
+       ]
+      },
+      {
+       "t": 0.375,
+       "v": [
+        -0.02,
+        -0.015
+       ]
+      },
+      {
+       "t": 0.499,
+       "v": [
+        -0.02,
+        -0.015
+       ]
+      },
+      {
+       "t": 0.5,
+       "v": [
+        0.015,
+        0.005
+       ]
+      },
+      {
+       "t": 0.624,
+       "v": [
+        0.015,
+        0.005
+       ]
+      },
+      {
+       "t": 0.625,
+       "v": [
+        -0.005,
+        -0.02
+       ]
+      },
+      {
+       "t": 0.749,
+       "v": [
+        -0.005,
+        -0.02
+       ]
+      },
+      {
+       "t": 0.75,
+       "v": [
+        0.02,
+        0.01
+       ]
+      },
+      {
+       "t": 0.874,
+       "v": [
+        0.02,
+        0.01
+       ]
+      },
+      {
+       "t": 0.875,
+       "v": [
+        -0.01,
+        0.005
+       ]
+      },
+      {
+       "t": 0.999,
+       "v": [
+        -0.01,
+        0.005
+       ]
+      },
+      {
+       "t": 1,
+       "v": [
+        0.02,
+        -0.01
+       ]
+      }
+     ],
+     "ease": [
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ],
+      [
+       0.333333,
+       0.333333,
+       0.666667,
+       0.666667
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glow-breathe",
+   "name": "Fade breathe",
+   "group": "loop",
+   "tags": [
+    "opacity",
+    "gentle",
+    "slow"
+   ],
+   "durationFrames": 60,
+   "hint": "Opacity breathes between 100 % and 60 %.",
+   "prop": "opacity",
+   "expression": "var T = {{frames}} * thisComp.frameDuration;\nvar ph = 2 * Math.PI * (time - inPoint) / T;\nvalue * (1 - 0.4 * {{strength}} * (1 - Math.cos(ph)) / 2)",
+   "previewTracks": [
+    {
+     "prop": "opacity",
+     "keys": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 0.5,
+       "v": 0.6
+      },
+      {
+       "t": 1,
+       "v": 1
+      }
+     ],
+     "ease": [
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ],
+      [
+       0.37,
+       0,
+       0.63,
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

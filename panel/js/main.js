@@ -1,94 +1,178 @@
-// Startup, tabs, pinned row, command palette.
+// Shell: rail, sections, groups, tool tiles, pinned strip, search palette, result notes, startup.
 (function (P) {
-    var $ = P.$, esc = P.esc;
-    var TABS = [["actions", "Actions"], ["shelf", "Shelf"], ["presets", "Presets"], ["beats", "Beats"], ["motion", "Motion"], ["matte", "Matte"], ["ideas", "Ideas"], ["folders", "Folders"]];
-    var TAB_OF = { Shelf: "shelf", Presets: "presets", Timing: "beats", Motion: "motion", Matte: "matte", Ideas: "ideas", Folders: "folders", Create: "actions" };
+    var $ = P.$, esc = P.esc, ic = AEWIcons.icon, S = AEWSections, current = null, tileIndex = {};
+    // which tile commands work without a selection / without a comp (everything else needs both)
+    var NO_COMP = /^(comp\.new|project\.|audit\.)/, NO_SEL = /^(layer\.(null|adjustment|solid|background|text|camera|light|shape|select)|fx\.toggle|comp\.|project\.|audit\.|layers\.staggerToMarkers$)/;
 
-    P.setTab = function (id) {
-        TABS.forEach(function (t) {
-            var on = t[0] === id;
-            document.querySelector('[data-view="' + t[0] + '"]').hidden = !on;
-            document.querySelector('[data-tab="' + t[0] + '"]').setAttribute("aria-selected", String(on));
-        });
-        P.settings.tab = id; P.save();
-        if (id === "shelf") P.renderShelf();
+    function rgba(hex, a) { var c = S.rgb(hex); return "rgba(" + Math.round(c[0] * 255) + "," + Math.round(c[1] * 255) + "," + Math.round(c[2] * 255) + "," + a + ")"; }
+    function sec(id) { for (var i = 0; i < S.sections.length; i++) if (S.sections[i].id === id) return S.sections[i]; return null; }
+    function why(t) {
+        var ctx = P.ctx;
+        if (!NO_COMP.test(t.cmd) && !(ctx && ctx.comp)) return "Open a comp in the timeline";
+        if (!NO_SEL.test(t.cmd) && !(ctx && ctx.layers && ctx.layers.length)) return "Select at least one layer";
+        return "";
+    }
+    function tileKey(t) { return t.cmd + "#" + t.label; }
+    function tileHtml(t, extra) {
+        return "<button class='tile" + (extra || "") + "' data-tile='" + esc(tileKey(t)) + "' title='" + esc((t.tip || t.label) + "  ·  Shift-click pins it") + "'>" + ic(t.icon, 18) + "<span class='tl'>" + esc(t.label) + "</span></button>";
+    }
+
+    // ---------- result notes under a section
+    P.note = function (html, sectionId) { var el = $("out-" + (sectionId || current)) || $("actions-out"); if (el) el.innerHTML = html || ""; };
+    P.describeResult = function (label, r) {
+        if (!r || !r.ok || !r.result || typeof r.result !== "object") return "";
+        var x = r.result, h = "";
+        function items(a) { return P.list(a.map(function (s) { return typeof s === "string" ? s : ((s.layer || s.name || s.comp || s.property || "") + (s.why ? ": " + s.why : (s.to ? " → " + s.to : ""))); })); }
+        if (x.skipped && x.skipped.length) h += "<div class='warn'>Skipped</div>" + items(x.skipped);
+        if (x.warnings && x.warnings.length) h += "<div class='warn'>Check</div>" + items(x.warnings);
+        if (x.unresolved && x.unresolved.length) h += "<div class='warn'>Could not trace</div>" + items(x.unresolved);
+        if (x.note) h += "<div class='hint'>" + esc(x.note) + "</div>";
+        return h ? "<div><b>" + esc(label) + "</b></div>" + h : "";
     };
-    function tabs() {
-        $("tabs").innerHTML = TABS.map(function (t) { return "<button role='tab' data-tab='" + t[0] + "'>" + t[1] + "</button>"; }).join("");
-        $("tabs").addEventListener("click", function (e) { var t = e.target.getAttribute("data-tab"); if (t) P.setTab(t); });
-        $("tabs").addEventListener("keydown", function (e) {
-            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-            var i = TABS.map(function (t) { return t[0]; }).indexOf(P.settings.tab), n = (i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length;
-            P.setTab(TABS[n][0]); document.querySelector('[data-tab="' + TABS[n][0] + '"]').focus();
+    function runTile(t, el) {
+        var args = typeof t.args === "function" ? t.args() : (t.args || {});
+        return P.run(t.cmd, args, { label: t.label }).then(function (r) {
+            if (r.ok && el) { el.classList.remove("done"); void el.offsetWidth; el.classList.add("done"); }
+            var custom = P.tileResult && P.tileResult[t.cmd] ? P.tileResult[t.cmd](r, t) : null;
+            P.note(custom !== null && custom !== undefined ? custom : P.describeResult(t.label, r));
+            return r;
+        });
+    }
+    P.runTile = runTile;
+
+    // ---------- sections and rail
+    P.setTab = function (id) {
+        if (id === "actions") id = "layers"; if (id === "presets") id = "fx"; if (id === "beats") id = "time"; if (id === "shelf") id = "project";
+        var s = sec(id) || S.sections[0]; current = s.id;
+        var app = $("app").style;
+        app.setProperty("--hue", s.hue); app.setProperty("--hue-soft", rgba(s.hue, 0.16)); app.setProperty("--hue-ring", rgba(s.hue, 0.55));
+        [].forEach.call(document.querySelectorAll("[data-view]"), function (v) { v.hidden = v.getAttribute("data-view") !== s.id; });
+        [].forEach.call($("rail").querySelectorAll(".rb"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === s.id)); });
+        $("sec-ic").innerHTML = ic(s.icon, 20); $("sec-name").textContent = s.name; $("sec-sub").textContent = s.sub;
+        $("views").scrollTop = 0;
+        P.settings.tab = s.id; P.save();
+        if (s.id === "project" && P.renderShelf) P.renderShelf();
+        if (P.onSection) P.onSection(s.id);
+    };
+    function rail() {
+        $("rail").innerHTML = S.sections.map(function (s, i) {
+            return (i === 10 ? "<div class='rail-gap'></div>" : "") + "<button class='rb' role='tab' data-tab='" + s.id + "' title='" + esc(s.name + ": " + s.sub) + "' style='--c:" + s.hue + ";--cs:" + rgba(s.hue, 0.16) + ";--cr:" + rgba(s.hue, 0.45) + "'>" + ic(s.icon, 19) + "</button>";
+        }).join("");
+        $("rail").addEventListener("click", function (e) { var b = e.target.closest(".rb"); if (b) P.setTab(b.getAttribute("data-tab")); });
+        $("rail").addEventListener("keydown", function (e) {
+            if (["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].indexOf(e.key) < 0) return;
+            var ids = S.sections.map(function (s) { return s.id; }), n = (ids.indexOf(current) + ((e.key === "ArrowDown" || e.key === "ArrowRight") ? 1 : ids.length - 1)) % ids.length;
+            P.setTab(ids[n]); $("rail").querySelector('[data-tab="' + ids[n] + '"]').focus(); e.preventDefault();
         });
     }
 
-    // ---- pinned row: stays put while the selection changes; unavailable pins explain themselves
+    // ---------- groups and tiles
+    function build() {
+        [].forEach.call(document.querySelectorAll("[data-tiles]"), function (host) {
+            var key = host.getAttribute("data-tiles"), list = S.tiles[key] || [], html = "<div class='tiles" + (host.hasAttribute("data-dense") ? " dense" : "") + "'>" + list.map(function (t) { tileIndex[tileKey(t)] = t; return tileHtml(t); }).join("") + "</div>";
+            var title = host.getAttribute("data-group");
+            if (title) {
+                var d = document.createElement("details"); d.className = "group"; d.setAttribute("data-key", key);
+                if (host.hasAttribute("data-open")) d.open = true;
+                d.innerHTML = "<summary><span class='chev'></span><span class='gt'>" + esc(title) + "</span><span class='cnt'>" + list.length + "</span></summary><div class='gb'>" + html + "</div>";
+                host.parentNode.replaceChild(d, host);
+            } else host.innerHTML = html;
+        });
+        [].forEach.call(document.querySelectorAll("details.group"), function (d) {
+            var c = d.querySelector(".chev"); if (c) c.innerHTML = ic("chevron", 14);
+            var k = d.getAttribute("data-key"), saved = P.settings.groups && P.settings.groups[k];
+            if (saved !== undefined) d.open = saved;
+            d.addEventListener("toggle", function () { P.settings.groups = P.settings.groups || {}; P.settings.groups[k] = d.open; P.save(); });
+        });
+        document.body.addEventListener("click", function (e) {
+            var b = e.target.closest ? e.target.closest(".tile[data-tile]") : null; if (!b) return;
+            var t = tileIndex[b.getAttribute("data-tile")]; if (!t) return;
+            if (e.shiftKey) { togglePin(tileKey(t)); return; }
+            runTile(t, b);
+        });
+        document.body.addEventListener("mouseover", function (e) {
+            var b = e.target.closest ? e.target.closest(".tile[data-tile]") : null; if (!b || b === build.last) return; build.last = b;
+            var t = tileIndex[b.getAttribute("data-tile")]; if (!t) return; var w = why(t);
+            if (w) P.status(t.label + ": " + w, "warn"); else if (t.tip) P.status(t.tip);
+        });
+    }
+    function refreshTiles() {
+        [].forEach.call(document.querySelectorAll(".tile[data-tile]"), function (b) { var t = tileIndex[b.getAttribute("data-tile")]; if (t) b.setAttribute("aria-disabled", why(t) ? "true" : "false"); });
+    }
+
+    // ---------- pinned strip
     function pins() {
-        $("pins").innerHTML = P.settings.pins.map(function (id) { var c = AEWRegistry.byId[id]; return c ? "<button data-pin='" + id + "'>" + esc(c.label) + "</button>" : ""; }).join("");
-        updatePins();
+        var keys = (P.settings.pins2 || S.pinDefaults.map(function (c) { for (var k in tileIndex) if (tileIndex[k].cmd === c && !/parent/i.test(k)) return k; return null; })).filter(function (k) { return k && tileIndex[k]; });
+        P.settings.pins2 = keys;
+        $("pins").innerHTML = keys.map(function (k) { return tileHtml(tileIndex[k]); }).join("");
+        $("pins").hidden = !keys.length; refreshTiles();
     }
-    function updatePins() {
-        [].forEach.call($("pins").children, function (b) {
-            var c = AEWRegistry.byId[b.getAttribute("data-pin")], why = AEWRegistry.unavailable(c, P.ctx);
-            b.setAttribute("aria-disabled", why ? "true" : "false"); b.title = why ? why : (c.affects || c.label) + "  (right-click to unpin)";
-        });
-    }
-    function launch(id) {
-        var c = AEWRegistry.byId[id];
-        if (!c) return;
-        // commands that need the editor to look at something open their tab; plain actions just run
-        var direct = { "layer.null": 1, "layer.adjustment": 1, "layer.precompose": 1, "layers.staggerToMarkers": 1, "markers.clear": 1, "retime.compare": 1, "keys.analyze": 0 };
-        if (direct[id]) return P.run(id, P.createArgs(id));
-        var btn = { "shelf.capture": "shelf-copy-comps", "dup.independent": "dup-indep", "beats.detect": "beat-analyze", "keys.analyze": "keys-analyze", "keys.reduce": "keys-reduce", "cadence.analyze": "cad-analyze", "matte.start": "matte-frame", "suggest": "idea-go" }[id];
-        P.setTab(TAB_OF[c.group] || "actions");
-        if (id === "folders.open") return P.run(id, {});
-        if (btn && !$(btn).disabled) $(btn).click();
+    function togglePin(k) {
+        var a = P.settings.pins2 || [], i = a.indexOf(k);
+        if (i >= 0) a.splice(i, 1); else if (a.length < 8) a.push(k); else { P.status("Eight pins at most: Shift-click a pinned tool to unpin it", "warn"); return; }
+        P.settings.pins2 = a; P.save(); pins(); P.status(i >= 0 ? "Unpinned" : "Pinned to the top strip", "ok");
     }
 
-    // ---- palette
-    var results = [], sel = 0;
+    // ---------- search palette: every tile, every section, and the panel's own tools
+    var extra = [
+        { label: "Detect beats in music", tab: "time", click: "beat-analyze", icon: "beat", keys: "bpm beat markers music" },
+        { label: "Copy comp to shelf", tab: "project", click: "shelf-copy-comps", icon: "shelf", keys: "save reuse library" },
+        { label: "Copy layers to shelf", tab: "project", click: "shelf-copy-layers", icon: "shelf", keys: "save reuse" },
+        { label: "Duplicate independently", tab: "project", click: "dup-indep", icon: "duplicate", keys: "true comp duplicator deep clone" },
+        { label: "Find redundant keyframes", tab: "motion", click: "keys-analyze", icon: "keysClean", keys: "clean reduce keys" },
+        { label: "Check repeated frames", tab: "time", click: "cad-analyze", icon: "cadence", keys: "choppy stutter duplicate frames cadence" },
+        { label: "Compare retime methods", tab: "time", click: "retime-compare", icon: "compare", keys: "twixtor slow motion frame blending smooth" },
+        { label: "Isolate subject (matte)", tab: "matte", click: "matte-frame", icon: "matte", keys: "roto rotoscope cut out mask" },
+        { label: "Suggest for this shot", tab: "ideas", click: "idea-go", icon: "ideas", keys: "recommend ideas" },
+        { label: "Replace a font", tab: "text", click: "font-scan", icon: "font", keys: "font replacer" },
+        { label: "Use my frame for previews", tab: "fx", click: "use-frame", icon: "image", keys: "live preview" }
+    ];
+    var results = [], selI = 0;
+    function searchAll(q) {
+        q = q.toLowerCase().trim(); var out = [], k;
+        function score(hay) { var i = hay.indexOf(q); return q ? (i === 0 ? 100 : (i > 0 ? 50 : -1)) : 1; }
+        for (k in tileIndex) { var t = tileIndex[k], s1 = Math.max(score(t.label.toLowerCase()), score((t.tip || "").toLowerCase()) - 30, score(t.cmd) - 40); if (s1 >= 0) out.push({ s: s1 + ((P.settings.recents2 || []).indexOf(k) >= 0 ? 15 : 0), kind: "tile", key: k, label: t.label, icon: t.icon, sub: t.tip || "" }); }
+        extra.forEach(function (x) { var s2 = Math.max(score(x.label.toLowerCase()), score(x.keys) - 20); if (s2 >= 0) out.push({ s: s2, kind: "extra", x: x, label: x.label, icon: x.icon, sub: sec(x.tab).name }); });
+        S.sections.forEach(function (s) { var s3 = score(s.name.toLowerCase()); if (q && s3 >= 0) out.push({ s: s3 - 5, kind: "sec", id: s.id, label: "Go to " + s.name, icon: s.icon, sub: s.sub }); });
+        if (P.searchPresets) P.searchPresets(q).forEach(function (p) { out.push(p); });
+        out.sort(function (a, b) { return b.s - a.s || a.label.localeCompare(b.label); });
+        return out.slice(0, 14);
+    }
     function renderPalette() {
-        var q = $("q").value;
-        results = AEWRegistry.search(q, P.settings.recents).slice(0, 12);
-        if (sel >= results.length) sel = 0;
-        $("qlist").innerHTML = results.map(function (c, i) {
-            var why = AEWRegistry.unavailable(c, P.ctx), pinned = P.settings.pins.indexOf(c.id) >= 0;
-            return "<li role='option' data-i='" + i + "' aria-selected='" + (i === sel) + "' class='" + (why ? "off" : "") + "'><span>" + esc(c.label) + (pinned ? " ·pinned" : "") + "</span><span class='why'>" + esc(why || c.group) + "</span></li>";
-        }).join("") || "<li class='off'>No action matches. Try “precomp”, “beat”, “roto”…</li>";
+        results = searchAll($("q").value); if (selI >= results.length) selI = 0;
+        $("qlist").innerHTML = results.map(function (r, i) { var w = r.kind === "tile" ? why(tileIndex[r.key]) : ""; return "<li role='option' data-i='" + i + "' aria-selected='" + (i === selI) + "' class='" + (w ? "off" : "") + "'>" + ic(r.icon, 16) + "<span class='nm'>" + esc(r.label) + "</span><span class='why'>" + esc(w || r.sub || "") + "</span></li>"; }).join("") || "<li class='off'><span class='nm'>Nothing matches. Try “precomp”, “bounce”, “glow”, “font”…</span></li>";
         $("qlist").hidden = false;
     }
-    function closePalette() { $("qlist").hidden = true; }
+    function pick(r, pinIt) {
+        if (!r) return;
+        if (r.kind === "tile") { if (pinIt) return togglePin(r.key); P.settings.recents2 = [r.key].concat((P.settings.recents2 || []).filter(function (k) { return k !== r.key; })).slice(0, 8); P.save(); return runTile(tileIndex[r.key]); }
+        if (r.kind === "sec") return P.setTab(r.id);
+        if (r.kind === "extra") { P.setTab(r.x.tab); var b = $(r.x.click); var d = b.closest("details"); if (d) d.open = true; if (!b.disabled) b.click(); b.scrollIntoView({ block: "center" }); return; }
+        if (r.kind === "preset" && r.run) return r.run();
+    }
     function palette() {
-        var q = $("q");
+        var q = $("q"); $("q-ic").innerHTML = ic("search", 15);
         q.addEventListener("focus", renderPalette);
-        q.addEventListener("input", function () { sel = 0; renderPalette(); });
-        q.addEventListener("blur", function () { setTimeout(closePalette, 120); });
+        q.addEventListener("input", function () { selI = 0; renderPalette(); });
+        q.addEventListener("blur", function () { setTimeout(function () { $("qlist").hidden = true; }, 130); });
         q.addEventListener("keydown", function (e) {
-            if (e.key === "ArrowDown") { sel = Math.min(results.length - 1, sel + 1); renderPalette(); e.preventDefault(); }
-            else if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); renderPalette(); e.preventDefault(); }
-            else if (e.key === "Enter" && results[sel]) { var id = results[sel].id; if (e.shiftKey) togglePin(id); else { q.value = ""; q.blur(); launch(id); } e.preventDefault(); }
+            if (e.key === "ArrowDown") { selI = Math.min(results.length - 1, selI + 1); renderPalette(); e.preventDefault(); }
+            else if (e.key === "ArrowUp") { selI = Math.max(0, selI - 1); renderPalette(); e.preventDefault(); }
+            else if (e.key === "Enter") { var r = results[selI]; q.value = ""; q.blur(); pick(r, e.shiftKey); e.preventDefault(); }
             else if (e.key === "Escape") { q.value = ""; q.blur(); }
         });
-        $("qlist").addEventListener("mousedown", function (e) { var li = e.target.closest("li[data-i]"); if (!li) return; e.preventDefault(); var id = results[+li.getAttribute("data-i")].id; if (e.shiftKey) togglePin(id); else { q.value = ""; q.blur(); launch(id); } });
+        $("qlist").addEventListener("mousedown", function (e) { var li = e.target.closest("li[data-i]"); if (!li) return; e.preventDefault(); var r = results[+li.getAttribute("data-i")]; q.value = ""; q.blur(); pick(r, e.shiftKey); });
         document.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { q.focus(); q.select(); e.preventDefault(); } });
-    }
-    function togglePin(id) {
-        var i = P.settings.pins.indexOf(id);
-        if (i >= 0) P.settings.pins.splice(i, 1); else if (P.settings.pins.length < 6) P.settings.pins.push(id); else { P.status("Six pins at most; unpin one first (right-click it)", "warn"); return; }
-        P.save(); pins(); renderPalette(); P.status(i >= 0 ? "Unpinned" : "Pinned (Shift+Enter toggles)", "ok");
     }
 
     function init() {
-        tabs(); pins(); palette();
-        $("pins").addEventListener("click", function (e) { var id = e.target.getAttribute("data-pin"); if (id) launch(id); });
-        $("pins").addEventListener("contextmenu", function (e) { var id = e.target.getAttribute("data-pin"); if (id) { e.preventDefault(); togglePin(id); } });
+        rail(); build(); pins(); palette();
         $("job-cancel").onclick = P.cancelJob; $("job-pause").onclick = P.pauseJob;
-        P.onCtx(updatePins);
-        ["initActions", "initShelf", "initPresets", "initBeats", "initMotion", "initMatte", "initIdeas", "initFolders", "initSystem"].forEach(function (f) {
-            try { if (P[f]) P[f](); } catch (e) { console.error(f, e); P.status(f + " failed to start: " + e.message, "bad"); } // one broken tab never takes the panel down
+        P.onCtx(refreshTiles);
+        ["initActions", "initShelf", "initPresets", "initBeats", "initMotion", "initMatte", "initIdeas", "initFolders", "initStudio", "initStudioMore", "initSystem"].forEach(function (f) {
+            try { if (P[f]) P[f](); } catch (e) { console.error(f, e); P.status(f + " failed to start: " + e.message, "bad"); if (window.onerror) window.onerror(f + ": " + e.message, "main.js", 0); } // one broken section never takes the panel down
         });
-        P.setTab(P.settings.tab && document.querySelector('[data-view="' + P.settings.tab + '"]') ? P.settings.tab : "actions");
+        P.setTab(P.settings.tab || "layers");
         P.status("Connecting to After Effects…");
         P.loadHost().then(function () { return P.host("ping"); }).then(function (r) {
             if (!r.ok) throw new Error(r.error);

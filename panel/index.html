@@ -4,182 +4,320 @@
 <meta charset="utf-8">
 <title>AE Workbench</title>
 <link rel="stylesheet" href="css/panel.css">
+<style id="anim-css"></style>
 </head>
 <body>
 <div id="app">
+  <nav id="rail" role="tablist" aria-label="Sections"></nav>
+
   <header>
-    <div id="pins" class="pins" role="toolbar" aria-label="Pinned actions"></div>
-    <div class="palette">
-      <input id="q" type="text" placeholder="Search actions…  (Ctrl+K)" autocomplete="off" spellcheck="false" aria-label="Search actions">
+    <div class="searchbar">
+      <span id="q-ic"></span>
+      <input id="q" type="text" placeholder="Search every tool…" autocomplete="off" spellcheck="false" aria-label="Search every tool">
+      <kbd>Ctrl K</kbd>
       <ul id="qlist" class="qlist" role="listbox" hidden></ul>
     </div>
-    <nav id="tabs" class="tabs" role="tablist"></nav>
+    <div id="pins" class="pins" role="toolbar" aria-label="Pinned tools"></div>
+    <div class="sec-title"><span id="sec-ic"></span><h1 id="sec-name"></h1><span class="sub" id="sec-sub"></span></div>
   </header>
 
   <main id="views">
-    <section data-view="actions" class="view">
-      <h2>Create</h2>
-      <div class="row wrap" id="actions-create"></div>
-      <details class="opts"><summary>Options</summary>
-        <label class="chk"><input type="checkbox" id="opt-null-parent"> Null: parent selected layers to it</label>
+    <!-- ================= Layers -->
+    <section data-view="layers" class="view" hidden>
+      <div data-group="Create" data-tiles="layers.create" data-open></div>
+      <details class="group" data-key="layers.opts"><summary><span class="chev"></span><span class="gt">Options for create</span></summary><div class="gb">
+        <label class="chk"><input type="checkbox" id="opt-null-parent"> Null: parent the selected layers to it</label>
         <label class="chk"><input type="checkbox" id="opt-pre-trim"> Precompose: trim to contents</label>
         <label class="chk"><input type="checkbox" id="opt-pre-leave"> Precompose: leave attributes (one layer)</label>
-      </details>
-      <h2>Tidy</h2>
-      <div class="row wrap">
-        <button data-cmd="anchor.move" data-args='{"x":"center","y":"center"}' title="Move anchor to centre, layer stays put">Anchor ⊙</button>
-        <button data-cmd="anchor.move" data-args='{"x":"left","y":"top"}' title="Anchor to top-left">Anchor ◤</button>
-        <button data-cmd="anchor.move" data-args='{"x":"center","y":"bottom"}' title="Anchor to bottom-centre">Anchor ⊥</button>
-        <button id="btn-audit" title="Missing footage, missing effects, fonts used">Audit project</button>
-      </div>
-      <div class="row wrap">
-        <button data-cmd="align.to" data-args='{"x":"center","y":"center"}' title="Centre in the frame">Centre</button>
-        <button data-cmd="align.to" data-args='{"x":"center","y":"bottom","safe":"title"}' title="Bottom of the title-safe area: a safe caption position">Caption-safe ⊥</button>
-        <button data-cmd="align.to" data-args='{"x":"left","y":"top","safe":"action"}' title="Top-left of the action-safe area">Safe ◤</button>
-        <button data-cmd="fx.toggle" data-args='{}' title="Turn every effect in this comp off for faster previews; press again to restore exactly those">Effects off/on</button>
-      </div>
-      <h2>Ease selected keys</h2>
-      <div class="row wrap">
-        <button data-cmd="ease.apply" data-args='{"preset":"smooth"}'>Smooth</button>
-        <button data-cmd="ease.apply" data-args='{"preset":"snappy"}' title="Fast start, long settle">Snappy</button>
-        <button data-cmd="ease.apply" data-args='{"preset":"soft"}'>Soft</button>
-      </div>
-      <div class="row">
-        <input id="rn-base" type="text" placeholder="Rename selected to… (adds 01, 02)">
-        <button id="btn-rename">Rename</button>
-      </div>
+        <div class="bar" style="margin-top:6px"><span class="lbl">Solid / background colour</span><input type="color" id="layer-color" value="#101014"><span class="lbl">Text</span><input type="text" id="layer-text" value="Text" style="max-width:140px"></div>
+      </div></details>
+      <div data-group="Parent and link" data-tiles="layers.parent" data-open></div>
+      <div data-group="Switches" data-tiles="layers.switch" data-dense></div>
+      <div data-group="Select" data-tiles="layers.select" data-dense></div>
+      <details class="group" data-key="layers.rename" open><summary><span class="chev"></span><span class="gt">Rename</span></summary><div class="gb">
+        <div class="bar"><input id="rn-base" type="text" placeholder="New base name (adds 01, 02…)"><button id="btn-rename">Preview</button></div>
+      </div></details>
+      <div id="actions-create" hidden></div>
       <div id="actions-out" class="out"></div>
     </section>
 
-    <section data-view="shelf" class="view" hidden>
-      <div class="row wrap">
-        <button id="shelf-copy-comps" title="Copy the selected comps (Project panel) or the open comp">Copy comp</button>
-        <button id="shelf-copy-layers" title="Copy the selected layers of the open comp">Copy layers</button>
-        <button id="dup-indep" title="Clone this comp and every nested comp so the copy is fully separate">Duplicate independently</button>
-      </div>
-      <label class="chk"><input type="checkbox" id="shelf-portable"> Portable: also copy media into the package</label>
-      <label class="chk"><input type="checkbox" id="shelf-save" checked> Save project first (unsaved edits are otherwise not included)</label>
-      <h2>Shelf</h2>
-      <div id="shelf-list" class="list"></div>
-      <div id="shelf-out" class="out"></div>
-    </section>
-
-    <section data-view="presets" class="view" hidden>
-      <div class="row">
-        <input id="preset-filter" type="text" placeholder="Filter by name or tag">
-        <button id="preset-fav" title="Favourites only" aria-pressed="false">★</button>
-      </div>
-      <div id="preset-list" class="list"></div>
-      <details class="opts"><summary>Add / manage</summary>
-        <div class="row wrap">
-          <button id="preset-import-ffx" title="Add an .ffx animation preset file to the library">Import .ffx</button>
-          <button id="preset-save-native" title="Opens After Effects' own Save Animation Preset dialog for the selected properties">Save preset from selection…</button>
-          <button id="preset-new-recipe">New recipe</button>
-          <button id="preset-export">Export library</button>
-          <button id="preset-import">Import library</button>
+    <!-- ================= Transform -->
+    <section data-view="transform" class="view" hidden>
+      <details class="group" data-key="tf.grids" open><summary><span class="chev"></span><span class="gt">Anchor and align</span></summary><div class="gb">
+        <div class="grid9wrap">
+          <div class="grid9box"><div class="cap">Anchor point (layer stays put)</div><div class="grid9" id="g9-anchor"></div></div>
+          <div class="grid9box"><div class="cap">Align in frame</div><div class="grid9 bars" id="g9-align"></div></div>
         </div>
-        <div id="preset-editor" hidden>
-          <input id="pe-name" type="text" placeholder="Name">
-          <input id="pe-tags" type="text" placeholder="Tags, comma separated">
-          <textarea id="pe-steps" rows="6" spellcheck="false" placeholder='Steps, e.g. [{"cmd":"effect.add","args":{"matchName":"ADBE Gaussian Blur 2","props":{"Blurriness":12}}}]'></textarea>
-          <div class="row"><button id="pe-save" class="primary">Save</button><button id="pe-cancel">Cancel</button></div>
-        </div>
-      </details>
-      <div id="preset-out" class="out"></div>
+        <div class="bar" style="margin-top:8px"><span class="lbl">Align to</span>
+          <select id="align-to"><option value="frame">Frame</option><option value="title">Title-safe area</option><option value="action">Action-safe area</option><option value="selection">Selection bounds</option></select></div>
+      </div></details>
+      <div data-group="Fit and flip" data-tiles="transform.fit" data-open></div>
+      <div data-group="Distribute and reset" data-tiles="transform.more" data-open></div>
+      <div id="out-transform" class="out"></div>
     </section>
 
-    <section data-view="beats" class="view" hidden>
-      <p class="hint">Select the music layer. Analysis reads the layer's <b>source audio</b> and maps it to comp time (trim, offset and stretch included).</p>
-      <div class="row wrap">
-        <select id="beat-range" title="What part to analyse"><option value="workarea">Work area</option><option value="layer">Whole layer</option></select>
-        <button id="beat-analyze" class="primary">Analyze</button>
-        <button id="beat-play" disabled title="Play the audio with a click on each beat">▶ Audition</button>
-      </div>
-      <canvas id="beat-wave" height="96" tabindex="0" aria-label="Waveform with beat markers. Click to add or remove a beat."></canvas>
-      <div id="beat-info" class="hint"></div>
-      <div class="row wrap" id="beat-tools">
-        <select id="beat-kind"><option value="beats">Beats</option><option value="downbeats">Bar downbeats (estimated)</option><option value="onsets">Onsets / transients</option></select>
-        <button data-beat="half0" title="Half tempo, keep 1st, 3rd…">½</button>
-        <button data-beat="half1" title="Half tempo, keep 2nd, 4th…">½ alt</button>
-        <button data-beat="double" title="Double tempo">×2</button>
-        <button data-beat="shift" title="Move to the off-beat">Phase</button>
-        <select id="beat-sub" title="Subdivision"><option value="1">1/1</option><option value="2">1/2</option><option value="3">1/3</option><option value="4">1/4</option></select>
-        <label class="num">Offset <input id="beat-offset" type="number" value="0" step="5"> ms</label>
-        <button data-beat="nudge-" title="Selected beat one frame earlier">◀ frame</button>
-        <button data-beat="nudge+" title="Selected beat one frame later">frame ▶</button>
-        <button data-beat="reset" title="Discard manual edits">Reset</button>
-      </div>
-      <div class="row wrap">
-        <select id="beat-target"><option value="comp">Commit to comp</option><option value="layer">Commit to music layer</option></select>
-        <select id="beat-policy" title="When a marker already sits on a beat"><option value="skip">Keep existing markers</option><option value="merge">Merge into existing</option></select>
-        <button id="beat-commit" class="primary" disabled>Commit markers</button>
-        <button id="beat-stagger" title="Start each selected layer on the next beat marker">Stagger layers</button>
-      </div>
-      <div id="beat-out" class="out"></div>
-    </section>
-
+    <!-- ================= Motion -->
     <section data-view="motion" class="view" hidden>
-      <p class="hint">Three separate checks. Pick the one that matches what looks wrong.</p>
-      <h2>1 · Keyframes</h2>
-      <div class="row wrap"><button id="keys-analyze">Find redundant keys</button><button id="keys-reduce" disabled>Remove them</button></div>
-      <div id="keys-out" class="out"></div>
-      <h2>2 · Footage cadence</h2>
-      <div class="row wrap"><button id="cad-analyze">Check repeated frames</button><button id="cad-apply" disabled title="Only offered for a regular 3:2 style repeat with high confidence">Create even-cadence copy</button></div>
-      <div id="cad-out" class="out"></div>
-      <h2>3 · Retime</h2>
-      <div class="row wrap">
-        <button data-cmd="retime.set" data-args='{"mode":"none"}' title="Original frames only">No interpolation</button>
-        <button data-cmd="retime.set" data-args='{"mode":"frameMix"}'>Frame Mix</button>
-        <button data-cmd="retime.set" data-args='{"mode":"pixelMotion"}'>Pixel Motion</button>
-        <button id="retime-compare" title="Builds a side-by-side loop of every method around the playhead">Compare side by side</button>
-      </div>
-      <h2>Preview speed</h2>
-      <div class="row"><button id="preview-diag">Is it just the preview?</button></div>
-      <div id="motion-out" class="out"></div>
+      <details class="group" data-key="mo.anim" open><summary><span class="chev"></span><span class="gt">Animation presets</span><span class="cnt" id="anim-count">0</span></summary><div class="gb">
+        <div class="chips" id="anim-groups"></div>
+        <div class="bar">
+          <input id="anim-filter" type="text" placeholder="Filter presets">
+          <span class="lbl">At</span><select id="anim-at"><option value="in">Layer start</option><option value="playhead">Playhead</option><option value="out">Layer end</option></select>
+        </div>
+        <div class="kv">
+          <span class="lbl">Length</span><input type="range" id="anim-dur" min="4" max="60" value="0"><output id="anim-dur-o">preset</output>
+          <span class="lbl">Strength</span><input type="range" id="anim-str" min="20" max="200" value="100"><output id="anim-str-o">100%</output>
+        </div>
+        <div class="cards" id="anim-grid"></div>
+      </div></details>
+      <details class="group" data-key="mo.ease" open><summary><span class="chev"></span><span class="gt">Easing</span></summary><div class="gb">
+        <p class="note">Select keyframes, then click a curve. Drag the two handles to shape your own.</p>
+        <div class="curve">
+          <canvas id="ease-canvas" width="380" height="380" tabindex="0" aria-label="Easing curve editor"></canvas>
+          <div>
+            <div class="demo"><i id="ease-dot"></i></div>
+            <div class="bar"><input type="text" id="ease-val" value="0.33, 0, 0.67, 1" aria-label="Curve values"><button id="ease-apply" class="primary">Apply</button></div>
+            <div class="bar"><button id="ease-read" title="Read the curve from the selected keyframes">Read from keys</button><button id="ease-save" title="Keep this curve in My curves">Save curve</button></div>
+          </div>
+        </div>
+        <div class="cards small" id="ease-grid" style="margin-top:8px"></div>
+      </div></details>
+      <details class="group" data-key="mo.expr"><summary><span class="chev"></span><span class="gt">Expressions</span><span class="cnt" id="expr-count">0</span></summary><div class="gb">
+        <p class="note">Select a property (or just a layer) and click one. Sliders set its values first.</p>
+        <div class="cards small" id="expr-grid"></div>
+        <div id="expr-params"></div>
+        <div class="bar"><button data-cmd="expr.remove" data-args='{}'>Remove expression</button><button data-cmd="expr.bake" data-args='{}' title="Convert the expression to keyframes">Bake to keyframes</button></div>
+      </div></details>
+      <div data-group="Keyframe tools" data-tiles="motion.keys" data-open></div>
+      <details class="group" data-key="mo.clean"><summary><span class="chev"></span><span class="gt">Clean redundant keyframes</span></summary><div class="gb">
+        <div class="bar"><button id="keys-analyze">Find redundant keys</button><button id="keys-reduce" disabled>Remove them</button></div>
+        <div id="keys-out" class="out"></div>
+      </div></details>
+      <div id="out-motion" class="out"></div>
     </section>
 
+    <!-- ================= Time -->
+    <section data-view="time" class="view" hidden>
+      <details class="group" data-key="ti.seq" open><summary><span class="chev"></span><span class="gt">Sequence and trim</span></summary><div class="gb">
+        <div class="bar"><span class="lbl">Offset</span><input type="number" id="seq-frames" value="3" min="0" max="600"><span class="lbl">frames</span>
+          <select id="seq-order"><option value="stack">Bottom to top</option><option value="reverse">Top to bottom</option><option value="selection">Selection order</option></select></div>
+        <div data-tiles="time.seq"></div>
+      </div></details>
+      <div data-group="Loop, freeze, reverse" data-tiles="time.more" data-open></div>
+      <details class="group" data-key="ti.beats" open><summary><span class="chev"></span><span class="gt">Beat markers</span></summary><div class="gb">
+        <p class="note">Select the music layer. Analysis reads the layer's own audio and maps it to comp time (trim, offset and stretch included).</p>
+        <div class="bar">
+          <select id="beat-range" title="What part to analyse"><option value="workarea">Work area</option><option value="layer">Whole layer</option></select>
+          <button id="beat-analyze" class="primary">Analyze</button>
+          <button id="beat-play" disabled title="Play the audio with a click on each beat">▶ Audition</button>
+        </div>
+        <canvas id="beat-wave" height="96" tabindex="0" aria-label="Waveform with beat markers. Click to add or remove a beat."></canvas>
+        <div id="beat-info" class="hint"></div>
+        <div class="bar" id="beat-tools">
+          <select id="beat-kind"><option value="beats">Beats</option><option value="downbeats">Bar downbeats (estimated)</option><option value="onsets">Onsets / transients</option></select>
+          <button data-beat="half0" title="Half tempo, keep 1st, 3rd…">½</button>
+          <button data-beat="half1" title="Half tempo, keep 2nd, 4th…">½ alt</button>
+          <button data-beat="double" title="Double tempo">×2</button>
+          <button data-beat="shift" title="Move to the off-beat">Phase</button>
+          <select id="beat-sub" title="Subdivision"><option value="1">1/1</option><option value="2">1/2</option><option value="3">1/3</option><option value="4">1/4</option></select>
+          <label class="num">Offset <input id="beat-offset" type="number" value="0" step="5"> ms</label>
+          <button data-beat="nudge-" title="Selected beat one frame earlier">◀ frame</button>
+          <button data-beat="nudge+" title="Selected beat one frame later">frame ▶</button>
+          <button data-beat="reset" title="Discard manual edits">Reset</button>
+        </div>
+        <div class="bar">
+          <select id="beat-target"><option value="comp">Commit to comp</option><option value="layer">Commit to music layer</option></select>
+          <select id="beat-policy" title="When a marker already sits on a beat"><option value="skip">Keep existing markers</option><option value="merge">Merge into existing</option></select>
+          <button id="beat-commit" class="primary" disabled>Commit markers</button>
+          <button id="beat-stagger" title="Start each selected layer on the next beat marker">Stagger layers on beats</button>
+        </div>
+        <div id="beat-out" class="out"></div>
+      </div></details>
+      <details class="group" data-key="ti.smooth"><summary><span class="chev"></span><span class="gt">Choppy footage: cadence and retime</span></summary><div class="gb">
+        <div class="bar"><button id="cad-analyze">Check repeated frames</button><button id="cad-apply" disabled title="Only offered for a regular repeat pattern with high confidence">Create even-cadence copy</button></div>
+        <div id="cad-out" class="out"></div>
+        <div class="bar" style="margin-top:8px">
+          <button data-cmd="retime.set" data-args='{"mode":"none"}' title="Original frames only">No interpolation</button>
+          <button data-cmd="retime.set" data-args='{"mode":"frameMix"}'>Frame Mix</button>
+          <button data-cmd="retime.set" data-args='{"mode":"pixelMotion"}'>Pixel Motion</button>
+          <button id="retime-compare" title="Builds a side-by-side loop of every method around the playhead">Compare side by side</button>
+          <button id="preview-diag">Is it just the preview?</button>
+        </div>
+        <div id="motion-out" class="out"></div>
+      </div></details>
+      <div id="out-time" class="out"></div>
+    </section>
+
+    <!-- ================= FX -->
+    <section data-view="fx" class="view" hidden>
+      <details class="group" data-key="fx.looks" open><summary><span class="chev"></span><span class="gt">Looks</span><span class="cnt" id="fx-count">0</span></summary><div class="gb">
+        <div class="bar"><input id="fx-filter" type="text" placeholder="Filter looks"><button id="use-frame" title="Show every preview on the frame at your playhead">Use my frame</button><button id="fx-avail" aria-pressed="true" title="Hide looks that need effects you do not have">Installed only</button></div>
+        <div class="chips" id="fx-tags"></div>
+        <div class="cards" id="fx-grid"></div>
+      </div></details>
+      <div data-group="Effect tools" data-tiles="fx.tools" data-open></div>
+      <details class="group" data-key="fx.mine"><summary><span class="chev"></span><span class="gt">My presets and .ffx</span></summary><div class="gb">
+        <div class="bar"><input id="preset-filter" type="text" placeholder="Filter by name or tag"><button id="preset-fav" title="Favourites only" aria-pressed="false">★</button></div>
+        <div id="preset-list" class="list"></div>
+        <details class="opts"><summary>Add / manage</summary>
+          <div class="bar">
+            <button id="preset-import-ffx" title="Add an .ffx animation preset file to the library">Import .ffx</button>
+            <button id="preset-save-native" title="Opens After Effects' own Save Animation Preset dialog for the selected properties">Save preset from selection…</button>
+            <button id="preset-new-recipe">New recipe</button>
+            <button id="preset-export">Export library</button>
+            <button id="preset-import">Import library</button>
+          </div>
+          <div id="preset-editor" hidden>
+            <input id="pe-name" type="text" placeholder="Name">
+            <input id="pe-tags" type="text" placeholder="Tags, comma separated" style="margin-top:6px">
+            <textarea id="pe-steps" rows="6" spellcheck="false" style="margin-top:6px" placeholder='Steps, e.g. [{"cmd":"effect.add","args":{"matchName":"ADBE Gaussian Blur 2","props":{"Blurriness":12}}}]'></textarea>
+            <div class="bar" style="margin-top:6px"><button id="pe-save" class="primary">Save</button><button id="pe-cancel">Cancel</button></div>
+          </div>
+        </details>
+        <div id="preset-out" class="out"></div>
+      </div></details>
+      <div id="out-fx" class="out"></div>
+    </section>
+
+    <!-- ================= Text -->
+    <section data-view="text" class="view" hidden>
+      <details class="group" data-key="tx.anim" open><summary><span class="chev"></span><span class="gt">Text animations</span><span class="cnt" id="text-count">0</span></summary><div class="gb">
+        <div class="chips" id="text-groups"></div>
+        <div class="bar"><input id="text-sample" type="text" value="Level up" placeholder="Preview text"><span class="lbl">At</span><select id="text-at"><option value="in">Layer start</option><option value="playhead">Playhead</option><option value="out">Layer end</option></select></div>
+        <div class="cards" id="text-grid"></div>
+      </div></details>
+      <div data-group="Text tools" data-tiles="text.tools" data-open></div>
+      <details class="group" data-key="tx.fonts"><summary><span class="chev"></span><span class="gt">Font replacer</span></summary><div class="gb">
+        <div class="bar"><button id="font-scan">List fonts in this project</button></div>
+        <div id="font-list" class="list"></div>
+        <div class="bar" style="margin-top:6px"><input id="font-to" type="text" placeholder="Replace with (font name as AE shows it, e.g. SegoeUI-Bold)"><button id="font-go" class="primary" disabled>Replace</button></div>
+        <div id="font-out" class="out"></div>
+      </div></details>
+      <div id="out-text" class="out"></div>
+    </section>
+
+    <!-- ================= Color -->
+    <section data-view="color" class="view" hidden>
+      <details class="group" data-key="co.apply" open><summary><span class="chev"></span><span class="gt">Apply a colour</span></summary><div class="gb">
+        <div class="bar"><input type="color" id="color-pick" value="#ff6fae"><input type="text" id="color-hex" value="#ff6fae" style="max-width:96px">
+          <select id="color-target"><option value="auto">Auto (fill, text or solid)</option><option value="fill">Shape fill</option><option value="stroke">Shape stroke</option><option value="text">Text</option><option value="solid">Solid</option></select>
+          <button id="color-apply" class="primary">Apply</button><button id="color-read" title="Collect the colours of the selected layers">Read from selection</button></div>
+        <div id="color-recent" class="pal" style="border:1px solid var(--line);border-radius:8px;overflow:hidden"></div>
+      </div></details>
+      <details class="group" data-key="co.pal" open><summary><span class="chev"></span><span class="gt">Palettes</span><span class="cnt" id="pal-count">0</span></summary><div class="gb">
+        <p class="note">Click a colour to apply it to the selection. Shift-click copies it to the picker.</p>
+        <div class="cards" id="pal-grid"></div>
+        <div class="bar" style="margin-top:8px"><input id="pal-name" type="text" placeholder="Name a palette from the recent colours"><button id="pal-save">Save palette</button></div>
+      </div></details>
+      <details class="group" data-key="co.grad" open><summary><span class="chev"></span><span class="gt">Gradients</span><span class="cnt" id="grad-count">0</span></summary><div class="gb">
+        <div class="cards small" id="grad-grid"></div>
+      </div></details>
+      <div id="out-color" class="out"></div>
+    </section>
+
+    <!-- ================= Shapes -->
+    <section data-view="shapes" class="view" hidden>
+      <details class="group" data-key="sh.new" open><summary><span class="chev"></span><span class="gt">New shape layer</span></summary><div class="gb">
+        <div class="bar"><span class="lbl">Fill</span><input type="color" id="shape-fill" value="#ff8a5b"><label class="chk" style="margin:0 6px"><input type="checkbox" id="shape-fill-on" checked>on</label>
+          <span class="lbl">Stroke</span><input type="color" id="shape-stroke" value="#ffffff"><label class="chk" style="margin:0 6px"><input type="checkbox" id="shape-stroke-on">on</label>
+          <input type="number" id="shape-sw" value="6" min="0" max="200" title="Stroke width"></div>
+        <div class="bar"><span class="lbl">Size</span><input type="number" id="shape-w" value="400" min="1"><span class="lbl">×</span><input type="number" id="shape-h" value="400" min="1"><span class="lbl">Roundness</span><input type="number" id="shape-round" value="0" min="0"><span class="lbl">Points</span><input type="number" id="shape-points" value="5" min="3" max="64"></div>
+        <div data-tiles="shapes.new"></div>
+      </div></details>
+      <div data-group="Add to selected shape layers" data-tiles="shapes.ops" data-open></div>
+      <div id="out-shapes" class="out"></div>
+    </section>
+
+    <!-- ================= Comps -->
+    <section data-view="comps" class="view" hidden>
+      <details class="group" data-key="cp.nav" open><summary><span class="chev"></span><span class="gt">Navigator</span></summary><div class="gb">
+        <div class="bar"><input id="comp-filter" type="text" placeholder="Find a comp"><button id="comp-refresh">Refresh</button></div>
+        <div id="comp-tree" class="tree"></div>
+      </div></details>
+      <div data-group="New comp" data-tiles="comps.new" data-open></div>
+      <div data-group="This comp" data-tiles="comps.this" data-open></div>
+      <div id="out-comps" class="out"></div>
+    </section>
+
+    <!-- ================= Project -->
+    <section data-view="project" class="view" hidden>
+      <div data-group="Housekeeping" data-tiles="project.tools" data-open></div>
+      <details class="group" data-key="pr.shelf" open><summary><span class="chev"></span><span class="gt">Shelf: reuse across projects</span></summary><div class="gb">
+        <div class="bar">
+          <button id="shelf-copy-comps" title="Copy the selected comps (Project panel) or the open comp">Copy comp</button>
+          <button id="shelf-copy-layers" title="Copy the selected layers of the open comp">Copy layers</button>
+          <button id="dup-indep" title="Clone this comp and every nested comp so the copy is fully separate">Duplicate independently</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="shelf-portable"> Portable: also copy media into the package</label>
+        <label class="chk"><input type="checkbox" id="shelf-save" checked> Save project first (unsaved edits are otherwise not included)</label>
+        <div id="shelf-list" class="list" style="margin-top:8px"></div>
+        <div id="shelf-out" class="out"></div>
+      </div></details>
+      <div id="out-project" class="out"></div>
+    </section>
+
+    <!-- ================= Matte -->
     <section data-view="matte" class="view" hidden>
-      <p class="hint">Select the shot layer, click the subject, then propagate. Preview is a labelled proxy; the final matte is always computed from the original footage.</p>
-      <div class="row wrap">
-        <button id="matte-frame" class="primary">Load frame at playhead</button>
-        <select id="matte-alpha" title="Hard-edged: best for solid subjects. Soft: better on blur and soft edges, experimental, poor on hair"><option value="binary">Hard-edged mask</option><option value="soft">Soft edges (experimental)</option></select>
-      </div>
-      <div class="stage"><canvas id="matte-canvas" tabindex="0" aria-label="Frame. Click to mark the subject, Alt-click to mark background."></canvas></div>
-      <div class="row wrap">
-        <button id="matte-clear">Clear points</button>
-        <button id="matte-preview" disabled>Preview (proxy)</button>
-        <button id="matte-final" disabled class="primary">Make final matte</button>
-        <button id="matte-attach" disabled>Attach to layer</button>
-        <button id="matte-roto" title="After Effects' own Roto Brush. You paint; this only prepares the layer.">Native Roto Brush (guided)</button>
-      </div>
-      <div id="matte-review" class="list"></div>
-      <div id="matte-out" class="out"></div>
+      <details class="group" data-key="ma.main" open><summary><span class="chev"></span><span class="gt">Isolate a subject</span></summary><div class="gb">
+        <p class="note">Select the shot layer, click the subject, then propagate. The preview is a labelled proxy; the final matte is always computed from the original footage.</p>
+        <div class="bar">
+          <button id="matte-frame" class="primary">Load frame at playhead</button>
+          <select id="matte-alpha" title="Hard-edged: best for solid subjects. Soft: better on blur and soft edges, experimental, poor on hair"><option value="binary">Hard-edged mask</option><option value="soft">Soft edges (experimental)</option></select>
+        </div>
+        <div class="mstage"><canvas id="matte-canvas" tabindex="0" aria-label="Frame. Click to mark the subject, Alt-click to mark background."></canvas></div>
+        <div class="bar">
+          <button id="matte-clear">Clear points</button>
+          <button id="matte-preview" disabled>Preview (proxy)</button>
+          <button id="matte-final" disabled class="primary">Make final matte</button>
+          <button id="matte-attach" disabled>Attach to layer</button>
+          <button id="matte-roto" title="After Effects' own Roto Brush. You paint; this only prepares the layer.">Native Roto Brush (guided)</button>
+        </div>
+        <div id="matte-review" class="list"></div>
+        <div id="matte-out" class="out"></div>
+      </div></details>
     </section>
 
+    <!-- ================= Ideas -->
     <section data-view="ideas" class="view" hidden>
-      <div class="row">
-        <input id="idea-intent" type="text" placeholder='What should it do?  e.g. "make the reveal punchier"'>
-        <button id="idea-go" class="primary">Suggest</button>
-      </div>
-      <div id="idea-list" class="list"></div>
-      <details class="opts"><summary>Privacy</summary>
-        <label class="chk"><input type="checkbox" id="idea-feedback"> Remember which suggestions I accept or dismiss (stored only on this PC)</label>
-        <button id="idea-forget">Delete suggestion history</button>
-        <p class="hint">Suggestions are computed locally from recipes on this PC. Nothing is uploaded.</p>
-      </details>
-      <div id="idea-out" class="out"></div>
+      <details class="group" data-key="id.main" open><summary><span class="chev"></span><span class="gt">Suggest for this shot</span></summary><div class="gb">
+        <div class="bar"><input id="idea-intent" type="text" placeholder='What should it do?  e.g. "make the reveal punchier"'><button id="idea-go" class="primary">Suggest</button></div>
+        <div id="idea-list" class="list"></div>
+        <details class="opts"><summary>Privacy</summary>
+          <label class="chk"><input type="checkbox" id="idea-feedback"> Remember which suggestions I accept or dismiss (stored only on this PC)</label>
+          <button id="idea-forget">Delete suggestion history</button>
+          <p class="hint">Suggestions are computed locally from recipes on this PC. Nothing is uploaded.</p>
+        </details>
+        <div id="idea-out" class="out"></div>
+      </div></details>
     </section>
 
+    <!-- ================= Folders -->
     <section data-view="folders" class="view" hidden>
-      <div id="folder-sets" class="list"></div>
-      <div class="row wrap"><button id="folder-new">New folder set</button>
-        <label class="chk"><input type="checkbox" id="folder-windows"> Fallback: separate windows instead of tabs</label></div>
-      <div id="folder-editor" hidden>
-        <input id="fe-name" type="text" placeholder="Set name">
-        <textarea id="fe-paths" rows="6" spellcheck="false" placeholder="One folder per line, in tab order"></textarea>
-        <div class="row"><button id="fe-browse">Add folder…</button><button id="fe-save" class="primary">Save</button><button id="fe-cancel">Cancel</button><button id="fe-delete" class="danger">Delete</button></div>
-      </div>
-      <div id="folder-out" class="out"></div>
+      <details class="group" data-key="fo.main" open><summary><span class="chev"></span><span class="gt">Folder sets</span></summary><div class="gb">
+        <div id="folder-sets" class="list"></div>
+        <div class="bar" style="margin-top:8px"><button id="folder-new">New folder set</button>
+          <label class="chk" style="margin:0"><input type="checkbox" id="folder-windows"> Separate windows instead of tabs</label></div>
+        <div id="folder-editor" hidden>
+          <input id="fe-name" type="text" placeholder="Set name">
+          <textarea id="fe-paths" rows="6" spellcheck="false" style="margin-top:6px" placeholder="One folder per line, in tab order"></textarea>
+          <div class="bar" style="margin-top:6px"><button id="fe-browse">Add folder…</button><button id="fe-save" class="primary">Save</button><button id="fe-cancel">Cancel</button><button id="fe-delete" class="danger">Delete</button></div>
+        </div>
+        <div id="folder-out" class="out"></div>
+      </div></details>
+    </section>
+
+    <!-- ================= Stats -->
+    <section data-view="stats" class="view" hidden>
+      <details class="group" data-key="st.time" open><summary><span class="chev"></span><span class="gt">Working time</span></summary><div class="gb">
+        <p class="note">Counted only while After Effects is in front and you are active. Stored on this PC only.</p>
+        <div class="stat" id="stat-cards"></div>
+        <div id="stat-projects" class="list"></div>
+        <div class="bar" style="margin-top:8px"><label class="chk" style="margin:0"><input type="checkbox" id="stat-on" checked> Track working time</label><button id="stat-clear" class="danger">Delete history</button></div>
+      </div></details>
+      <details class="group" data-key="st.sys" open><summary><span class="chev"></span><span class="gt">System</span></summary><div class="gb">
+        <p class="note">The live strip is at the bottom of the panel. Click it for per-process detail, cache size and diagnostics export.</p>
+        <button id="sys-open">Show system detail</button>
+      </div></details>
     </section>
   </main>
 
@@ -213,12 +351,18 @@ window.onerror = function (msg, src, line) {
 <script src="js/recommend/recommend.js"></script>
 <script src="js/recommend/feedback.js"></script>
 <script src="js/beats-grid.js"></script>
+<script src="js/anim-engine.js"></script>
 <script>window.module = window.__aewModule;</script>
+<script src="js/icons.js"></script>
 <script src="js/core.js"></script>
+<script src="js/sections.js"></script>
 <script src="js/features.js"></script>
 <script src="js/beats.js"></script>
 <script src="js/matte.js"></script>
 <script src="js/ideas.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/studio-presets.js"></script>
+<script src="js/studio-more.js"></script>
 <script src="js/system.js"></script>
 <script src="js/main.js"></script>
 </body>

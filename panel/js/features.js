@@ -13,6 +13,12 @@
         return {};
     }
     P.createArgs = createArgs;
+    P.tileResult = P.tileResult || {};
+    P.tileResult["audit.project"] = function (r) {
+        if (!r.ok) return ""; var x = r.result;
+        return "<div><b>" + x.comps + " comps checked</b></div>" + (x.missingFootage.length ? warnList("Missing footage:", x.missingFootage.map(function (m) { return m.name + "  (" + m.path + ")"; }), "bad") : "<div class='ok'>No missing footage</div>") + (x.missingEffects.length ? warnList("Missing effects:", x.missingEffects.map(function (m) { return m.effect + " ×" + m.uses; }), "bad") : "<div class='ok'>No missing effects</div>") + warnList("Fonts the project uses (" + x.fontNote + "):", x.fontsUsed, "hint");
+    };
+    ["layer.null", "layer.adjustment", "layer.precompose", "anchor.move"].forEach(function (id) { P.tileResult[id] = function (r) { return describe(id, r) || P.describeResult(id, r); }; });
     function describe(id, r) {
         if (!r.ok) return "";
         var x = r.result, h = "";
@@ -23,25 +29,18 @@
         return h;
     }
     P.initActions = function () {
-        $("actions-create").innerHTML = CREATE.map(function (id) { return "<button data-cmd='" + id + "' title='" + esc(AEWRegistry.byId[id].affects) + "'>" + esc(AEWRegistry.byId[id].label) + "</button>"; }).join("");
         ["opt-null-parent", "opt-pre-trim", "opt-pre-leave"].forEach(function (id) { $(id).checked = !!P.settings.opts[id]; $(id).addEventListener("change", function () { P.settings.opts[id] = $(id).checked; P.save(); }); });
         document.body.addEventListener("click", function (e) { // any button carrying data-cmd runs that registry/host command
             var b = e.target.closest ? e.target.closest("button[data-cmd]") : null; if (!b) return;
             var id = b.getAttribute("data-cmd"), args = b.getAttribute("data-args") ? JSON.parse(b.getAttribute("data-args")) : createArgs(id);
-            P.run(id, args).then(function (r) { var h = describe(id, r); if (h) P.out("actions-out", h); });
+            P.run(id, args, { label: b.textContent }).then(function (r) { var h = describe(id, r) || P.describeResult(b.textContent, r); P.note(h); });
         });
         on("btn-rename", function () {
             var base = $("rn-base").value.trim(); if (!base) { P.status("Type the new base name first", "warn"); return; }
             P.run("layers.rename", { base: base, preview: true }).then(function (r) {
                 if (!r.ok) return;
-                P.out("actions-out", "<div>Rename preview</div>" + P.list(r.result.changes.map(function (c) { return c.from + "  →  " + c.to + (c.locked ? "  (locked, skipped)" : ""); })) + "<button id='rn-apply' class='primary'>Apply rename</button>");
+                P.out("actions-out", "<div><b>Rename preview</b></div>" + P.list(r.result.changes.map(function (c) { return c.from + "  →  " + c.to + (c.locked ? "  (locked, skipped)" : ""); })) + "<button id='rn-apply' class='primary'>Apply rename</button>");
                 $("rn-apply").onclick = function () { P.run("layers.rename", { base: base }).then(function () { P.out("actions-out", ""); }); };
-            });
-        });
-        on("btn-audit", function () {
-            P.run("audit.project").then(function (r) {
-                if (!r.ok) return; var x = r.result;
-                P.out("actions-out", "<div>" + x.comps + " comps checked</div>" + (x.missingFootage.length ? warnList("Missing footage:", x.missingFootage.map(function (m) { return m.name + "  (" + m.path + ")"; }), "bad") : "<div class='ok'>No missing footage</div>") + (x.missingEffects.length ? warnList("Missing effects:", x.missingEffects.map(function (m) { return m.effect + " ×" + m.uses; }), "bad") : "<div class='ok'>No missing effects</div>") + warnList("Fonts the project uses (" + x.fontNote + "):", x.fontsUsed, "hint"));
             });
         });
     };
@@ -160,14 +159,18 @@
     P.panelCommands["preset.list"] = function () { return { ok: true, result: allPresets().map(function (p) { return { id: p.id, name: p.name, kind: p.kind, tags: p.tags }; }) }; };
     function renderPresets() {
         var f = $("preset-filter").value.toLowerCase().trim();
-        var ps = allPresets().filter(function (p) { return (!favOnly || p.favorite) && (!f || p.name.toLowerCase().indexOf(f) >= 0 || (p.tags || []).join(" ").toLowerCase().indexOf(f) >= 0); });
+        var ps = allPresets().filter(function (p) { return !p.starter && (!favOnly || p.favorite) && (!f || p.name.toLowerCase().indexOf(f) >= 0 || (p.tags || []).join(" ").toLowerCase().indexOf(f) >= 0); });
         ps.sort(function (a, b) { return (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0) || (a.starter ? 1 : 0) - (b.starter ? 1 : 0) || a.name.localeCompare(b.name); });
         $("preset-list").innerHTML = ps.length ? ps.map(function (p) {
             var prev = p.kind === "ffx" ? "Native animation preset (.ffx). Applied at the playhead to each selected layer." : (p.visibleChanges ? [].concat(p.visibleChanges).join("; ") : (p.steps || []).map(function (s) { return s.cmd.replace("effect.add", "add " + ((s.args || {}).displayName || (s.args || {}).matchName || "")).replace("layer.setProps", "set " + Object.keys((s.args || {}).props || {}).join(", ")); }).join(" → "));
             return "<div class='item'><div class='t'><b title='" + esc(p.name) + "'>" + (p.favorite ? "★ " : "") + esc(p.name) + "</b><span class='m'>" + (p.kind === "ffx" ? ".ffx" : (p.steps || []).length + " step" + ((p.steps || []).length === 1 ? "" : "s")) + "</span></div><div class='m'>" + (p.tags || []).map(function (t) { return "<span class='tag'>" + esc(t) + "</span>"; }).join("") + esc(prev) + "</div><div class='a'><button class='primary' data-pa='" + esc(p.id) + "'>Apply</button>" + (p.starter ? "<button data-pc='" + esc(p.id) + "' title='Copy into my presets to edit'>Copy to mine</button>" : "<button data-pf='" + esc(p.id) + "'>" + (p.favorite ? "Unfavourite" : "Favourite") + "</button><button data-pe='" + esc(p.id) + "'>Edit</button><button data-pd='" + esc(p.id) + "' class='danger'>Delete</button>") + "</div></div>";
-        }).join("") : "<div class='empty'>" + (allPresets().length ? "No preset matches that filter." : "No presets yet. Import an .ffx or make a recipe below.") + "</div>";
+        }).join("") : "<div class='empty'>" + (allPresets().length ? "No preset matches that filter." : "Nothing of your own yet. Import an .ffx, make a recipe, or use “Copy to mine” on any look.") + "</div>";
     }
     P.renderPresets = renderPresets;
+    P.copyLookToMine = function (look) { // a built-in look becomes an editable personal recipe
+        lib.presets.push({ id: "p" + Date.now().toString(36), name: look.name + " (mine)", kind: "recipe", steps: JSON.parse(JSON.stringify(look.steps)), tags: (look.intents || []).slice(0, 3), requires: look.requires, created: Date.now(), updated: Date.now() });
+        saveLib(); renderPresets(); var d = $("preset-list").closest("details"); if (d) d.open = true; P.status("Copied to My presets: edit its values there", "ok");
+    };
     function openEditor(p) { editing = p || null; $("preset-editor").hidden = false; $("pe-name").value = p ? p.name : ""; $("pe-tags").value = p ? (p.tags || []).join(", ") : ""; $("pe-steps").value = p && p.steps ? JSON.stringify(p.steps, null, 1) : ""; $("pe-steps").hidden = !!(p && p.kind === "ffx"); $("pe-name").focus(); }
     P.initPresets = function () {
         loadLib(); renderPresets();

@@ -1,0 +1,775 @@
+{
+ "version": 1,
+ "note": "Original text animator presets for AE Workbench. Format: docs/SPEC-V2.md section 6, plus optional static selector.start/end/offset (see docs/research/k-presets-engine.md). Pixel values are for 100 px type. Loop presets need loopOut(\"cycle\") on the animated selector value.",
+ "presets": [
+  {
+   "id": "typewriter",
+   "name": "Typewriter",
+   "group": "in",
+   "durationFrames": 30,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 0,
+    "randomize": false,
+    "smoothness": 0,
+    "animate": "start",
+    "shape": "square",
+    "values": [
+     0,
+     100
+    ]
+   },
+   "ease": [
+    0.333333,
+    0.333333,
+    0.666667,
+    0.666667
+   ],
+   "hint": "Characters appear one at a time, no fade."
+  },
+  {
+   "id": "rise-by-char",
+   "name": "Rise in by character",
+   "group": "in",
+   "durationFrames": 24,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0,
+    "position": [
+     0,
+     60
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampUp",
+    "start": 0,
+    "end": 30,
+    "values": [
+     -30,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.35,
+    0.55,
+    1
+   ],
+   "hint": "Each character rises 60 px into place in an overlapping wave."
+  },
+  {
+   "id": "rise-by-word",
+   "name": "Rise in by word",
+   "group": "in",
+   "durationFrames": 22,
+   "basedOn": "words",
+   "from": {
+    "opacity": 0,
+    "position": [
+     0,
+     50
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampUp",
+    "start": 0,
+    "end": 45,
+    "values": [
+     -45,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.35,
+    0.55,
+    1
+   ],
+   "hint": "Words rise into place one after another."
+  },
+  {
+   "id": "rise-by-line",
+   "name": "Rise in by line",
+   "group": "in",
+   "durationFrames": 22,
+   "basedOn": "lines",
+   "from": {
+    "opacity": 0,
+    "position": [
+     0,
+     70
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampUp",
+    "start": 0,
+    "end": 60,
+    "values": [
+     -60,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.35,
+    0.55,
+    1
+   ],
+   "hint": "Lines rise into place, top line first."
+  },
+  {
+   "id": "fade-by-word",
+   "name": "Fade in by word",
+   "group": "in",
+   "durationFrames": 24,
+   "basedOn": "words",
+   "from": {
+    "opacity": 0
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 0,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "start",
+    "shape": "square",
+    "values": [
+     0,
+     100
+    ]
+   },
+   "ease": [
+    0.333333,
+    0.333333,
+    0.666667,
+    0.666667
+   ],
+   "hint": "Words fade in one at a time at a steady pace: good for spoken captions."
+  },
+  {
+   "id": "pop-by-char",
+   "name": "Scale pop by character",
+   "group": "in",
+   "durationFrames": 20,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0,
+    "scale": [
+     0,
+     0
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampUp",
+    "start": 0,
+    "end": 25,
+    "values": [
+     -25,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.35,
+    0.55,
+    1
+   ],
+   "hint": "Characters pop up from nothing in a quick wave."
+  },
+  {
+   "id": "tracking-in",
+   "name": "Tracking in",
+   "group": "in",
+   "durationFrames": 30,
+   "basedOn": "lines",
+   "from": {
+    "opacity": 0,
+    "tracking": 400
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 0,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "start",
+    "shape": "square",
+    "values": [
+     0,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.75,
+    0.35,
+    1
+   ],
+   "hint": "Letters close in from wide spacing while fading in (based on lines so the whole line tracks together)."
+  },
+  {
+   "id": "blur-by-char",
+   "name": "Blur in by character",
+   "group": "in",
+   "durationFrames": 24,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0,
+    "blur": [
+     30,
+     30
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampUp",
+    "start": 0,
+    "end": 35,
+    "values": [
+     -35,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.35,
+    0.55,
+    1
+   ],
+   "hint": "Characters come into focus from a blur in a soft wave."
+  },
+  {
+   "id": "rotate-by-char",
+   "name": "Rotate in by character",
+   "group": "in",
+   "durationFrames": 24,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0,
+    "rotation": -90,
+    "position": [
+     0,
+     30
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampUp",
+    "start": 0,
+    "end": 30,
+    "values": [
+     -30,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.35,
+    0.55,
+    1
+   ],
+   "hint": "Characters swing upright from a quarter turn."
+  },
+  {
+   "id": "drop-by-char",
+   "name": "Drop in by character",
+   "group": "in",
+   "durationFrames": 22,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0,
+    "position": [
+     0,
+     -90
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampUp",
+    "start": 0,
+    "end": 30,
+    "values": [
+     -30,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.35,
+    0.55,
+    1
+   ],
+   "hint": "Characters drop from above into place."
+  },
+  {
+   "id": "random-fade",
+   "name": "Random fade in",
+   "group": "in",
+   "durationFrames": 24,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 0,
+    "randomize": true,
+    "smoothness": 100,
+    "animate": "start",
+    "shape": "square",
+    "values": [
+     0,
+     100
+    ]
+   },
+   "ease": [
+    0.333333,
+    0.333333,
+    0.666667,
+    0.666667
+   ],
+   "hint": "Characters fade in in random order."
+  },
+  {
+   "id": "slide-by-line",
+   "name": "Slide in by line",
+   "group": "in",
+   "durationFrames": 22,
+   "basedOn": "lines",
+   "from": {
+    "opacity": 0,
+    "position": [
+     -140,
+     0
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampUp",
+    "start": 0,
+    "end": 50,
+    "values": [
+     -50,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.35,
+    0.55,
+    1
+   ],
+   "hint": "Lines slide in from the left, one after another."
+  },
+  {
+   "id": "slam-by-word",
+   "name": "Slam in by word",
+   "group": "in",
+   "durationFrames": 18,
+   "basedOn": "words",
+   "from": {
+    "opacity": 0,
+    "scale": [
+     220,
+     220
+    ],
+    "blur": [
+     12,
+     12
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampUp",
+    "start": 0,
+    "end": 40,
+    "values": [
+     -40,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.35,
+    0.55,
+    1
+   ],
+   "hint": "Words slam down from double size: titles and hype text."
+  },
+  {
+   "id": "stretch-by-char",
+   "name": "Stretch up by character",
+   "group": "in",
+   "durationFrames": 20,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0,
+    "scale": [
+     100,
+     0
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampUp",
+    "start": 0,
+    "end": 30,
+    "values": [
+     -30,
+     100
+    ]
+   },
+   "ease": [
+    0.25,
+    0.35,
+    0.55,
+    1
+   ],
+   "hint": "Characters grow up from the baseline."
+  },
+  {
+   "id": "fade-out-by-char",
+   "name": "Fade out by character",
+   "group": "out",
+   "durationFrames": 20,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 0,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "end",
+    "shape": "square",
+    "values": [
+     0,
+     100
+    ]
+   },
+   "ease": [
+    0.333333,
+    0.333333,
+    0.666667,
+    0.666667
+   ],
+   "hint": "Characters fade out left to right."
+  },
+  {
+   "id": "sink-out-by-word",
+   "name": "Sink out by word",
+   "group": "out",
+   "durationFrames": 20,
+   "basedOn": "words",
+   "from": {
+    "opacity": 0,
+    "position": [
+     0,
+     50
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampDown",
+    "start": 0,
+    "end": 45,
+    "values": [
+     -45,
+     100
+    ]
+   },
+   "ease": [
+    0.45,
+    0,
+    0.75,
+    0.65
+   ],
+   "hint": "Words sink and fade, left to right."
+  },
+  {
+   "id": "blur-out-by-char",
+   "name": "Blur out by character",
+   "group": "out",
+   "durationFrames": 22,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0,
+    "blur": [
+     30,
+     30
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampDown",
+    "start": 0,
+    "end": 35,
+    "values": [
+     -35,
+     100
+    ]
+   },
+   "ease": [
+    0.45,
+    0,
+    0.75,
+    0.65
+   ],
+   "hint": "Characters dissolve into blur in a soft wave."
+  },
+  {
+   "id": "backspace",
+   "name": "Backspace",
+   "group": "out",
+   "durationFrames": 24,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 0,
+    "randomize": false,
+    "smoothness": 0,
+    "animate": "start",
+    "shape": "square",
+    "values": [
+     100,
+     0
+    ]
+   },
+   "ease": [
+    0.333333,
+    0.333333,
+    0.666667,
+    0.666667
+   ],
+   "hint": "Characters disappear from the end, like deleting text."
+  },
+  {
+   "id": "shrink-out-by-char",
+   "name": "Shrink out by character",
+   "group": "out",
+   "durationFrames": 18,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 0,
+    "scale": [
+     0,
+     0
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampDown",
+    "start": 0,
+    "end": 25,
+    "values": [
+     -25,
+     100
+    ]
+   },
+   "ease": [
+    0.45,
+    0,
+    0.75,
+    0.65
+   ],
+   "hint": "Characters shrink to nothing in a quick wave."
+  },
+  {
+   "id": "rise-out-by-line",
+   "name": "Rise out by line",
+   "group": "out",
+   "durationFrames": 20,
+   "basedOn": "lines",
+   "from": {
+    "opacity": 0,
+    "position": [
+     0,
+     -60
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 100,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "rampDown",
+    "start": 0,
+    "end": 60,
+    "values": [
+     -60,
+     100
+    ]
+   },
+   "ease": [
+    0.45,
+    0,
+    0.75,
+    0.65
+   ],
+   "hint": "Lines lift away and fade, top line first."
+  },
+  {
+   "id": "wave-loop",
+   "name": "Wave",
+   "group": "loop",
+   "durationFrames": 40,
+   "basedOn": "chars",
+   "from": {
+    "position": [
+     0,
+     -24
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 0,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "smooth",
+    "start": 0,
+    "end": 30,
+    "values": [
+     -30,
+     100
+    ]
+   },
+   "ease": [
+    0.333333,
+    0.333333,
+    0.666667,
+    0.666667
+   ],
+   "hint": "A wave travels through the characters, forever."
+  },
+  {
+   "id": "pulse-loop-chars",
+   "name": "Pulse wave",
+   "group": "loop",
+   "durationFrames": 36,
+   "basedOn": "chars",
+   "from": {
+    "scale": [
+     125,
+     125
+    ]
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 0,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "triangle",
+    "start": 0,
+    "end": 25,
+    "values": [
+     -25,
+     100
+    ]
+   },
+   "ease": [
+    0.333333,
+    0.333333,
+    0.666667,
+    0.666667
+   ],
+   "hint": "A swell travels through the characters."
+  },
+  {
+   "id": "shimmer-loop",
+   "name": "Shimmer",
+   "group": "loop",
+   "durationFrames": 45,
+   "basedOn": "chars",
+   "from": {
+    "opacity": 45
+   },
+   "selector": {
+    "easeHigh": 0,
+    "easeLow": 0,
+    "randomize": false,
+    "smoothness": 100,
+    "animate": "offset",
+    "shape": "smooth",
+    "start": 0,
+    "end": 35,
+    "values": [
+     -35,
+     100
+    ]
+   },
+   "ease": [
+    0.333333,
+    0.333333,
+    0.666667,
+    0.666667
+   ],
+   "hint": "A dim band sweeps across the text, like a shine in reverse."
+  }
+ ]
+}

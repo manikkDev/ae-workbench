@@ -1,0 +1,208 @@
+{
+ "generated": "by the k-presets-engine task for the v2 looks in recipes.json; nothing here was run inside After Effects",
+ "howToCheck": "Same as matchnames-to-verify.json: effects.available for the matchNames, then add each effect to a test solid and list fx.property(i).name; confirm popup indices. Or extend harness/tests/t_recipes.jsx to iterate data.looks too.",
+ "effects": [
+  {
+   "matchName": "ADBE Find Edges",
+   "displayName": "Find Edges",
+   "newEffect": true,
+   "params": {
+    "Invert": {
+     "value": 0,
+     "stringFoundIn": "Find_Edges.aex",
+     "needsLiveCheck": true
+    },
+    "Blend With Original": {
+     "value": 20,
+     "stringFoundIn": "Find_Edges.aex",
+     "needsLiveCheck": true
+    }
+   },
+   "usedBy": [
+    "lk-sketch-edges"
+   ],
+   "matchNameEvidence": [
+    "exact string present in the installed AE 2020 plug-in Find_Edges.aex (searched 2026-12-12, AE not launched)"
+   ],
+   "matchNameStatus": "one source (installed binary string); confirm with effects.available in 17.5",
+   "popupAssumption": "Invert is a checkbox (0 = dark lines on white)"
+  },
+  {
+   "matchName": "ADBE HUE SATURATION",
+   "displayName": "Hue/Saturation",
+   "newEffect": false,
+   "params": {
+    "Master Hue": {
+     "value": -20,
+     "stringFoundIn": "Hue_Sat.aex",
+     "needsLiveCheck": true
+    }
+   },
+   "usedBy": [
+    "lk-underwater-sway"
+   ],
+   "matchNameEvidence": [
+    "already listed in matchnames-to-verify.json"
+   ],
+   "matchNameStatus": "verified earlier; only the new parameters below need checking",
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Leave Color",
+   "displayName": "Leave Color",
+   "newEffect": true,
+   "params": {
+    "Amount to Decolor": {
+     "value": 100,
+     "stringFoundIn": "Leave_Color.aex",
+     "needsLiveCheck": true
+    },
+    "Color To Leave": {
+     "value": [
+      0.86,
+      0.1,
+      0.1,
+      1
+     ],
+     "stringFoundIn": "Leave_Color.aex",
+     "needsLiveCheck": true
+    },
+    "Tolerance": {
+     "value": 25,
+     "stringFoundIn": "Leave_Color.aex",
+     "needsLiveCheck": true
+    }
+   },
+   "usedBy": [
+    "lk-color-isolate"
+   ],
+   "matchNameEvidence": [
+    "exact string present in the installed AE 2020 plug-in Leave_Color.aex (searched 2026-12-12, AE not launched)"
+   ],
+   "matchNameStatus": "one source (installed binary string); confirm with effects.available in 17.5",
+   "popupAssumption": null,
+   "colorFormat": "colour values are written as [r,g,b,a] 0..1, like rd-caption-scrim"
+  },
+  {
+   "matchName": "ADBE PhotoFilterPS",
+   "displayName": "Photo Filter",
+   "newEffect": false,
+   "params": {
+    "Filter": {
+     "value": 3,
+     "stringFoundIn": "Photo Filter.aex",
+     "needsLiveCheck": true
+    }
+   },
+   "usedBy": [
+    "lk-cool-grade"
+   ],
+   "matchNameEvidence": [
+    "already listed in matchnames-to-verify.json"
+   ],
+   "matchNameStatus": "verified earlier; only the new parameters below need checking",
+   "popupAssumption": "Filter = 3 is assumed to be Cooling Filter (80): popup string in Photo Filter.aex lists Warming Filter (85) | Warming Filter (81) | Cooling Filter (80) | ..."
+  },
+  {
+   "matchName": "ADBE Posterize",
+   "displayName": "Posterize",
+   "newEffect": true,
+   "params": {
+    "Level": {
+     "value": 6,
+     "stringFoundIn": "Posterize.aex",
+     "needsLiveCheck": true
+    }
+   },
+   "usedBy": [
+    "lk-cel-posterize"
+   ],
+   "matchNameEvidence": [
+    "exact string present in the installed AE 2020 plug-in Posterize.aex (searched 2026-12-12, AE not launched)"
+   ],
+   "matchNameStatus": "one source (installed binary string); confirm with effects.available in 17.5",
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Threshold2",
+   "displayName": "Threshold",
+   "newEffect": true,
+   "params": {
+    "Level": {
+     "value": 128,
+     "stringFoundIn": "Threshold.aex",
+     "needsLiveCheck": true
+    }
+   },
+   "usedBy": [
+    "lk-manga-threshold"
+   ],
+   "matchNameEvidence": [
+    "exact string present in the installed AE 2020 plug-in Threshold.aex (searched 2026-12-12, AE not launched)"
+   ],
+   "matchNameStatus": "one source (installed binary string); confirm with effects.available in 17.5",
+   "popupAssumption": null
+  },
+  {
+   "matchName": "ADBE Tint",
+   "displayName": "Tint",
+   "newEffect": true,
+   "params": {
+    "Map Black To": {
+     "value": [
+      0.1,
+      0.05,
+      0.3,
+      1
+     ],
+     "stringFoundIn": "Tint.aex",
+     "needsLiveCheck": true
+    },
+    "Map White To": {
+     "value": [
+      1,
+      0.55,
+      0.3,
+      1
+     ],
+     "stringFoundIn": "Tint.aex",
+     "needsLiveCheck": true
+    },
+    "Amount to Tint": {
+     "value": 100,
+     "stringFoundIn": "Tint.aex",
+     "needsLiveCheck": true
+    }
+   },
+   "usedBy": [
+    "lk-duotone"
+   ],
+   "matchNameEvidence": [
+    "exact string present in the installed AE 2020 plug-in Tint.aex (searched 2026-12-12, AE not launched)"
+   ],
+   "matchNameStatus": "one source (installed binary string); confirm with effects.available in 17.5",
+   "popupAssumption": null,
+   "colorFormat": "colour values are written as [r,g,b,a] 0..1, like rd-caption-scrim"
+  },
+  {
+   "matchName": "CC Vignette",
+   "displayName": "CC Vignette",
+   "newEffect": true,
+   "params": {
+    "Amount": {
+     "value": 60,
+     "stringFoundIn": "CycoreFXHD/Vignette.aex",
+     "needsLiveCheck": true
+    }
+   },
+   "usedBy": [
+    "lk-vignette"
+   ],
+   "matchNameEvidence": [
+    "exact string present in the installed AE 2020 plug-in CycoreFXHD/Vignette.aex (searched 2026-12-12, AE not launched)"
+   ],
+   "matchNameStatus": "one source (installed binary string); confirm with effects.available in 17.5",
+   "popupAssumption": null
+  }
+ ]
+}

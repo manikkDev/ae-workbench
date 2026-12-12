@@ -30,7 +30,7 @@ var AEWP = (function () {
         }
         return s;
     }
-    var defaults = { schema: SCHEMA, pins: ["layer.null", "layer.adjustment", "layer.precompose"], recents: [], tab: "actions", opts: {}, feedbackOptIn: false, feedback: {}, sysExpanded: false, sysPaused: false, lastPaste: null };
+    var defaults = { schema: SCHEMA, groups: {}, pins: ["layer.null", "layer.adjustment", "layer.precompose"], recents: [], tab: "actions", opts: {}, feedbackOptIn: false, feedback: {}, sysExpanded: false, sysPaused: false, lastPaste: null };
     var settingsFile = P.dataPath("settings.json");
     P.settings = migrate(Object.assign({}, defaults, P.readJson(settingsFile, {})));
     P.migrateSettings = migrate;
@@ -40,7 +40,7 @@ var AEWP = (function () {
     // ---------- small UI helpers
     P.$ = function (id) { return document.getElementById(id); };
     P.esc = function (s) { return String(s === undefined || s === null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-    P.status = function (msg, kind) { var s = P.$("status"); s.textContent = msg || ""; s.className = "status" + (kind ? " " + kind : ""); s.title = msg || ""; };
+    P.status = function (msg, kind) { var s = P.$("status"); s.textContent = msg || ""; s.className = "status" + (kind ? " " + kind + " pulse" : ""); s.title = msg || ""; };
     P.out = function (id, html) { P.$(id).innerHTML = html || ""; };
     P.list = function (items, cls) { return items.length ? "<ul>" + items.map(function (x) { return "<li" + (cls ? ' class="' + cls + '"' : "") + ">" + P.esc(x) + "</li>"; }).join("") + "</ul>" : ""; };
     P.fmtBytes = function (b) { if (b >= 1073741824) return (b / 1073741824).toFixed(1) + " GB"; if (b >= 1048576) return (b / 1048576).toFixed(0) + " MB"; return (b / 1024).toFixed(0) + " KB"; };
@@ -49,7 +49,8 @@ var AEWP = (function () {
     var hostQ = Promise.resolve(), hostBusy = 0;
     function evalScript(code) { return new Promise(function (res) { cs.evalScript(code, res); }); }
     P.loadHost = function () {
-        var files = ["aew_core", "aew_actions", "aew_markers", "aew_presets", "aew_graph", "aew_shelf", "aew_dup", "aew_keys", "aew_extras"];
+        var files = ["aew_core", "aew_actions", "aew_markers", "aew_presets", "aew_graph", "aew_shelf", "aew_dup", "aew_keys", "aew_extras", "aew_layers", "aew_transform", "aew_time", "aew_anim", "aew_text", "aew_color", "aew_shapes", "aew_comps", "aew_project", "aew_rigs"]
+            .filter(function (f) { return fs.existsSync(path.join(EXT, "jsx", f + ".jsx")); }); // a missing optional module must not stop the panel
         var dir = extPath().replace(/\\/g, "/");
         return files.reduce(function (p, f) {
             return p.then(function () {
@@ -100,7 +101,7 @@ var AEWP = (function () {
             return p.then(function (r) {
                 record("ui:" + id, performance.now() - t0);
                 if (!opts.quiet) {
-                    if (r.ok) P.status((cmd ? cmd.label : id) + " done" + (cmd && cmd.undo === "single" ? " · Ctrl+Z undoes it" : ""), "ok");
+                    if (r.ok) P.status((opts.label || (cmd ? cmd.label : id)) + " done" + ((cmd && cmd.undo === "single") || (!cmd && r.ok) ? " · Ctrl+Z undoes it" : ""), "ok");
                     else P.status(r.error + (r.hint ? " — " + r.hint : "") + (r.rolledBack ? " (changes rolled back)" : ""), r.code === "precondition" ? "warn" : "bad");
                 }
                 P.refreshCtx();

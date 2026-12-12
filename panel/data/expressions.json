@@ -1,0 +1,992 @@
+{
+ "version": 1,
+ "note": "Original expression library for AE Workbench (docs/SPEC-V2.md section 4). Code works in the legacy ExtendScript and the JavaScript expression engines: var only, vector maths via add/sub/mul, every snippet ends in an expression. {{param}} placeholders are replaced by the panel.",
+ "expressions": [
+  {
+   "id": "wiggle",
+   "name": "Wiggle",
+   "appliesTo": [
+    "position",
+    "scale",
+    "rotation",
+    "opacity",
+    "any"
+   ],
+   "params": [
+    {
+     "id": "freq",
+     "label": "Wiggles per second",
+     "default": 2,
+     "min": 0.1,
+     "max": 20,
+     "step": 0.1
+    },
+    {
+     "id": "amp",
+     "label": "Amount",
+     "default": 30,
+     "min": 0,
+     "max": 500,
+     "step": 1
+    }
+   ],
+   "code": "wiggle({{freq}}, {{amp}})",
+   "preview": {
+    "kind": "wiggle",
+    "prop": "position",
+    "freq": "freq",
+    "amp": "amp"
+   },
+   "hint": "Random drift around the current value."
+  },
+  {
+   "id": "wiggle-smooth",
+   "name": "Wiggle (smooth)",
+   "appliesTo": [
+    "position",
+    "scale",
+    "rotation",
+    "any"
+   ],
+   "params": [
+    {
+     "id": "freq",
+     "label": "Wiggles per second",
+     "default": 0.8,
+     "min": 0.1,
+     "max": 10,
+     "step": 0.1
+    },
+    {
+     "id": "amp",
+     "label": "Amount",
+     "default": 40,
+     "min": 0,
+     "max": 500,
+     "step": 1
+    }
+   ],
+   "code": "wiggle({{freq}}, {{amp}}, 1, 0.5)",
+   "preview": {
+    "kind": "wiggle",
+    "prop": "position",
+    "freq": "freq",
+    "amp": "amp"
+   },
+   "hint": "One octave of noise: a slow, floating drift with no jitter."
+  },
+  {
+   "id": "wiggle-x",
+   "name": "Wiggle sideways only",
+   "appliesTo": [
+    "position"
+   ],
+   "params": [
+    {
+     "id": "freq",
+     "label": "Wiggles per second",
+     "default": 3,
+     "min": 0.1,
+     "max": 20,
+     "step": 0.1
+    },
+    {
+     "id": "amp",
+     "label": "Amount (px)",
+     "default": 25,
+     "min": 0,
+     "max": 500,
+     "step": 1
+    }
+   ],
+   "code": "var w = wiggle({{freq}}, {{amp}});\nvar o = value.slice(0);\no[0] = w[0];\no",
+   "preview": {
+    "kind": "wiggle",
+    "prop": "position",
+    "freq": "freq",
+    "amp": "amp",
+    "axis": 0
+   },
+   "hint": "Wiggles X only; Y (and Z) stay as keyed."
+  },
+  {
+   "id": "wiggle-twos",
+   "name": "Choppy wiggle (on twos)",
+   "appliesTo": [
+    "position",
+    "scale",
+    "rotation",
+    "any"
+   ],
+   "params": [
+    {
+     "id": "freq",
+     "label": "Wiggles per second",
+     "default": 3,
+     "min": 0.1,
+     "max": 20,
+     "step": 0.1
+    },
+    {
+     "id": "amp",
+     "label": "Amount",
+     "default": 20,
+     "min": 0,
+     "max": 500,
+     "step": 1
+    },
+    {
+     "id": "fps",
+     "label": "Updates per second",
+     "default": 12,
+     "min": 1,
+     "max": 30,
+     "step": 1
+    }
+   ],
+   "code": "posterizeTime({{fps}});\nwiggle({{freq}}, {{amp}})",
+   "preview": {
+    "kind": "wiggle",
+    "prop": "position",
+    "freq": "freq",
+    "amp": "amp",
+    "posterize": "fps"
+   },
+   "hint": "A stepped wiggle that updates a few times a second: hand-drawn, anime feel."
+  },
+  {
+   "id": "loop-cycle",
+   "name": "Loop (cycle)",
+   "appliesTo": [
+    "any"
+   ],
+   "params": [],
+   "code": "loopOut(\"cycle\")",
+   "preview": {
+    "kind": "loop",
+    "frames": 30,
+    "tracks": [
+     {
+      "prop": "x",
+      "keys": [
+       {
+        "t": 0,
+        "v": -0.5
+       },
+       {
+        "t": 0.9,
+        "v": 0.5
+       },
+       {
+        "t": 1,
+        "v": -0.5
+       }
+      ],
+      "ease": [
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ],
+       [
+        0.333333,
+        0.333333,
+        0.666667,
+        0.666667
+       ]
+      ]
+     }
+    ]
+   },
+   "hint": "Repeats the keyframes from the first to the last, jumping back to the start. Needs at least two keys."
+  },
+  {
+   "id": "loop-pingpong",
+   "name": "Loop (ping-pong)",
+   "appliesTo": [
+    "any"
+   ],
+   "params": [],
+   "code": "loopOut(\"pingpong\")",
+   "preview": {
+    "kind": "loop",
+    "frames": 40,
+    "tracks": [
+     {
+      "prop": "x",
+      "keys": [
+       {
+        "t": 0,
+        "v": -0.5
+       },
+       {
+        "t": 0.5,
+        "v": 0.5
+       },
+       {
+        "t": 1,
+        "v": -0.5
+       }
+      ],
+      "ease": [
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ],
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "hint": "Plays the keyframes forwards, then backwards, forever. Needs at least two keys."
+  },
+  {
+   "id": "loop-offset",
+   "name": "Loop (continue offset)",
+   "appliesTo": [
+    "position",
+    "rotation",
+    "any"
+   ],
+   "params": [],
+   "code": "loopOut(\"offset\")",
+   "preview": {
+    "kind": "loop",
+    "frames": 30,
+    "tracks": [
+     {
+      "prop": "rotation",
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 1,
+        "v": 90
+       }
+      ],
+      "ease": [
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "hint": "Repeats the keyed move, each cycle starting where the last one ended (a ratchet). Needs at least two keys."
+  },
+  {
+   "id": "bounce",
+   "name": "Bounce (decay)",
+   "appliesTo": [
+    "position",
+    "scale",
+    "rotation",
+    "any"
+   ],
+   "params": [
+    {
+     "id": "elasticity",
+     "label": "Elasticity",
+     "default": 0.65,
+     "min": 0.05,
+     "max": 0.95,
+     "step": 0.05
+    },
+    {
+     "id": "gravity",
+     "label": "Gravity",
+     "default": 5000,
+     "min": 100,
+     "max": 20000,
+     "step": 1
+    },
+    {
+     "id": "bounces",
+     "label": "Max bounces",
+     "default": 6,
+     "min": 1,
+     "max": 20,
+     "step": 0.1
+    }
+   ],
+   "code": "var e = {{elasticity}}, g = {{gravity}}, nMax = {{bounces}};\nvar n = 0;\nif (numKeys > 0) { n = nearestKey(time).index; if (key(n).time > time) n--; }\nvar out = value;\nif (n > 0) {\n  var t = time - key(n).time;\n  var v = mul(velocityAtTime(key(n).time - thisComp.frameDuration / 10), -e);\n  var vl = (value instanceof Array) ? length(v) : Math.abs(v);\n  var vu = (value instanceof Array) ? (vl > 0 ? normalize(v) : mul(v, 0)) : (v < 0 ? -1 : 1);\n  var tCur = 0, segDur = 2 * vl / g, tNext = segDur, nb = 1;\n  while (tNext < t && nb <= nMax) { vl *= e; segDur *= e; tCur = tNext; tNext += segDur; nb++; }\n  if (nb <= nMax) { var dt = t - tCur; out = add(value, mul(vu, dt * (vl - g * dt / 2))); }\n}\nout",
+   "preview": {
+    "kind": "bounce",
+    "prop": "position",
+    "elasticity": "elasticity",
+    "gravity": "gravity",
+    "bounces": "bounces"
+   },
+   "hint": "After each keyframe the value bounces back off its target and settles, like a ball on a floor."
+  },
+  {
+   "id": "overshoot",
+   "name": "Overshoot (inertia)",
+   "appliesTo": [
+    "position",
+    "scale",
+    "rotation",
+    "any"
+   ],
+   "params": [
+    {
+     "id": "amp",
+     "label": "Amount",
+     "default": 5,
+     "min": 0,
+     "max": 30,
+     "step": 1
+    },
+    {
+     "id": "freq",
+     "label": "Swings per second",
+     "default": 2.5,
+     "min": 0.5,
+     "max": 8,
+     "step": 0.1
+    },
+    {
+     "id": "decay",
+     "label": "Damping",
+     "default": 6,
+     "min": 1,
+     "max": 15,
+     "step": 0.1
+    }
+   ],
+   "code": "var amp = {{amp}} / 100, freq = {{freq}}, decay = {{decay}};\nvar n = 0;\nif (numKeys > 0) { n = nearestKey(time).index; if (key(n).time > time) n--; }\nvar out = value;\nif (n > 0) {\n  var t = time - key(n).time;\n  var v = velocityAtTime(key(n).time - thisComp.frameDuration / 10);\n  out = add(value, mul(v, amp * Math.sin(freq * t * 2 * Math.PI) / Math.exp(decay * t)));\n}\nout",
+   "preview": {
+    "kind": "overshoot",
+    "prop": "position",
+    "amp": "amp",
+    "freq": "freq",
+    "decay": "decay"
+   },
+   "hint": "After each keyframe the value overshoots and springs back with a damped wobble."
+  },
+  {
+   "id": "spin",
+   "name": "Constant spin",
+   "appliesTo": [
+    "rotation"
+   ],
+   "params": [
+    {
+     "id": "speed",
+     "label": "Degrees per second",
+     "default": 90,
+     "min": -1440,
+     "max": 1440,
+     "step": 1
+    }
+   ],
+   "code": "value + (time - inPoint) * {{speed}}",
+   "preview": {
+    "kind": "spin",
+    "speed": "speed"
+   },
+   "hint": "Turns at a fixed speed. Negative values spin anticlockwise."
+  },
+  {
+   "id": "follow-delay",
+   "name": "Follow the layer above (delayed)",
+   "appliesTo": [
+    "position"
+   ],
+   "params": [
+    {
+     "id": "delay",
+     "label": "Delay (frames)",
+     "default": 4,
+     "min": 0,
+     "max": 60,
+     "step": 1
+    }
+   ],
+   "code": "var out = value;\nif (index > 1) {\n  var L = thisComp.layer(index - 1);\n  var d = {{delay}} * thisComp.frameDuration;\n  out = add(value, sub(L.transform.position.valueAtTime(time - d), L.transform.position.valueAtTime(inPoint - d)));\n}\nout",
+   "preview": {
+    "kind": "loop",
+    "frames": 40,
+    "tracks": [
+     {
+      "prop": "x",
+      "keys": [
+       {
+        "t": 0,
+        "v": -0.5
+       },
+       {
+        "t": 0.1,
+        "v": -0.5
+       },
+       {
+        "t": 0.6,
+        "v": 0.5
+       },
+       {
+        "t": 1,
+        "v": -0.5
+       }
+      ],
+      "ease": [
+       [
+        0.333333,
+        0.333333,
+        0.666667,
+        0.666667
+       ],
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ],
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "hint": "Copies the motion of the layer directly above, a few frames late, keeping this layer's own placement. Stack copies for a trail."
+  },
+  {
+   "id": "random-hold",
+   "name": "Random jumps (hold)",
+   "appliesTo": [
+    "position",
+    "rotation",
+    "scale",
+    "any"
+   ],
+   "params": [
+    {
+     "id": "hold",
+     "label": "Hold (frames)",
+     "default": 6,
+     "min": 1,
+     "max": 60,
+     "step": 1
+    },
+    {
+     "id": "amp",
+     "label": "Amount",
+     "default": 40,
+     "min": 0,
+     "max": 500,
+     "step": 1
+    }
+   ],
+   "code": "var seg = Math.floor((time - inPoint) / ({{hold}} * thisComp.frameDuration));\nseedRandom(seg, true);\nvar a = {{amp}};\nvar o;\nif (value instanceof Array) { o = mul(value, 0); o[0] = random(-a, a); if (o.length > 1) o[1] = random(-a, a); } else { o = random(-a, a); }\nadd(value, o)",
+   "preview": {
+    "kind": "steps",
+    "prop": "position",
+    "rate": 5,
+    "amp": "amp"
+   },
+   "hint": "Jumps to a new random offset every few frames and holds it."
+  },
+  {
+   "id": "oscillate",
+   "name": "Oscillate (sine)",
+   "appliesTo": [
+    "rotation",
+    "opacity",
+    "position",
+    "scale",
+    "any"
+   ],
+   "params": [
+    {
+     "id": "freq",
+     "label": "Cycles per second",
+     "default": 1,
+     "min": 0.05,
+     "max": 10,
+     "step": 0.1
+    },
+    {
+     "id": "amp",
+     "label": "Amount",
+     "default": 15,
+     "min": 0,
+     "max": 500,
+     "step": 1
+    },
+    {
+     "id": "axis",
+     "label": "Axis for arrays (0 = x, 1 = y)",
+     "default": 1,
+     "min": 0,
+     "max": 1,
+     "step": 1
+    }
+   ],
+   "code": "var s = {{amp}} * Math.sin(2 * Math.PI * {{freq}} * (time - inPoint));\nvar out;\nif (value instanceof Array) { out = value.slice(0); out[Math.round({{axis}})] += s; } else { out = value + s; }\nout",
+   "preview": {
+    "kind": "sine",
+    "prop": "rotation",
+    "freq": "freq",
+    "amp": "amp"
+   },
+   "hint": "A smooth back-and-forth around the current value."
+  },
+  {
+   "id": "look-at",
+   "name": "Look at a layer",
+   "appliesTo": [
+    "rotation"
+   ],
+   "params": [
+    {
+     "id": "target",
+     "label": "Target layer index",
+     "default": 1,
+     "min": 1,
+     "max": 200,
+     "step": 1
+    },
+    {
+     "id": "offset",
+     "label": "Angle offset (deg)",
+     "default": 0,
+     "min": -180,
+     "max": 180,
+     "step": 1
+    }
+   ],
+   "code": "var L = thisComp.layer(Math.min(thisComp.numLayers, Math.max(1, Math.round({{target}}))));\nvar d = sub(L.toComp(L.transform.anchorPoint), toComp(transform.anchorPoint));\nradiansToDegrees(Math.atan2(d[1], d[0])) + {{offset}}",
+   "preview": {
+    "kind": "sine",
+    "prop": "rotation",
+    "freq": 0.5,
+    "amp": 35
+   },
+   "hint": "Points the layer at another layer (2D). Parented layers get a local angle; use on unparented layers."
+  },
+  {
+   "id": "squash-stretch",
+   "name": "Squash and stretch",
+   "appliesTo": [
+    "scale"
+   ],
+   "params": [
+    {
+     "id": "amount",
+     "label": "Amount (%)",
+     "default": 12,
+     "min": 0,
+     "max": 50,
+     "step": 1
+    },
+    {
+     "id": "freq",
+     "label": "Wobbles per second",
+     "default": 3,
+     "min": 0.5,
+     "max": 10,
+     "step": 0.1
+    },
+    {
+     "id": "decay",
+     "label": "Damping",
+     "default": 4,
+     "min": 0.5,
+     "max": 12,
+     "step": 0.1
+    }
+   ],
+   "code": "var amt = {{amount}} / 100, f = {{freq}}, d = {{decay}};\nvar n = 0;\nif (numKeys > 0) { n = nearestKey(time).index; if (key(n).time > time) n--; }\nvar t = (n > 0) ? time - key(n).time : time - inPoint;\nvar s = amt * Math.sin(2 * Math.PI * f * t) / Math.exp(d * t);\nvar out = value.slice(0);\nout[0] = value[0] * (1 + s);\nout[1] = value[1] * (1 - s);\nout",
+   "preview": {
+    "kind": "loop",
+    "frames": 36,
+    "tracks": [
+     {
+      "prop": "scale",
+      "keys": [
+       {
+        "t": 0,
+        "v": [
+         1,
+         1
+        ]
+       },
+       {
+        "t": 0.12,
+        "v": [
+         1.12,
+         0.88
+        ]
+       },
+       {
+        "t": 0.3,
+        "v": [
+         0.93,
+         1.07
+        ]
+       },
+       {
+        "t": 0.48,
+        "v": [
+         1.04,
+         0.96
+        ]
+       },
+       {
+        "t": 0.7,
+        "v": [
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "v": [
+         1,
+         1
+        ]
+       }
+      ],
+      "ease": [
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ],
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ],
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ],
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ],
+       [
+        0.333333,
+        0.333333,
+        0.666667,
+        0.666667
+       ]
+      ]
+     }
+    ]
+   },
+   "hint": "Volume-keeping wobble after each keyframe (or from the layer start): wide-and-short, then tall-and-thin, decaying."
+  },
+  {
+   "id": "counter",
+   "name": "Number counter",
+   "appliesTo": [
+    "sourceText"
+   ],
+   "params": [
+    {
+     "id": "from",
+     "label": "From",
+     "default": 0,
+     "min": -1000000,
+     "max": 1000000,
+     "step": 1
+    },
+    {
+     "id": "to",
+     "label": "To",
+     "default": 100,
+     "min": -1000000,
+     "max": 1000000,
+     "step": 1
+    },
+    {
+     "id": "seconds",
+     "label": "Duration (s)",
+     "default": 2,
+     "min": 0.1,
+     "max": 60,
+     "step": 1
+    },
+    {
+     "id": "decimals",
+     "label": "Decimals",
+     "default": 0,
+     "min": 0,
+     "max": 4,
+     "step": 1
+    }
+   ],
+   "code": "var v = ease(time, inPoint, inPoint + {{seconds}}, {{from}}, {{to}});\nv.toFixed(Math.round({{decimals}}))",
+   "preview": {
+    "kind": "steps",
+    "prop": "scale",
+    "rate": 8,
+    "amp": 4
+   },
+   "hint": "Counts from one number to another with an ease, starting at the layer in point. Apply to Source Text."
+  },
+  {
+   "id": "pulse-scale",
+   "name": "Heartbeat pulse",
+   "appliesTo": [
+    "scale"
+   ],
+   "params": [
+    {
+     "id": "bpm",
+     "label": "Beats per minute",
+     "default": 90,
+     "min": 20,
+     "max": 240,
+     "step": 1
+    },
+    {
+     "id": "amp",
+     "label": "Swell (%)",
+     "default": 8,
+     "min": 0,
+     "max": 50,
+     "step": 1
+    }
+   ],
+   "code": "var ph = ((time - inPoint) * {{bpm}} / 60) % 1;\nvar k = 1 + {{amp}} / 100 * Math.exp(-ph * 10) * Math.sin(Math.min(1, ph * 6) * Math.PI);\nmul(value, k)",
+   "preview": {
+    "kind": "loop",
+    "frames": 20,
+    "tracks": [
+     {
+      "prop": "scale",
+      "keys": [
+       {
+        "t": 0,
+        "v": 1
+       },
+       {
+        "t": 0.0575,
+        "v": 1.0398
+       },
+       {
+        "t": 0.1667,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 1
+       }
+      ],
+      "ease": [
+       [
+        0.3,
+        0.6,
+        0.6,
+        1
+       ],
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ],
+       [
+        0.333333,
+        0.333333,
+        0.666667,
+        0.666667
+       ]
+      ]
+     }
+    ]
+   },
+   "hint": "A quick swell on every beat at the tempo you set."
+  },
+  {
+   "id": "auto-fade",
+   "name": "Auto fade at in and out",
+   "appliesTo": [
+    "opacity"
+   ],
+   "params": [
+    {
+     "id": "frames",
+     "label": "Fade length (frames)",
+     "default": 10,
+     "min": 1,
+     "max": 120,
+     "step": 1
+    }
+   ],
+   "code": "var f = {{frames}} * thisComp.frameDuration;\nvar a = linear(time, inPoint, inPoint + f, 0, 1);\nvar b = linear(time, outPoint - f, outPoint, 1, 0);\nvalue * Math.min(a, b)",
+   "preview": {
+    "kind": "loop",
+    "frames": 45,
+    "tracks": [
+     {
+      "prop": "opacity",
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.25,
+        "v": 1
+       },
+       {
+        "t": 0.75,
+        "v": 1
+       },
+       {
+        "t": 1,
+        "v": 0
+       }
+      ],
+      "ease": [
+       [
+        0.333333,
+        0.333333,
+        0.666667,
+        0.666667
+       ],
+       [
+        0.333333,
+        0.333333,
+        0.666667,
+        0.666667
+       ],
+       [
+        0.333333,
+        0.333333,
+        0.666667,
+        0.666667
+       ]
+      ]
+     }
+    ]
+   },
+   "hint": "Fades in from the in point and out to the out point. Trim the layer and the fades follow."
+  },
+  {
+   "id": "flicker",
+   "name": "Light flicker",
+   "appliesTo": [
+    "opacity"
+   ],
+   "params": [
+    {
+     "id": "rate",
+     "label": "Changes per second",
+     "default": 12,
+     "min": 1,
+     "max": 30,
+     "step": 1
+    },
+    {
+     "id": "depth",
+     "label": "Depth (%)",
+     "default": 60,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    }
+   ],
+   "code": "var seg = Math.floor((time - inPoint) * {{rate}});\nseedRandom(seg, true);\nvalue * (1 - random(0, {{depth}} / 100))",
+   "preview": {
+    "kind": "steps",
+    "prop": "opacity",
+    "rate": "rate",
+    "amp": "depth"
+   },
+   "hint": "Random dips in opacity, like a faulty light or a hologram."
+  },
+  {
+   "id": "stagger-by-index",
+   "name": "Stagger copies by layer index",
+   "appliesTo": [
+    "any"
+   ],
+   "params": [
+    {
+     "id": "frames",
+     "label": "Delay per layer (frames)",
+     "default": 3,
+     "min": 0,
+     "max": 30,
+     "step": 1
+    }
+   ],
+   "code": "valueAtTime(time - (index - 1) * {{frames}} * thisComp.frameDuration)",
+   "preview": {
+    "kind": "loop",
+    "frames": 40,
+    "tracks": [
+     {
+      "prop": "x",
+      "keys": [
+       {
+        "t": 0,
+        "v": -0.5
+       },
+       {
+        "t": 0.15,
+        "v": -0.5
+       },
+       {
+        "t": 0.55,
+        "v": 0.5
+       },
+       {
+        "t": 1,
+        "v": -0.5
+       }
+      ],
+      "ease": [
+       [
+        0.333333,
+        0.333333,
+        0.666667,
+        0.666667
+       ],
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ],
+       [
+        0.45,
+        0,
+        0.55,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "hint": "Plays the same keyframes later on each layer further down the stack: duplicate a keyed layer a few times for an instant cascade."
+  }
+ ]
+}

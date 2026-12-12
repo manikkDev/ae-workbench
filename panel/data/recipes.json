@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Recipes are original, written for this project. Steps use only effect.add and layer.setProps (run through recipe.run as one undo group). Effect parameters are addressed by English display name.",
+ "note": "Recipes are original, written for this project. Steps use only effect.add and layer.setProps (run through recipe.run as one undo group). Effect parameters are addressed by English display name. `preview` is a CSS approximation for the preview stage (always labelled approximate). `looks` are v2 effect looks in the same recipe format; they are kept out of `recipes` because the recommender eval caps that list at 50 (see docs/research/k-presets-engine.md).",
  "recipes": [
   {
    "id": "hit-exposure-flash",
@@ -59,7 +59,13 @@
     "layer longer than about half a second"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "brightness(1.65)",
+    "blend": "",
+    "animated": false,
+    "note": "Exposure +1.6 stops works in linear light: about x1.65 on display values; highlights clip a little differently."
+   }
   },
   {
    "id": "hit-invert-frame",
@@ -127,7 +133,12 @@
     "captions on screen (they invert too)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "invert(1) contrast(1.4)",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "hit-zoom-punch",
@@ -187,7 +198,13 @@
     "layer longer than about half a second"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "blur(1px) brightness(1.05)",
+    "blend": "radial-gradient(circle, rgba(255,255,255,0) 35%, rgba(255,255,255,0.14) 100%)",
+    "animated": false,
+    "note": "Zoom streaks cannot be drawn with CSS filters: shown as a soft blur with brighter edges."
+   }
   },
   {
    "id": "hit-distort-jolt",
@@ -247,7 +264,14 @@
     "faces in close-up"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "contrast(1.05)",
+    "blend": "",
+    "animated": true,
+    "css": "0%{transform:translate(0,0) skewX(0deg)}20%{transform:translate(-2%,1%) skewX(2deg)}40%{transform:translate(2%,-1%) skewX(-2deg)}60%{transform:translate(-1%,-1%) skewX(1deg)}80%{transform:translate(1%,1%) skewX(-1deg)}100%{transform:translate(0,0) skewX(0deg)}",
+    "note": "Turbulent warp shown as a jolt of the whole frame."
+   }
   },
   {
    "id": "hit-stop-hold",
@@ -305,7 +329,14 @@
     "layer longer than about half a second"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "fps": 4,
+    "note": "Posterize Time changes timing only: the stage steps its animation at 4 fps."
+   }
   },
   {
    "id": "hit-glow-burst",
@@ -364,7 +395,13 @@
     "already bright, washed-out footage"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "brightness(1.25) saturate(1.2)",
+    "blend": "radial-gradient(circle at 50% 50%, rgba(255,255,240,0.35) 0%, rgba(255,255,255,0) 70%)",
+    "animated": false,
+    "note": "Glow on bright areas shown as a central bloom."
+   }
   },
   {
    "id": "tr-whip-blur-bridge",
@@ -435,7 +472,13 @@
     "cuts that should feel calm"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "blur(3px)",
+    "blend": "",
+    "animated": false,
+    "note": "Directional blur shown as a uniform blur; mirrored edges not drawn."
+   }
   },
   {
    "id": "tr-skew-smear",
@@ -518,7 +561,14 @@
     "calm or dialogue cuts"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "blur(2px)",
+    "blend": "",
+    "animated": false,
+    "transform": "skewX(-20deg) scale(1.2)",
+    "note": "Skew shown; directional smear shown as a uniform blur."
+   }
   },
   {
    "id": "tr-zoom-blur-bridge",
@@ -589,7 +639,13 @@
     "captions across the cut"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "blur(3px) brightness(1.05)",
+    "blend": "",
+    "animated": false,
+    "note": "Zoom blur shown as a uniform blur."
+   }
   },
   {
    "id": "tr-flash-blur-cut",
@@ -657,7 +713,12 @@
     "several flashes in a row (photosensitivity)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "brightness(2.6) blur(2.5px)",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "tr-pixel-bridge",
@@ -715,7 +776,14 @@
     "captions across the cut"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "contrast(1.05)",
+    "blend": "",
+    "animated": false,
+    "pixelate": 48,
+    "note": "Mosaic is not a CSS filter: draw the frame to a 48-block canvas with image-rendering: pixelated, or show unpixelated."
+   }
   },
   {
    "id": "tr-wave-smear",
@@ -772,7 +840,14 @@
     "captions across the cut"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": true,
+    "css": "0%{transform:skewX(0deg)}25%{transform:skewX(5deg)}75%{transform:skewX(-5deg)}100%{transform:skewX(0deg)}",
+    "note": "Wave warp shown as a sideways sway."
+   }
   },
   {
    "id": "sm-force-motion-blur",
@@ -833,7 +908,13 @@
     "low-powered machine on long shots"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "note": "Motion blur only shows on moving layers: not visible on a still frame."
+   }
   },
   {
    "id": "sm-motion-blur-switch",
@@ -890,7 +971,13 @@
     "layers that do not move"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "note": "Motion blur only shows on moving layers: not visible on a still frame."
+   }
   },
   {
    "id": "sm-pixel-motion-blur",
@@ -943,7 +1030,13 @@
     "low-powered machine"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "note": "Pixel motion blur only shows on moving footage: not visible on a still frame."
+   }
   },
   {
    "id": "sm-anime-twos",
@@ -1006,7 +1099,14 @@
     "already choppy capture"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "fps": 12,
+    "note": "Posterize Time changes timing only: the stage steps its animation at 12 fps."
+   }
   },
   {
    "id": "sm-timewarp-slowmo",
@@ -1062,7 +1162,13 @@
     "low-powered machine"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "note": "Retiming: nothing to show on a still frame."
+   }
   },
   {
    "id": "sm-echo-trail",
@@ -1128,7 +1234,13 @@
     "readable text that must stay crisp"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "note": "Echo trails only show on moving layers."
+   }
   },
   {
    "id": "ti-glow-title",
@@ -1190,7 +1302,12 @@
     "white text on a bright background (glow blows out)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "drop-shadow(0 0 4px rgba(255,255,255,0.75)) brightness(1.1)",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "ti-drop-lift",
@@ -1252,7 +1369,12 @@
     "text already has a stroke and shadow"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "drop-shadow(0.7px 0.7px 2.2px rgba(0,0,0,0.75))",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "ti-sticker-shadow",
@@ -1312,7 +1434,12 @@
     "calm or dialogue pieces"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "drop-shadow(1.2px 1.2px 0 rgba(0,0,0,0.6))",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "ti-light-rays-glint",
@@ -1373,7 +1500,13 @@
     "small caption text (rays swamp it)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "brightness(1.15)",
+    "blend": "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 70%)",
+    "animated": false,
+    "note": "Rays shown as a soft central light."
+   }
   },
   {
    "id": "rd-caption-scrim",
@@ -1450,7 +1583,12 @@
     "bright, airy grades where a dark band looks heavy"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 100%)",
+    "animated": false
+   }
   },
   {
    "id": "rd-bg-soften",
@@ -1520,7 +1658,12 @@
     "the footage itself is the point (gameplay detail)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "blur(1.5px) brightness(0.82)",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "rd-bg-desat",
@@ -1592,7 +1735,12 @@
     "colour-coded game UI that must stay readable"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "saturate(0.55) brightness(0.9)",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "rd-text-halo",
@@ -1647,7 +1795,12 @@
     "dark backgrounds (halo disappears)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "drop-shadow(0 0 3.7px rgba(0,0,0,0.75))",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "rd-game-ui-sharpen",
@@ -1708,7 +1861,13 @@
     "noisy low-bitrate capture (sharpening amplifies blocks)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "contrast(1.08)",
+    "blend": "",
+    "animated": false,
+    "note": "Sharpening shown as a slight contrast lift."
+   }
   },
   {
    "id": "vr-mirror-blur-backdrop",
@@ -1791,7 +1950,13 @@
     "the selected layer is the main clip, not a duplicate underneath"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "blur(7.5px) brightness(0.75)",
+    "blend": "",
+    "animated": false,
+    "note": "Mirrored side tiles not drawn."
+   }
   },
   {
    "id": "vr-fast-backdrop",
@@ -1863,7 +2028,13 @@
     "the selected layer is the main clip, not a duplicate underneath"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "blur(6px)",
+    "blend": "",
+    "animated": false,
+    "note": "Mirrored side tiles not drawn."
+   }
   },
   {
    "id": "vr-punchin-sharpen",
@@ -1922,7 +2093,13 @@
     "footage at 100% scale (oversharpens)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "contrast(1.1)",
+    "blend": "",
+    "animated": false,
+    "note": "Sharpening shown as a contrast lift."
+   }
   },
   {
    "id": "qd-warm-skin",
@@ -1981,7 +2158,12 @@
     "game footage with a set colour palette"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "sepia(0.15) saturate(1.05)",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "qd-soft-halation",
@@ -2042,7 +2224,12 @@
     "low-contrast footage (no highlights to bloom)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "brightness(1.04) contrast(0.97)",
+    "blend": "radial-gradient(circle at 50% 50%, rgba(255,240,220,0.12) 0%, rgba(255,255,255,0) 70%)",
+    "animated": false
+   }
   },
   {
    "id": "qd-film-grain",
@@ -2102,7 +2289,14 @@
     "heavily compressed delivery at low bitrate"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "contrast(1.02)",
+    "blend": "",
+    "animated": false,
+    "grain": 0.03,
+    "note": "Grain is not a CSS filter: overlay a noise texture at this opacity, or show none."
+   }
   },
   {
    "id": "qd-gentle-contrast",
@@ -2172,7 +2366,12 @@
     "already punchy grades"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "contrast(1.12) saturate(1.1)",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "qd-muted-tritone",
@@ -2231,7 +2430,12 @@
     "game footage whose colours carry meaning"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "sepia(0.3) saturate(0.7)",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "lh-heat-breath",
@@ -2293,7 +2497,14 @@
     "edges of the frame are visible (slight edge pull)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": true,
+    "css": "0%{transform:skewY(0deg)}50%{transform:skewY(0.4deg)}100%{transform:skewY(0deg)}",
+    "note": "Slow wave warp shown as a faint sway."
+   }
   },
   {
    "id": "lh-bulge-focus",
@@ -2354,7 +2565,14 @@
     "captions over the centre"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "transform": "scale(1.04)",
+    "note": "Bulge shown as a slight centre zoom."
+   }
   },
   {
    "id": "cl-key-edge-choke",
@@ -2411,7 +2629,13 @@
     "layers without transparency (no visible change)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "note": "Matte choke only changes keyed edges: not visible on a plain frame."
+   }
   },
   {
    "id": "cl-soft-capture-sharpen",
@@ -2469,7 +2693,13 @@
     "noisy or blocky capture"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "contrast(1.05)",
+    "blend": "",
+    "animated": false,
+    "note": "Sharpening shown as a slight contrast lift."
+   }
   },
   {
    "id": "em-hero-pop",
@@ -2540,7 +2770,12 @@
     "skin close-ups (vibrance can go orange)"
    ],
    "thirdParty": false,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "saturate(1.35) contrast(1.2)",
+    "blend": "",
+    "animated": false
+   }
   },
   {
    "id": "tp-twixtor-slowmo",
@@ -2596,7 +2831,13 @@
     "unlicensed install (watermark)"
    ],
    "thirdParty": true,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "note": "Retiming: nothing to show on a still frame."
+   }
   },
   {
    "id": "tp-deepglow-bloom",
@@ -2659,7 +2900,12 @@
     "low-powered machine during preview"
    ],
    "thirdParty": true,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "brightness(1.2) saturate(1.15)",
+    "blend": "radial-gradient(circle at 50% 50%, rgba(255,255,240,0.3) 0%, rgba(255,255,255,0) 70%)",
+    "animated": false
+   }
   },
   {
    "id": "tp-rsmb-smooth",
@@ -2713,7 +2959,13 @@
     "footage with duplicate frames"
    ],
    "thirdParty": true,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "note": "Motion blur only shows on moving footage."
+   }
   },
   {
    "id": "tp-uni-chromatic-hit",
@@ -2767,7 +3019,14 @@
     "captions on screen"
    ],
    "thirdParty": true,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "saturate(1.2) contrast(1.05)",
+    "blend": "",
+    "animated": true,
+    "css": "0%{filter:drop-shadow(0 0 0 rgba(255,0,0,0))}50%{filter:drop-shadow(3px 0 0 rgba(255,0,0,0.6)) drop-shadow(-3px 0 0 rgba(0,255,255,0.6))}100%{filter:drop-shadow(0 0 0 rgba(255,0,0,0))}",
+    "note": "Colour fringing shown as red/cyan offsets at the edges only."
+   }
   },
   {
    "id": "tp-uni-camera-shake",
@@ -2821,7 +3080,2343 @@
     "captions on screen"
    ],
    "thirdParty": true,
-   "provenance": "original, written for this project"
+   "provenance": "original, written for this project",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": true,
+    "css": "0%{transform:translate(0,0)}15%{transform:translate(-2%,1.5%)}30%{transform:translate(2%,-1%)}45%{transform:translate(-1.5%,-1.5%)}60%{transform:translate(1.5%,1%)}75%{transform:translate(-1%,0.5%)}100%{transform:translate(0,0)}",
+    "note": "Shake shown as a fixed jitter pattern."
+   }
+  }
+ ],
+ "looks": [
+  {
+   "id": "lk-neon-glow",
+   "name": "Neon glow",
+   "family": "glow-neon",
+   "intents": [
+    "title-entrance",
+    "stylize",
+    "punchy-reveal"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Glo2",
+      "displayName": "Glow",
+      "props": {
+       "Glow Threshold": 30,
+       "Glow Radius": 60,
+       "Glow Intensity": 1.8
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Vibrance",
+      "displayName": "Vibrance",
+      "props": {
+       "Vibrance": 40
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Glo2",
+     "ADBE Vibrance"
+    ],
+    "layerTypes": [
+     "text",
+     "shape",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "text",
+     "shape",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Glow: Threshold 30 %, Radius 60, Intensity 1.8",
+    "Vibrance 40"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "wide glow radius"
+   },
+   "avoidWhen": [
+    "small body text (it bleeds)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "drop-shadow(0 0 6px rgba(255,255,255,0.9)) saturate(1.4) brightness(1.15)",
+    "blend": "",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-bleach-bypass",
+   "name": "Bleach bypass",
+   "family": "grade-bleach",
+   "intents": [
+    "stylize",
+    "impact-hit"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE HUE SATURATION",
+      "displayName": "Hue/Saturation",
+      "props": {
+       "Master Saturation": -55
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Contrast": 35
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE HUE SATURATION",
+     "ADBE Brightness & Contrast 2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Hue/Saturation: Master Saturation -55",
+    "Brightness & Contrast: Contrast 35"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "two cheap per-pixel effects"
+   },
+   "avoidWhen": [
+    "skin-heavy close-ups"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "saturate(0.45) contrast(1.35)",
+    "blend": "",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-noir",
+   "name": "Noir",
+   "family": "grade-mono",
+   "intents": [
+    "stylize",
+    "emphasis"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE HUE SATURATION",
+      "displayName": "Hue/Saturation",
+      "props": {
+       "Master Saturation": -100
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Contrast": 30,
+       "Brightness": -5
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE HUE SATURATION",
+     "ADBE Brightness & Contrast 2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Hue/Saturation: Master Saturation -100 (black and white)",
+    "Brightness & Contrast: Contrast 30, Brightness -5"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "two cheap per-pixel effects"
+   },
+   "avoidWhen": [
+    "colour-coded UI or graphics"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "grayscale(1) contrast(1.3) brightness(0.95)",
+    "blend": "",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-sepia-memory",
+   "name": "Flashback sepia",
+   "family": "grade-tone",
+   "intents": [
+    "stylize",
+    "long-hold"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Tritone",
+      "displayName": "Tritone",
+      "props": {
+       "Blend With Original": 20
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Noise",
+      "displayName": "Noise",
+      "props": {
+       "Amount of Noise": 4
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Tritone",
+     "ADBE Noise"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Tritone at 80 % (Blend With Original 20 %)",
+    "Noise 4 %"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "per-pixel tone map and noise"
+   },
+   "avoidWhen": [
+    "long stretches (it reads as dated)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "sepia(0.8) contrast(0.95)",
+    "blend": "",
+    "animated": false,
+    "grain": 0.04
+   }
+  },
+  {
+   "id": "lk-vhs-wobble",
+   "name": "VHS wobble",
+   "family": "warp-retro",
+   "intents": [
+    "stylize",
+    "long-hold"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Wave Warp",
+      "displayName": "Wave Warp",
+      "props": {
+       "Wave Height": 3,
+       "Wave Width": 80,
+       "Wave Speed": 2
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Noise",
+      "displayName": "Noise",
+      "props": {
+       "Amount of Noise": 8
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE HUE SATURATION",
+      "displayName": "Hue/Saturation",
+      "props": {
+       "Master Saturation": -20
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Wave Warp",
+     "ADBE Noise",
+     "ADBE HUE SATURATION"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Wave Warp: Height 3, Width 80, Speed 2",
+    "Noise 8 %",
+    "Hue/Saturation: Master Saturation -20"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "wave warp resamples every frame"
+   },
+   "avoidWhen": [
+    "captions on screen (they wobble)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "saturate(0.8) contrast(1.05)",
+    "blend": "",
+    "animated": true,
+    "grain": 0.08,
+    "css": "0%{transform:skewX(0deg)}30%{transform:skewX(0.8deg)}60%{transform:skewX(-0.6deg)}100%{transform:skewX(0deg)}"
+   }
+  },
+  {
+   "id": "lk-8bit",
+   "name": "8-bit pixels",
+   "family": "pixel",
+   "intents": [
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Mosaic",
+      "displayName": "Mosaic",
+      "props": {
+       "Horizontal Blocks": 96,
+       "Vertical Blocks": 54,
+       "Sharp Colors": 1
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Vibrance",
+      "displayName": "Vibrance",
+      "props": {
+       "Vibrance": 30
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Mosaic",
+     "ADBE Vibrance"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Mosaic 96 x 54 blocks, sharp colours",
+    "Vibrance 30"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "block averaging is cheap"
+   },
+   "avoidWhen": [
+    "captions on screen (they pixelate)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "saturate(1.3)",
+    "blend": "",
+    "animated": false,
+    "pixelate": 96
+   }
+  },
+  {
+   "id": "lk-dramatic-pop",
+   "name": "Dramatic detail",
+   "family": "grade-pop",
+   "intents": [
+    "punchy-reveal",
+    "emphasis",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Unsharp Mask2",
+      "displayName": "Unsharp Mask",
+      "props": {
+       "Amount": 80,
+       "Radius": 2,
+       "Threshold": 0
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Vibrance",
+      "displayName": "Vibrance",
+      "props": {
+       "Vibrance": 30
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Contrast": 15
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Unsharp Mask2",
+     "ADBE Vibrance",
+     "ADBE Brightness & Contrast 2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Unsharp Mask: Amount 80, Radius 2",
+    "Vibrance 30",
+    "Brightness & Contrast: Contrast 15"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "three per-pixel effects"
+   },
+   "avoidWhen": [
+    "noisy or compressed footage (it sharpens the noise)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "contrast(1.25) saturate(1.3)",
+    "blend": "",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-cool-grade",
+   "name": "Cool blue grade",
+   "family": "grade-cool",
+   "intents": [
+    "quiet-dialogue",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE PhotoFilterPS",
+      "displayName": "Photo Filter",
+      "props": {
+       "Filter": 3,
+       "Density": 25
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE PhotoFilterPS"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Photo Filter: Cooling Filter (80), Density 25 %"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one per-pixel colour filter"
+   },
+   "avoidWhen": [
+    "warm skin tones you want to keep"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "sepia(0.25) hue-rotate(160deg) saturate(1.1)",
+    "blend": "",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-dream-halation",
+   "name": "Dream halation",
+   "family": "glow-soft",
+   "intents": [
+    "quiet-dialogue",
+    "stylize",
+    "long-hold"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Glo2",
+      "displayName": "Glow",
+      "props": {
+       "Glow Threshold": 70,
+       "Glow Radius": 60,
+       "Glow Intensity": 0.6
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Gaussian Blur 2",
+      "displayName": "Gaussian Blur",
+      "props": {
+       "Blurriness": 2,
+       "Repeat Edge Pixels": 1
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Glo2",
+     "ADBE Gaussian Blur 2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Glow: Threshold 70 %, Radius 60, Intensity 0.6",
+    "Gaussian Blur 2 (edges repeated)"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "glow plus blur"
+   },
+   "avoidWhen": [
+    "sharp UI or text (it softens)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "blur(0.3px) brightness(1.08)",
+    "blend": "radial-gradient(circle at 50% 50%, rgba(255,255,240,0.15) 0%, rgba(255,255,255,0) 70%)",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-speed-streak",
+   "name": "Speed streak",
+   "family": "dir-blur",
+   "intents": [
+    "smooth-move",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Motion Blur",
+      "displayName": "Directional Blur",
+      "props": {
+       "Direction": 90,
+       "Blur Length": 25
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Motion Blur"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp",
+     "text",
+     "shape"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     2
+    ],
+    "nearBeat": null,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape"
+    ]
+   },
+   "visibleChanges": [
+    "Directional Blur: horizontal, length 25"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "directional blur samples along a line"
+   },
+   "avoidWhen": [
+    "held shots (it just looks blurry)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "blur(1.5px)",
+    "blend": "",
+    "animated": false,
+    "note": "Directional blur shown as a uniform blur."
+   }
+  },
+  {
+   "id": "lk-echo-ghost",
+   "name": "Ghost trail",
+   "family": "echo",
+   "intents": [
+    "stylize",
+    "smooth-move"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Echo",
+      "displayName": "Echo",
+      "props": {
+       "Echo Time (seconds)": -0.066,
+       "Number Of Echoes": 6,
+       "Starting Intensity": 0.8,
+       "Decay": 0.7,
+       "Echo Operator": 2
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Echo"
+    ],
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     5
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape"
+    ]
+   },
+   "visibleChanges": [
+    "Echo: 6 echoes 2 frames apart, decay 0.7, operator Maximum"
+   ],
+   "renderCost": {
+    "level": "high",
+    "reason": "renders six earlier frames per frame"
+   },
+   "avoidWhen": [
+    "static layers (nothing to trail)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "note": "Echo trails only show on moving layers."
+   }
+  },
+  {
+   "id": "lk-anime-crisp",
+   "name": "Anime crisp",
+   "family": "sharpen-style",
+   "intents": [
+    "stylize",
+    "cleanup"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Unsharp Mask2",
+      "displayName": "Unsharp Mask",
+      "props": {
+       "Amount": 120,
+       "Radius": 1,
+       "Threshold": 0
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Vibrance",
+      "displayName": "Vibrance",
+      "props": {
+       "Vibrance": 25
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Contrast": 10
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Unsharp Mask2",
+     "ADBE Vibrance",
+     "ADBE Brightness & Contrast 2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Unsharp Mask: Amount 120, Radius 1",
+    "Vibrance 25",
+    "Brightness & Contrast: Contrast 10"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "three per-pixel effects"
+   },
+   "avoidWhen": [
+    "live footage with grain"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "contrast(1.15) saturate(1.25)",
+    "blend": "",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-fisheye-punch",
+   "name": "Fisheye punch",
+   "family": "lens",
+   "intents": [
+    "impact-hit",
+    "emphasis"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Bulge",
+      "displayName": "Bulge",
+      "props": {
+       "Horizontal Radius": 500,
+       "Vertical Radius": 500,
+       "Bulge Height": 1.2
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Bulge"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     0.6
+    ],
+    "nearBeat": true,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Bulge: radius 500 x 500, height 1.2, centred"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one geometric warp"
+   },
+   "avoidWhen": [
+    "captions on screen (they bend)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": false,
+    "transform": "scale(1.08)",
+    "note": "Bulge shown as a centre zoom."
+   }
+  },
+  {
+   "id": "lk-heat-haze",
+   "name": "Heat haze",
+   "family": "warp-haze",
+   "intents": [
+    "long-hold",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Turbulent Displace",
+      "displayName": "Turbulent Displace",
+      "props": {
+       "Amount": 8,
+       "Size": 40,
+       "Complexity": 1
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Turbulent Displace"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     2,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Turbulent Displace: Amount 8, Size 40, Complexity 1"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "displacement every frame"
+   },
+   "avoidWhen": [
+    "captions on screen"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": true,
+    "css": "0%{transform:skewX(0deg)}50%{transform:skewX(0.3deg) translateY(0.3%)}100%{transform:skewX(0deg)}",
+    "note": "Displacement shown as a faint shimmer."
+   }
+  },
+  {
+   "id": "lk-glitch-tear",
+   "name": "Glitch tear",
+   "family": "glitch",
+   "intents": [
+    "transition",
+    "impact-hit",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Wave Warp",
+      "displayName": "Wave Warp",
+      "props": {
+       "Wave Height": 25,
+       "Wave Width": 400,
+       "Wave Speed": 8
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Noise",
+      "displayName": "Noise",
+      "props": {
+       "Amount of Noise": 10
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Wave Warp",
+     "ADBE Noise"
+    ],
+    "layerTypes": [
+     "adjustment"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     0.6
+    ],
+    "nearBeat": true,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Wave Warp: Height 25, Width 400, Speed 8",
+    "Noise 10 %"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "warp and noise every frame"
+   },
+   "avoidWhen": [
+    "more than a few frames",
+    "captions on screen"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "contrast(1.1)",
+    "blend": "",
+    "animated": true,
+    "grain": 0.1,
+    "css": "0%{transform:translateX(0)}20%{transform:translateX(-3%) skewX(3deg)}40%{transform:translateX(2%)}60%{transform:translateX(-1%) skewX(-2deg)}100%{transform:translateX(0)}"
+   }
+  },
+  {
+   "id": "lk-focus-pull",
+   "name": "Deep focus pull",
+   "family": "bg-deep",
+   "intents": [
+    "readable-explainer",
+    "emphasis"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Gaussian Blur 2",
+      "displayName": "Gaussian Blur",
+      "props": {
+       "Blurriness": 20,
+       "Repeat Edge Pixels": 1
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Brightness": -30
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Gaussian Blur 2",
+     "ADBE Brightness & Contrast 2"
+    ],
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     1,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Gaussian Blur 20 (edges repeated)",
+    "Brightness & Contrast: Brightness -30"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "GPU blur"
+   },
+   "avoidWhen": [
+    "the background is the subject"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "blur(2.5px) brightness(0.72)",
+    "blend": "",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-hard-long-shadow",
+   "name": "Hard long shadow",
+   "family": "shadow-long",
+   "intents": [
+    "title-entrance",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Drop Shadow",
+      "displayName": "Drop Shadow",
+      "props": {
+       "Direction": 135,
+       "Distance": 24,
+       "Softness": 4
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Drop Shadow"
+    ],
+    "layerTypes": [
+     "text",
+     "shape"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "text",
+     "shape"
+    ]
+   },
+   "visibleChanges": [
+    "Drop Shadow: down-right, distance 24, softness 4"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one shadow pass"
+   },
+   "avoidWhen": [
+    "busy backgrounds (the shadow gets lost)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "drop-shadow(2.1px 2.1px 0.5px rgba(0,0,0,0.6))",
+    "blend": "",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-stop-motion-boil",
+   "name": "Stop-motion boil",
+   "family": "time-boil",
+   "intents": [
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Posterize Time",
+      "displayName": "Posterize Time",
+      "props": {
+       "Frame Rate": 8
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Turbulent Displace",
+      "displayName": "Turbulent Displace",
+      "props": {
+       "Amount": 3,
+       "Size": 20,
+       "Complexity": 1
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Posterize Time",
+     "ADBE Turbulent Displace"
+    ],
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "precomp",
+     "text",
+     "shape"
+    ]
+   },
+   "visibleChanges": [
+    "Posterize Time 8 fps",
+    "Turbulent Displace: Amount 3, Size 20 (line boil)"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "small displacement at 8 fps"
+   },
+   "avoidWhen": [
+    "captions on screen (they boil)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "",
+    "blend": "",
+    "animated": true,
+    "fps": 8,
+    "css": "0%{transform:translate(0,0)}25%{transform:translate(0.4%,-0.3%)}50%{transform:translate(-0.3%,0.3%)}75%{transform:translate(0.3%,0.4%)}100%{transform:translate(0,0)}"
+   }
+  },
+  {
+   "id": "lk-old-film",
+   "name": "Old film",
+   "family": "grade-film",
+   "intents": [
+    "stylize",
+    "long-hold"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Noise",
+      "displayName": "Noise",
+      "props": {
+       "Amount of Noise": 12
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE HUE SATURATION",
+      "displayName": "Hue/Saturation",
+      "props": {
+       "Master Saturation": -60
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Tritone",
+      "displayName": "Tritone",
+      "props": {
+       "Blend With Original": 50
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Noise",
+     "ADBE HUE SATURATION",
+     "ADBE Tritone"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Noise 12 %",
+    "Hue/Saturation: Master Saturation -60",
+    "Tritone at 50 %"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "three per-pixel effects"
+   },
+   "avoidWhen": [
+    "modern UI footage"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "sepia(0.5) saturate(0.4) contrast(1.05)",
+    "blend": "",
+    "animated": false,
+    "grain": 0.12
+   }
+  },
+  {
+   "id": "lk-comic-punch",
+   "name": "Comic punch",
+   "family": "grade-comic",
+   "intents": [
+    "stylize",
+    "punchy-reveal"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Brightness & Contrast 2",
+      "displayName": "Brightness & Contrast",
+      "props": {
+       "Contrast": 60
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Unsharp Mask2",
+      "displayName": "Unsharp Mask",
+      "props": {
+       "Amount": 100,
+       "Radius": 1.5,
+       "Threshold": 0
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE HUE SATURATION",
+      "displayName": "Hue/Saturation",
+      "props": {
+       "Master Saturation": 30
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Brightness & Contrast 2",
+     "ADBE Unsharp Mask2",
+     "ADBE HUE SATURATION"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Brightness & Contrast: Contrast 60",
+    "Unsharp Mask: Amount 100, Radius 1.5",
+    "Hue/Saturation: Master Saturation +30"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "three per-pixel effects"
+   },
+   "avoidWhen": [
+    "dark footage (shadows crush)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "contrast(1.6) saturate(1.3)",
+    "blend": "",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-color-isolate",
+   "name": "Keep one colour",
+   "family": "grade-isolate",
+   "intents": [
+    "emphasis",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Leave Color",
+      "displayName": "Leave Color",
+      "props": {
+       "Amount to Decolor": 100,
+       "Color To Leave": [
+        0.86,
+        0.1,
+        0.1,
+        1
+       ],
+       "Tolerance": 25
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Leave Color"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Leave Color: keep red (tolerance 25 %), everything else grey"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one per-pixel colour test"
+   },
+   "avoidWhen": [
+    "no red in the shot (pick the colour first)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "grayscale(0.85)",
+    "blend": "",
+    "animated": false,
+    "note": "The kept colour is not shown: the preview desaturates everything."
+   }
+  },
+  {
+   "id": "lk-duotone",
+   "name": "Duotone",
+   "family": "grade-duo",
+   "intents": [
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Tint",
+      "displayName": "Tint",
+      "props": {
+       "Map Black To": [
+        0.1,
+        0.05,
+        0.3,
+        1
+       ],
+       "Map White To": [
+        1,
+        0.55,
+        0.3,
+        1
+       ],
+       "Amount to Tint": 100
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Tint"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Tint: shadows deep violet, highlights orange"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one per-pixel colour map"
+   },
+   "avoidWhen": [
+    "shots where colour carries information"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "grayscale(1) sepia(1) hue-rotate(-25deg) saturate(1.8) contrast(1.05)",
+    "blend": "linear-gradient(135deg, rgba(40,15,90,0.35), rgba(255,140,77,0.15))",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-manga-threshold",
+   "name": "Manga ink",
+   "family": "threshold",
+   "intents": [
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Threshold2",
+      "displayName": "Threshold",
+      "props": {
+       "Level": 128
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Threshold2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Threshold at level 128: pure black and white"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one per-pixel test"
+   },
+   "avoidWhen": [
+    "low-contrast footage (it turns to blobs)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "grayscale(1) contrast(8)",
+    "blend": "",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-cel-posterize",
+   "name": "Cel shading",
+   "family": "posterize",
+   "intents": [
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Posterize",
+      "displayName": "Posterize",
+      "props": {
+       "Level": 6
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Posterize"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Posterize: 6 levels per channel"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one per-pixel quantise"
+   },
+   "avoidWhen": [
+    "smooth gradients (they band, on purpose)"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "contrast(1.2) saturate(1.3)",
+    "blend": "",
+    "animated": false,
+    "note": "Colour banding is not shown."
+   }
+  },
+  {
+   "id": "lk-sketch-edges",
+   "name": "Sketch lines",
+   "family": "edges",
+   "intents": [
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Find Edges",
+      "displayName": "Find Edges",
+      "props": {
+       "Invert": 0,
+       "Blend With Original": 20
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Find Edges"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Find Edges: dark lines on white, 20 % of the original blended back"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one convolution"
+   },
+   "avoidWhen": [
+    "captions on screen"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "grayscale(1) contrast(1.6) brightness(1.3)",
+    "blend": "",
+    "animated": false,
+    "note": "Edge detection is not a CSS filter: shown as a bright high-contrast grey."
+   }
+  },
+  {
+   "id": "lk-vignette",
+   "name": "Vignette",
+   "family": "vignette",
+   "intents": [
+    "emphasis",
+    "quiet-dialogue"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "CC Vignette",
+      "displayName": "CC Vignette",
+      "props": {
+       "Amount": 60
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "CC Vignette"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "CC Vignette: Amount 60"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "one radial darkening"
+   },
+   "avoidWhen": [
+    "captions near the corners"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "",
+    "blend": "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-burnout",
+   "name": "Burnout flash",
+   "family": "glow-burn",
+   "intents": [
+    "transition",
+    "impact-hit"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Glo2",
+      "displayName": "Glow",
+      "props": {
+       "Glow Threshold": 20,
+       "Glow Radius": 200,
+       "Glow Intensity": 3
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Exposure2",
+      "displayName": "Exposure",
+      "props": {
+       "Exposure": 0.7
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Glo2",
+     "ADBE Exposure2"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     0.6
+    ],
+    "nearBeat": true,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Glow: Threshold 20 %, Radius 200, Intensity 3",
+    "Exposure +0.7"
+   ],
+   "renderCost": {
+    "level": "high",
+    "reason": "very wide glow"
+   },
+   "avoidWhen": [
+    "several flashes in a row (photosensitivity)",
+    "layer longer than about half a second"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "brightness(1.6) saturate(1.2) blur(0.5px)",
+    "blend": "radial-gradient(circle at 50% 50%, rgba(255,255,240,0.45) 0%, rgba(255,255,255,0) 70%)",
+    "animated": false
+   }
+  },
+  {
+   "id": "lk-zoom-energy",
+   "name": "Zoom energy",
+   "family": "zoom-blur-soft",
+   "intents": [
+    "emphasis",
+    "impact-hit"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Radial Blur",
+      "displayName": "Radial Blur",
+      "props": {
+       "Amount": 10,
+       "Type": 2
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Radial Blur"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     1.5
+    ],
+    "nearBeat": true,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Radial Blur: Zoom, Amount 10"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "radial blur, CPU only"
+   },
+   "avoidWhen": [
+    "captions on screen"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "blur(0.6px)",
+    "blend": "",
+    "animated": false,
+    "note": "Zoom streaks shown as a light blur."
+   }
+  },
+  {
+   "id": "lk-spin-blur",
+   "name": "Spin blur",
+   "family": "spin-blur",
+   "intents": [
+    "transition",
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Radial Blur",
+      "displayName": "Radial Blur",
+      "props": {
+       "Amount": 8,
+       "Type": 1
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Radial Blur"
+    ],
+    "layerTypes": [
+     "adjustment"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     0.6
+    ],
+    "nearBeat": true,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment"
+    ]
+   },
+   "visibleChanges": [
+    "Radial Blur: Spin, Amount 8"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "radial blur, CPU only"
+   },
+   "avoidWhen": [
+    "captions on screen",
+    "layer longer than about half a second"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "blur(1px)",
+    "blend": "",
+    "animated": false,
+    "transform": "rotate(2deg)",
+    "note": "Spin blur shown as a blur with a slight turn."
+   }
+  },
+  {
+   "id": "lk-retro-twelve",
+   "name": "Retro 12 fps",
+   "family": "time-retro",
+   "intents": [
+    "stylize"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Posterize Time",
+      "displayName": "Posterize Time",
+      "props": {
+       "Frame Rate": 12
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Noise",
+      "displayName": "Noise",
+      "props": {
+       "Amount of Noise": 6
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE HUE SATURATION",
+      "displayName": "Hue/Saturation",
+      "props": {
+       "Master Saturation": -25
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Posterize Time",
+     "ADBE Noise",
+     "ADBE HUE SATURATION"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     0,
+     99999
+    ],
+    "nearBeat": null,
+    "captionArea": "any",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Posterize Time 12 fps",
+    "Noise 6 %",
+    "Hue/Saturation: Master Saturation -25"
+   ],
+   "renderCost": {
+    "level": "low",
+    "reason": "three cheap effects"
+   },
+   "avoidWhen": [
+    "smooth camera moves you want to keep smooth"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "saturate(0.75)",
+    "blend": "",
+    "animated": false,
+    "fps": 12,
+    "grain": 0.06
+   }
+  },
+  {
+   "id": "lk-underwater-sway",
+   "name": "Underwater",
+   "family": "warp-water",
+   "intents": [
+    "stylize",
+    "long-hold"
+   ],
+   "steps": [
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE Wave Warp",
+      "displayName": "Wave Warp",
+      "props": {
+       "Wave Height": 6,
+       "Wave Width": 180,
+       "Wave Speed": 0.5
+      }
+     }
+    },
+    {
+     "cmd": "effect.add",
+     "args": {
+      "matchName": "ADBE HUE SATURATION",
+      "displayName": "Hue/Saturation",
+      "props": {
+       "Master Hue": -20,
+       "Master Saturation": -20
+      }
+     }
+    }
+   ],
+   "requires": {
+    "effects": [
+     "ADBE Wave Warp",
+     "ADBE HUE SATURATION"
+    ],
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ],
+    "minSelection": 1,
+    "maxSelection": 50
+   },
+   "fits": {
+    "aspect": "any",
+    "shotLength": [
+     2,
+     99999
+    ],
+    "nearBeat": false,
+    "captionArea": "avoid",
+    "layerTypes": [
+     "adjustment",
+     "footage",
+     "precomp"
+    ]
+   },
+   "visibleChanges": [
+    "Wave Warp: Height 6, Width 180, Speed 0.5",
+    "Hue/Saturation: Master Hue -20, Master Saturation -20"
+   ],
+   "renderCost": {
+    "level": "medium",
+    "reason": "wave warp every frame"
+   },
+   "avoidWhen": [
+    "captions on screen"
+   ],
+   "thirdParty": false,
+   "provenance": "original, written for this project (v2 looks)",
+   "preview": {
+    "filter": "hue-rotate(-20deg) saturate(0.8)",
+    "blend": "",
+    "animated": true,
+    "css": "0%{transform:skewX(0deg)}50%{transform:skewX(0.6deg)}100%{transform:skewX(0deg)}"
+   }
   }
  ]
 }
