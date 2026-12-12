@@ -187,7 +187,7 @@
         rail(); build(); pins(); palette();
         $("job-cancel").onclick = P.cancelJob; $("job-pause").onclick = P.pauseJob;
         P.onCtx(refreshTiles);
-        ["initActions", "initShelf", "initPresets", "initBeats", "initMotion", "initMatte", "initIdeas", "initFolders", "initStudio", "initStudioMore", "initSystem"].forEach(function (f) {
+        ["initActions", "initShelf", "initPresets", "initBeats", "initMotion", "initMatte", "initIdeas", "initFolders", "initStudio", "initStudioMore", "initRetime", "initTemplates", "initCurves", "initInterp", "initSystem"].forEach(function (f) {
             try { if (P[f]) P[f](); } catch (e) { console.error(f, e); P.status(f + " failed to start: " + e.message, "bad"); if (window.onerror) window.onerror(f + ": " + e.message, "main.js", 0); } // one broken section never takes the panel down
         });
         P.setTab(P.settings.tab || "layers");

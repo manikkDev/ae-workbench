@@ -49,7 +49,7 @@ var AEWP = (function () {
     var hostQ = Promise.resolve(), hostBusy = 0;
     function evalScript(code) { return new Promise(function (res) { cs.evalScript(code, res); }); }
     P.loadHost = function () {
-        var files = ["aew_core", "aew_actions", "aew_markers", "aew_presets", "aew_graph", "aew_shelf", "aew_dup", "aew_keys", "aew_extras", "aew_layers", "aew_transform", "aew_time", "aew_anim", "aew_text", "aew_color", "aew_shapes", "aew_comps", "aew_project", "aew_rigs"]
+        var files = ["aew_core", "aew_actions", "aew_markers", "aew_presets", "aew_graph", "aew_shelf", "aew_dup", "aew_keys", "aew_extras", "aew_layers", "aew_transform", "aew_time", "aew_anim", "aew_text", "aew_color", "aew_shapes", "aew_comps", "aew_project", "aew_rigs", "aew_retime", "aew_templates", "aew_previews", "aew_interp"]
             .filter(function (f) { return fs.existsSync(path.join(EXT, "jsx", f + ".jsx")); }); // a missing optional module must not stop the panel
         var dir = extPath().replace(/\\/g, "/");
         return files.reduce(function (p, f) {

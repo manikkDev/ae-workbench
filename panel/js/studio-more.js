@@ -214,6 +214,7 @@
         P.easeSide = "both";
     }
 
+    P.addGroup = addGroup; P.tilesHtml = tilesHtml; P.wireTiles = wireTiles; // shared with retime-ui, templates-ui, curves, interp-ui
     P.initStudioMore = function () {
         [inspector, fxManager, shapeControls, generators, extras, easeSide].forEach(function (f) { try { f(); } catch (e) { console.error(e); if (window.onerror) window.onerror("more: " + e.message, "studio-more.js", 0); } });
         P.onCtx(function () { if (!document.querySelector('[data-view="shapes"]').hidden && P.readShape) P.readShape(); });
