@@ -164,8 +164,17 @@
             if (!M || !M.img) return;
             var r = e.target.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
             if (e.shiftKey) { obj = (obj + 1) % 3; draw(); P.status("Now marking subject " + (obj + 1) + " (Shift-click cycles subjects)"); return; }
-            var o = M.prompts[obj] || (M.prompts[obj] = {}); (o[M.frame] || (o[M.frame] = [])).push([Number(x.toFixed(4)), Number(y.toFixed(4)), e.altKey ? 0 : 1]);
+            var o = M.prompts[obj] || (M.prompts[obj] = {}), pts = o[M.frame] || (o[M.frame] = []);
+            pts.push([Number(x.toFixed(4)), Number(y.toFixed(4)), e.altKey ? 0 : 1]);
             draw();
+            // the model segments best from a few well-placed clicks; dozens of points on one frame pull it apart
+            if (pts.length > 8) P.status(pts.length + " points on this frame: 3–6 usually work best. Right-click a point to remove it.", "warn");
+        });
+        $("matte-canvas").addEventListener("contextmenu", function (e) { // right-click removes the nearest point on this frame
+            e.preventDefault(); if (!M || !M.img) return;
+            var r = e.target.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, best = null;
+            Object.keys(M.prompts).forEach(function (k) { var pts = M.prompts[k][M.frame] || []; pts.forEach(function (p, i) { var d = Math.pow(p[0] - x, 2) + Math.pow(p[1] - y, 2); if (d < 0.0016 && (!best || d < best.d)) best = { pts: pts, i: i, d: d }; }); });
+            if (best) { best.pts.splice(best.i, 1); draw(); }
         });
         $("matte-preview").onclick = function () { if (!M) return; P.out("matte-out", "Propagating on a proxy…"); run("preview", "Matte preview (proxy)").then(function (r) { finish("preview", r); }); };
         $("matte-final").onclick = function () {
