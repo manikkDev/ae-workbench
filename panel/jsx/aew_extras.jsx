@@ -75,7 +75,7 @@
     // Attach a rendered matte sequence (alpha channel carries the matte) as an alpha track matte: non-destructive.
     AEW.def("matte.attach", { label: "Attach matte", mutates: true, run: function (a) {
         var comp = AEW.needComp(), L = null, f = new File(a.firstFile), i;
-        function srcPath(l) { try { return l.source.mainSource.file.fsName; } catch (e) { return null; } }
+        function srcPath(l) { if (l.source instanceof CompItem) return "comp:" + l.source.id; try { return l.source.mainSource.file.fsName; } catch (e) { return null; } }
         if (a.layerIndex && a.layerIndex <= comp.numLayers) L = comp.layer(a.layerIndex);
         if (a.expectSource && (!L || srcPath(L) !== a.expectSource)) { // the job may have run for minutes: re-find the layer by its source file
             var hits = []; for (i = 1; i <= comp.numLayers; i++) if (srcPath(comp.layer(i)) === a.expectSource) hits.push(comp.layer(i));
@@ -105,6 +105,27 @@
         L.trackMatteType = TrackMatteType.ALPHA;
         AEW.selectOnly(comp, L);
         return { matteLayer: M.name, item: item.name, frames: Math.round(item.duration * a.fps), fps: a.fps, alpha: "straight", attachedTo: L.name };
+    } });
+
+    // A precomp has no video file for the matte worker: render its frames to PNG, a few per call so AE stays responsive and
+    // the panel can show progress and stop. Without from/to it only reports the precomp. Read-only: nothing in the project changes.
+    AEW.def("matte.renderPrecomp", { label: "Render precomp frames", run: function (a) {
+        var comp = AEW.needComp(), L = a.layerIndex && a.layerIndex <= comp.numLayers ? comp.layer(a.layerIndex) : one(comp, false);
+        if (!(L.source instanceof CompItem)) AEW.fail("'" + L.name + "' is not a precomp layer");
+        if (L.timeRemapEnabled) AEW.fail("The layer is time-remapped", "Precompose it, or run the matte inside the precomp");
+        var pc = L.source, fd = pc.frameDuration, total = Math.round(pc.duration / fd);
+        var info = { compId: pc.id, name: pc.name, fps: pc.frameRate, width: pc.width, height: pc.height, total: total };
+        if (a.from === undefined) return info;
+        var dir = new Folder(a.dir); if (!dir.exists && !dir.create()) AEW.fail("Cannot create " + a.dir);
+        // saveFrameToPng writes after the script returns (17.5), so this only starts the saves; the panel waits for the files.
+        var from = Math.max(0, Math.floor(a.from)), to = Math.min(total - 1, Math.floor(a.to), from + 5), f, files = [];
+        for (f = from; f <= to; f++) {
+            var file = new File(dir.fsName + "/f_" + ("00000" + f).slice(-6) + ".png");
+            files.push(file.fsName);
+            if (file.exists && file.length > 0) continue; // kept from a stopped run
+            pc.saveFrameToPng((f + 0.001) * fd, file);
+        }
+        info.from = from; info.to = to; info.files = files; return info;
     } });
 
     // Native path: strokes, propagation and freeze are not scriptable in 17.5, so this only prepares the layer.

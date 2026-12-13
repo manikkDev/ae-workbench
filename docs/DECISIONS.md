@@ -44,6 +44,7 @@ Newest entries at the bottom. Machine: Windows 11 Pro 26300, i5-12400F, 16 GB RA
 - `copyToComp` inserts above the target comp's selected layer: clear the target selection before pasting.
 - Twixtor on this PC: Twixtor Pro and Twixtor Lite (Speed % matchNames `Twixtor 45-0005`, `Twixtor 45 Lite-0005`); found by the name "Speed %" at run time for other builds.
 - Layer stretch scales in and out points around startTime.
+- Matte on a precomp: the panel starts `saveFrameToPng` for 6 frames per host call and waits for the files in Node (waiting inside the script was unreliable because 17.5 writes after the script returns), packs them into lossless FFV1/MKV and gives that to the worker. MKV reports no per-stream frame count or duration, so the panel passes the count it rendered.
 - Importing footage inside an undo group is fine and undoable; only importing an `.aep` project breaks the group ("Undo group mismatch").
 - AI slow motion uses rife-ncnn-vulkan (Vulkan, no Python deps) and writes ProRes 422 HQ; AE Pixel Motion scored 24.3 dB vs RIFE 36.6 dB on a withheld frame (docs/research/n-interp.md).
 - Chromium 74: a native double-click also fires two clicks, so opening the large preview is delayed 260 ms to keep double-click-to-apply from moving the grid.

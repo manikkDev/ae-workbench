@@ -43,19 +43,75 @@
         var n = objects().length;
         $("matte-preview").disabled = $("matte-final").disabled = !n;
     }
-    function loadFrame() {
+    function loadFrame(force) {
         return P.refreshCtx().then(function (ctx) {
             var L = ctx && ctx.layers.length === 1 ? ctx.layers[0] : null;
-            if (!L || !L.sourcePath || !L.hasVideo) return fail("Select one footage layer (a video file) in the open comp");
+            var isPre = L && L.type === "precomp" && L.hasVideo;
+            if (!L || !(isPre || (L.sourcePath && L.hasVideo))) return fail("Select one footage or precomp layer in the open comp");
             if (L.timeRemap) return fail("The layer is time-remapped. Precompose it or run the matte on the untouched source layer.");
             if (L.stretch <= 0) return fail("Reversed layers are not supported");
-            var same = M && M.source === L.sourcePath;
-            return P.exec("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate,nb_frames,duration,width,height", "-of", "json", L.sourcePath], 30000).then(function (pr) {
+            if (!isPre) return useSource(L, ctx, { path: L.sourcePath, offset: 0, key: L.sourcePath, expect: L.sourcePath });
+            return precompSource(L, force).then(function (s) { return s.ok === false ? s : useSource(L, ctx, s); });
+        });
+    }
+    // Precomp: render the frames the layer shows to PNG (12 per host call, so AE stays usable and Stop works), pack them losslessly
+    // into one FFV1 video, then treat that video as the footage. Video frame 0 is precomp frame `offset`.
+    var renders = {}, stopRender = false; // this panel session's renders, keyed by project + comp + frame range
+    function precompSource(L, force) {
+        return P.host("matte.renderPrecomp", { layerIndex: L.index }).then(function (r) {
+            if (!r.ok) return fail(r.error);
+            var pc = r.result, at = function (t) { return Math.round((t - L.startTime) * 100 / L.stretch * pc.fps); };
+            var a = Math.max(0, at(Math.min(L.inPoint, L.outPoint))), b = Math.min(pc.total - 1, at(Math.max(L.inPoint, L.outPoint)) - 1);
+            if (b < a) return fail("The layer shows no frames of the precomp");
+            var key = "precomp-" + hash((P.projectName || "") + "|" + pc.compId + "|" + pc.name), root = P.dataPath("jobs", "matte-" + key);
+            var dir = path.join(root, "frames"), out = path.join(root, "source_" + a + "_" + b + ".mkv"), src = { path: out, offset: a, key: key, expect: "comp:" + pc.compId, frames: b - a + 1 };
+            if (!force && renders[out] && fs.existsSync(out)) return src;
+            P.ensureDir(dir);
+            if (force || !renders[out]) fs.readdirSync(dir).forEach(function (f) { if (/^f_\d+\.png$/.test(f)) fs.unlinkSync(path.join(dir, f)); }); // frames from an earlier session may be stale
+            stopRender = false;
+            P.out("matte-out", "<span id='matte-rp'>Rendering “" + esc(pc.name) + "” frames " + a + "–" + b + " for the matte…</span> <button id='matte-rstop'>Stop</button>");
+            $("matte-rstop").onclick = function () { stopRender = true; };
+            var f = a, t0 = Date.now();
+            function step() {
+                if (stopRender) return Promise.resolve(fail("Stopped. Frames rendered so far are kept; Load frame continues from there."));
+                return P.host("matte.renderPrecomp", { layerIndex: L.index, from: f, to: b, dir: dir.replace(/\\/g, "/") }).then(function (q) {
+                    if (!q.ok) return fail(q.error);
+                    return waitFiles(q.result.files, Date.now()).then(function (okk) {
+                    if (!okk) return fail("After Effects did not finish rendering frames " + q.result.from + "–" + q.result.to + " of “" + pc.name + "” within a minute. Lower the precomp's complexity, or render it out and matte the file.");
+                    f = q.result.to + 1;
+                    var done = f - a, all = b - a + 1, eta = Math.round((Date.now() - t0) / done * (all - done) / 1000);
+                    if ($("matte-rp")) $("matte-rp").textContent = "Rendering “" + pc.name + "” for the matte: " + done + " / " + all + " frames" + (done < all ? " · about " + eta + " s left" : "");
+                    return f > b ? pack() : step();
+                    });
+                });
+            }
+            function waitFiles(list, t0) { // a file is done when it exists and its size stopped changing
+                var sizes = list.map(function (p) { try { return fs.statSync(p).size; } catch (e) { return -1; } });
+                return new Promise(function (res) { setTimeout(function () {
+                    var now = list.map(function (p) { try { return fs.statSync(p).size; } catch (e) { return -1; } });
+                    if (now.every(function (n, i) { return n > 0 && n === sizes[i]; })) return res(true);
+                    if (Date.now() - t0 > 60000 || stopRender) return res(false);
+                    res(waitFiles(list, t0));
+                }, 120); });
+            }
+            function pack() {
+                P.out("matte-out", "Packing " + (b - a + 1) + " frames…");
+                return P.exec("ffmpeg", ["-y", "-v", "error", "-framerate", String(pc.fps), "-start_number", String(a), "-i", path.join(dir, "f_%06d.png"), "-frames:v", String(b - a + 1), "-c:v", "ffv1", "-pix_fmt", "bgr0", out], 600000).then(function (e) {
+                    if (!e.ok || !fs.existsSync(out)) return fail("Could not pack the rendered frames: " + String(e.stderr || "").slice(0, 160));
+                    renders[out] = true; return src;
+                });
+            }
+            return step();
+        });
+    }
+    function useSource(L, ctx, s) {
+            var same = M && M.source === s.path;
+            return P.exec("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate,nb_frames,duration,width,height", "-of", "json", s.path], 30000).then(function (pr) {
                 var st; try { st = JSON.parse(pr.stdout).streams[0]; } catch (e) { return fail("Could not read the video file" + (pr.stderr ? ": " + pr.stderr.slice(0, 120) : "") + ". Cloud-only OneDrive files must be downloaded first."); }
-                var fps = rational(st.r_frame_rate), jd = P.dataPath("jobs", "matte-" + hash(L.sourcePath)); P.ensureDir(jd);
+                var fps = rational(st.r_frame_rate), jd = P.dataPath("jobs", "matte-" + hash(s.key)); P.ensureDir(jd);
                 if (!same) M = { prompts: {}, lastFinal: null, lastPreview: null };
-                Object.assign(M, { layerIndex: L.index, layerName: L.name, source: L.sourcePath, fps: fps, map: { startTime: L.startTime, stretch: L.stretch }, jobDir: jd, srcW: st.width, srcH: st.height, compFd: ctx.comp.frameDuration });
-                var total = Number(st.nb_frames) || Math.round(Number(st.duration) * fps);
+                Object.assign(M, { layerIndex: L.index, layerName: L.name, source: s.path, expect: s.expect, offset: s.offset, fps: fps, map: { startTime: L.startTime + s.offset / fps * L.stretch / 100, stretch: L.stretch }, jobDir: jd, srcW: st.width, srcH: st.height, compFd: ctx.comp.frameDuration });
+                var total = s.frames || Number(st.nb_frames) || Math.round(Number(st.duration) * fps); // MKV reports neither count nor duration per stream
                 M.first = Math.max(0, srcFrameAt(Math.min(L.inPoint, L.outPoint))); M.last = Math.min(total - 1, srcFrameAt(Math.max(L.inPoint, L.outPoint)) - 1);
                 M.frame = Math.max(M.first, Math.min(M.last, srcFrameAt(ctx.comp.time)));
                 // scratch estimate before anything heavy starts: 16-bit RGBA PNGs, roughly a quarter of raw size
@@ -69,7 +125,6 @@
                     return { ok: true };
                 });
             });
-        });
     }
     function review(res) {
         var rows = (res.suspects || []).map(function (s) {
@@ -103,7 +158,7 @@
     P.panelCommands["matte.start"] = function () { P.setTab("matte"); return loadFrame(); };
     P.initMatte = function () {
         draw();
-        $("matte-frame").onclick = loadFrame;
+        $("matte-frame").onclick = function (e) { loadFrame(!!(e && e.shiftKey)); }; // Shift: render a precomp again after editing it
         $("matte-clear").onclick = function () { if (!M) return; Object.keys(M.prompts).forEach(function (o) { delete M.prompts[o][M.frame]; }); draw(); };
         $("matte-canvas").addEventListener("click", function (e) {
             if (!M || !M.img) return;
@@ -120,7 +175,7 @@
         };
         $("matte-attach").onclick = function () {
             if (!M || !M.lastFinal) return; var res = M.lastFinal;
-            P.run("matte.attach", { layerIndex: M.layerIndex, expectSource: M.source, firstFile: res.firstFile.replace(/\\/g, "/"), fps: rational(res.fps), sourceStart: res.first_frame / rational(res.fps), label: res.alpha }).then(function (r) {
+            P.run("matte.attach", { layerIndex: M.layerIndex, expectSource: M.expect || M.source, firstFile: res.firstFile.replace(/\\/g, "/"), fps: rational(res.fps), sourceStart: (res.first_frame + (M.offset || 0)) / rational(res.fps), label: res.alpha }).then(function (r) {
                 if (r.ok) P.out("matte-out", "<span class='ok'>Attached “" + esc(r.result.matteLayer) + "” as an alpha track matte on " + esc(r.result.attachedTo) + ".</span> " + r.result.frames + " frames at " + r.result.fps.toFixed(3) + " fps, straight alpha. The footage layer itself is unchanged; delete the matte layer to remove it. Ctrl+Z undoes the attach.");
                 else if (r.code === "stale" || /no longer|not found/i.test(r.error || "")) P.out("matte-out", "<span class='warn'>The layer this matte was made for has moved or changed. Select it and press Attach again.</span>");
             });

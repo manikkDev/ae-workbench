@@ -255,9 +255,9 @@
     <!-- ================= Matte -->
     <section data-view="matte" class="view" hidden>
       <details class="group" data-key="ma.main" open><summary><span class="chev"></span><span class="gt">Isolate a subject</span></summary><div class="gb">
-        <p class="note">Select the shot layer, click the subject, then propagate. The preview is a labelled proxy; the final matte is always computed from the original footage.</p>
+        <p class="note">Select the shot layer (footage or a precomp), click the subject, then propagate. The preview is a labelled proxy; the final matte is computed at full quality from the footage, or from the precomp rendered at full size.</p>
         <div class="bar">
-          <button id="matte-frame" class="primary">Load frame at playhead</button>
+          <button id="matte-frame" class="primary" title="Works on a footage layer or a precomp layer. A precomp is rendered once for the matte; Shift-click to render it again after you change it.">Load frame at playhead</button>
           <select id="matte-alpha" title="Hard-edged: best for solid subjects. Soft: better on blur and soft edges, experimental, poor on hair"><option value="binary">Hard-edged mask</option><option value="soft">Soft edges (experimental)</option></select>
         </div>
         <div class="mstage"><canvas id="matte-canvas" tabindex="0" aria-label="Frame. Click to mark the subject, Alt-click to mark background."></canvas></div>

@@ -325,3 +325,7 @@ Clicked through by hand in the live panel (scratch project in `fixtures/generate
 Found and fixed during the run: broken Find Edges blend value and Glow Threshold scale in 7 recipes (exposed by the real previews; previews re-rendered), empty-state width in card grids, checkbox spacing, curve value field clipping. The preview build tool crashed After Effects once during development (custom render resolution, back-to-back batches); it now uses standard resolutions and waits between batches, and the panel never uses the render queue.
 
 Not exercised by hand: shelf whole-timeline UI (live suite only), reference viewer, outro Replace and Remove-this-paste buttons (live suite only), panel at widths below 600 px for the new groups.
+
+## 19. Matte on precomp layers (host-verified, 2026-12-13)
+- `v3_matte_precomp` 12/12: info, chunks of at most 6 frames named by precomp frame, footage refused, nothing in the project changes, attach re-finds the precomp layer after it moved and starts the matte where precomp frame 30 plays, one undo removes it. `t_keys_extras` 40/40 still passes.
+- In the live panel: a precomp of the bars clip, Load frame rendered its 90 frames and showed the frame in under 15 s; one click on the blue bar, Make final matte, Attach: the bar is cut out of the precomp in sync.
